@@ -7,8 +7,8 @@ Uputstvo za ovaj termin objavljeno je kao PDF na Canvas-u predmeta
 
 ## Sadržaj uputstva
 
-Od električne šeme DC/DC pretvarača do regulatora koji se u terminu 3 implementira
-na mikrokontroleru:
+Uputstvo obuhvata modelovanje DC/DC pretvarača i projektovanje regulatora koji se
+u terminu 3 implementira na mikrokontroleru:
 
 1. Nelinearni model pretvarača: jednačine stanja za struju kalema i napon kondenzatora
    u intervalima uključenog i isključenog prekidača
