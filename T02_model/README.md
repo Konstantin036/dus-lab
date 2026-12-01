@@ -7,15 +7,15 @@ Uputstvo za ovaj termin objavljeno je kao PDF na Canvas-u predmeta
 
 ## Sadržaj uputstva
 
-Uputstvo obuhvata modelovanje DC/DC pretvarača i projektovanje regulatora koji se
-u terminu 3 implementira na mikrokontroleru:
+Uputstvo obuhvata modelovanje DC/DC pretvarača. Dobijena funkcija prenosa koristi se
+u terminu 3 za projektovanje regulatora:
 
 1. Nelinearni model pretvarača: jednačine stanja za struju kalema i napon kondenzatora
    u intervalima uključenog i isključenog prekidača
 2. Usrednjeni model u prostoru stanja
-3. Radna tačka i linearizacija; funkcija prenosa *G(s)*
-4. Digitalni ekvivalent *G(z)* (kolo zadrške nultog reda)
-5. Projektovanje PI/PID regulatora i njegova diskretizacija
+3. Radna tačka i linearizacija
+4. Funkcija prenosa *G(s)*
 
-Svaki par radi zadatak za svoj pretvarač (boost, buck, flyback ili SEPIC) sa
-zadatim parametrima. Računanje u MATLAB-u je opciono.
+Svaki par radi zadatak za svoj pretvarač (spuštač, podizač, invertujući
+spuštač-podizač, flyback ili spuštač-podizač sa četiri prekidača) sa zadatim
+parametrima. Računanje u MATLAB-u je opciono.

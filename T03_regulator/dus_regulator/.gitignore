@@ -1,0 +1,7 @@
+Debug/
+Release/
+.clangd
+.theia/
+.launches/
+*.out
+*.map
