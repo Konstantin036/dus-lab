@@ -1,0 +1,92 @@
+site_name: DUS – računarske vežbe
+site_description: Projekat za regulaciju DC/DC pretvarača na C-HIL postavci (LAUNCHXL-F28379D + Typhoon HIL404)
+site_url: https://konstantin036.github.io/dus-lab/
+repo_url: https://github.com/Konstantin036/dus-lab
+repo_name: dus-lab
+edit_uri: ""
+docs_dir: docs
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  language: sh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Tamni režim
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Svetli režim
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+
+hooks:
+  - tools/docs/hooks.py
+
+nav:
+  - Početna: index.md
+  - Termin 3:
+      - t03/index.md
+      - Objašnjenja:
+          - Jedan korak upravljanja: t03/korak-upravljanja.md
+      - Referenca:
+          - Glavni program: t03/referenca/main.md
+          - Regulator: t03/referenca/regulator.md
+          - Perioda odabiranja i rezolucija: t03/referenca/discretization.md
+          - A/D konverzija: t03/referenca/ad-converter.md
+          - D/A konverzija: t03/referenca/da-converter.md
+          - Upravljačka petlja: t03/referenca/control-loop.md
+          - Ploča: t03/referenca/board.md
+          - LED diode: t03/referenca/led.md

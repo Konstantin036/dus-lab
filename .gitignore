@@ -5,3 +5,12 @@
 *.synctex.gz
 .DS_Store
 Thumbs.db
+
+# dokumentacija (MkDocs, Doxygen)
+build/
+site/
+docs/t03/referenca/
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,66 @@
+# Termin 3: projekat `dus_regulator`
+
+Program meri izlazni napon pretvarača i referencu, računa faktor ispune i šalje ga nazad na
+HIL simulator, i to ponavlja svakih T = 100 µs. Isti program se koristi za sve pretvarače,
+jer svi HIL modeli imaju isto skaliranje signala.
+
+## Struktura projekta
+
+```text
+dus_regulator/
+├── main.c                  parametri regulatora i jedan korak upravljanja
+├── control/
+│   └── regulator.h, .c     regulator: strukture, koeficijenti, Regulator_PID
+├── discretization/
+│   ├── discretization.h    perioda odabiranja, rezolucija A/D i D/A
+│   ├── ad_converter.h, .c  A/D: napon sa HIL-a → broj u programu
+│   └── da_converter.h, .c  D/A: broj u programu → napon ka HIL-u
+├── board/
+│   ├── board.h, .c         pokretanje mikrokontrolera
+│   ├── control_loop.h, .c  tajmer koji poziva korak upravljanja svakih T
+│   └── led.h, .c           LED diode
+└── device/                 fajlovi iz C2000Ware-a, ne menjaju se
+```
+
+Moduli zavise samo „naniže": `main.c` koristi sve ostale, `control/` ne zna ništa o hardveru,
+a `board/` i `discretization/` ne znaju ništa o regulatoru. Zato se regulator može menjati bez
+diranja ostatka programa.
+
+```mermaid
+flowchart TD
+    MAIN["main.c"] --> REG["control/regulator"]
+    MAIN --> AD["discretization/ad_converter"]
+    MAIN --> DA["discretization/da_converter"]
+    MAIN --> LOOP["board/control_loop"]
+    MAIN --> LED["board/led"]
+    MAIN --> BOARD["board/board"]
+    AD --> DISC["discretization.h"]
+    DA --> DISC
+    LOOP --> BOARD
+    AD --> TI["C2000Ware: driverlib, device"]
+    DA --> TI
+    LOOP --> TI
+    LED --> TI
+    BOARD --> TI
+```
+
+## Šta se menja
+
+| Šta | Gde |
+|---|---|
+| parametri regulatora `d0`, `K`, `Ti`, `Td`, `N` | `main.c`, [`REGULATOR_PARAMS`](referenca/main.md#promenljive) |
+| jednačine regulatora | `control/regulator.c`, [`Regulator_PID`](referenca/regulator.md#Regulator_PID) |
+| izbor regulatora | `main.c`, jedan poziv u [`controlStep`](referenca/main.md#controlStep) |
+| perioda odabiranja `SAMPLE_PERIOD_S` | [`discretization.h`](referenca/discretization.md) |
+| rezolucija A/D (`AD_BITS`) i D/A (`DA_BITS`) | [`discretization.h`](referenca/discretization.md) |
+
+Ostali fajlovi se ne menjaju. Koeficijenti regulatora računaju se iz parametara i periode
+odabiranja, pa je posle svake izmene dovoljno ponovo prevesti projekat.
+
+## Signali
+
+| Signal | HIL | MCU | Skaliranje |
+|---|---|---|---|
+| izlazni napon `y` | AO1 | `MCU_AI1` | `y = 25 · napon na pinu` |
+| referenca `r` | AO2 | `MCU_AI2` | `r = 25 · napon na pinu` |
+| faktor ispune `d` | AI3 | `MCU_AO3` | `napon na pinu = 3.3 · d` |
