@@ -12,10 +12,10 @@
 #include "discretization.h"
 #include "ad_converter.h"
 
-#define ADC_POWER_UP_US         1000U
+#define ADC_POWER_UP_US         1000U   /* cekanje posle ukljucenja ADC-a [us] */
 #define SAMPLE_WINDOW_CYCLES    20U     /* 100 ns, najmanje je 75 ns */
 #define MAX_WAIT_CHECKS         100U    /* oko 5 us */
-#define DROPPED_BITS            (AD_HARDWARE_BITS - AD_BITS)
+#define DROPPED_BITS            (AD_HARDWARE_BITS - AD_BITS)   /* odbaceni najnizi biti */
 
 typedef enum
 {
@@ -25,14 +25,15 @@ typedef enum
     ADC_COUNT
 } AdcId;
 
+/* registri ADC modula i registri sa rezultatima, redom A, B, C */
 static const uint32_t adcBase[ADC_COUNT]    = { ADCA_BASE,       ADCB_BASE,       ADCC_BASE       };
 static const uint32_t resultBase[ADC_COUNT] = { ADCARESULT_BASE, ADCBRESULT_BASE, ADCCRESULT_BASE };
 
 typedef struct
 {
-    AdcId          adc;
-    ADC_Channel    pin;
-    ADC_SOCNumber  soc;
+    AdcId          adc;     /* ADC modul: A, B ili C        */
+    ADC_Channel    pin;     /* ulaz ADC modula (ADCINx)     */
+    ADC_SOCNumber  soc;     /* SOC koji meri taj ulaz       */
 } AdcChannel;
 
 /* Ozicenje kartice (tabela u ad_converter.h). ADCIN14 i ADCIN15 su
@@ -59,8 +60,8 @@ static const AdcChannel channelMap[MCU_AI_COUNT] =
     [MCU_AI13] = { ADC_C, ADC_CH_ADCIN4,  ADC_SOC_NUMBER3 },
 };
 
-static bool adcPowered[ADC_COUNT];
-static bool channelReady[MCU_AI_COUNT];
+static bool adcPowered[ADC_COUNT];         /* ADC modul je ukljucen          */
+static bool channelReady[MCU_AI_COUNT];    /* ulaz je pripremljen za merenje */
 
 static void powerUpAdc(uint32_t base)
 {

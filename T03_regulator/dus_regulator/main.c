@@ -43,8 +43,8 @@ static const RegulatorParams REGULATOR_PARAMS =
 
 /* Skaliranje, u paru sa HIL modelom:
      HIL AO1 = Vout / 25,  HIL AO2 = r / 25,  HIL AI3 -> d = AI3 / 3.3 */
-#define VOLTS_PER_PIN_VOLT  25.0f
-#define DUTY_PIN_VOLTS      3.3f
+#define VOLTS_PER_PIN_VOLT  25.0f       /* volti pretvaraca po voltu na pinu */
+#define DUTY_PIN_VOLTS      3.3f        /* napon na pinu za d = 1 */
 
 typedef struct
 {
@@ -56,7 +56,7 @@ typedef struct
 } LoopSignals;
 
 volatile LoopSignals loop;      /* volatile: debager vidi stvarne vrednosti */
-Regulator regulator;
+Regulator regulator;            /* parametri, koeficijenti i stanje regulatora */
 
 static void controlStep(void)
 {

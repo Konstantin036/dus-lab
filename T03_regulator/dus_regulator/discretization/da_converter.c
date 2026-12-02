@@ -12,9 +12,9 @@
 #include "discretization.h"
 #include "da_converter.h"
 
-#define MAX_CODE        (DA_LEVELS - 1UL)
-#define MAX_VOLTS       ((float)MAX_CODE * DA_LSB_V)
-#define CODES_PER_VOLT  ((float)DA_LEVELS / DA_FULL_SCALE_V)
+#define MAX_CODE        (DA_LEVELS - 1UL)                       /* najveci COMPARE        */
+#define MAX_VOLTS       ((float)MAX_CODE * DA_LSB_V)            /* najveci izlazni napon  */
+#define CODES_PER_VOLT  ((float)DA_LEVELS / DA_FULL_SCALE_V)    /* prevodi napon u kod    */
 
 typedef enum
 {
@@ -23,15 +23,16 @@ typedef enum
     PWM_MODULE_COUNT
 } PwmModuleId;
 
-static const uint32_t pwmBase[PWM_MODULE_COUNT] = { EPWM8_BASE, EPWM7_BASE };
+static const uint32_t pwmBase[PWM_MODULE_COUNT] = { EPWM8_BASE, EPWM7_BASE };   /* registri EPWM */
 
 typedef struct
 {
-    PwmModuleId                module;
-    EPWM_CounterCompareModule  compare;
-    uint32_t                   pinConfig;
+    PwmModuleId                module;      /* EPWM modul                       */
+    EPWM_CounterCompareModule  compare;     /* COMPARE A za izlaz A, B za B     */
+    uint32_t                   pinConfig;   /* funkcija pina: izlaz EPWM modula */
 } PwmChannel;
 
+/* Ozicenje kartice (tabela u da_converter.h). */
 static const PwmChannel channelMap[MCU_AO_COUNT] =
 {
     [MCU_AO3] = { PWM_EPWM8, EPWM_COUNTER_COMPARE_A, GPIO_159_EPWM8A },
@@ -40,8 +41,8 @@ static const PwmChannel channelMap[MCU_AO_COUNT] =
     [MCU_AO6] = { PWM_EPWM7, EPWM_COUNTER_COMPARE_B, GPIO_158_EPWM7B },
 };
 
-static bool moduleReady[PWM_MODULE_COUNT];
-static bool channelReady[MCU_AO_COUNT];
+static bool moduleReady[PWM_MODULE_COUNT];     /* EPWM modul je podesen         */
+static bool channelReady[MCU_AO_COUNT];        /* izlaz je pripremljen za upis  */
 
 static void initPwmModule(uint32_t base)
 {

@@ -22,16 +22,16 @@
 /* A/D, HIL -> MCU */
 #define AD_BITS             12          /* 1..12; manje od 12 simulira grublji A/D */
 #define AD_FULL_SCALE_V     3.0f        /* referenca ADC-a [V] */
-#define AD_HARDWARE_BITS    12
+#define AD_HARDWARE_BITS    12          /* rezolucija ADC-a u F28379D */
 
 /* D/A, MCU -> HIL (PWM + RC filtar) */
 #define DA_BITS             10          /* 4..16; vise bita: niza ucestanost PWM-a */
 #define DA_FULL_SCALE_V     3.3f        /* napajanje pinova [V] */
 
-#define AD_LEVELS           (1UL << AD_BITS)
-#define AD_LSB_V            (AD_FULL_SCALE_V / (float)AD_LEVELS)
-#define DA_LEVELS           (1UL << DA_BITS)
-#define DA_LSB_V            (DA_FULL_SCALE_V / (float)DA_LEVELS)
+#define AD_LEVELS           (1UL << AD_BITS)                        /* broj nivoa A/D      */
+#define AD_LSB_V            (AD_FULL_SCALE_V / (float)AD_LEVELS)    /* korak A/D [V]       */
+#define DA_LEVELS           (1UL << DA_BITS)                        /* broj nivoa D/A      */
+#define DA_LSB_V            (DA_FULL_SCALE_V / (float)DA_LEVELS)    /* korak D/A [V]       */
 
 #if (AD_BITS < 1) || (AD_BITS > AD_HARDWARE_BITS)
 #error "AD_BITS mora biti od 1 do 12"

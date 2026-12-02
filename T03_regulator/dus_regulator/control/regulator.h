@@ -27,14 +27,14 @@ typedef struct
     float N;        /* filtar D dejstva                    */
     float T;        /* perioda odabiranja [s]              */
     float d0;       /* faktor ispune u radnoj tacki        */
-    float dMin;     /* granice faktora ispune              */
-    float dMax;
+    float dMin;     /* najmanji faktor ispune              */
+    float dMax;     /* najveci faktor ispune               */
 } RegulatorParams;
 
 /** Regulator: parametri, koeficijenti i stanje. */
 typedef struct
 {
-    RegulatorParams par;
+    RegulatorParams par;    /* parametri (kopija)   */
 
     float bi;       /* K*T/Ti                     */
     float cD;       /* (2*Td - N*T)/(2*Td + N*T)  */

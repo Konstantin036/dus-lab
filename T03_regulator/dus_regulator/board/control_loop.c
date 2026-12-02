@@ -11,7 +11,7 @@
 #include "board.h"
 #include "control_loop.h"
 
-static ControlStepFunction userStep;
+static ControlStepFunction userStep;    /* funkcija koju poziva prekid tajmera */
 
 static __interrupt void timerInterrupt(void)
 {
