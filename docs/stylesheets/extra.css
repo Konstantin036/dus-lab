@@ -1,0 +1,530 @@
+/* Izgled sajta.
+ *
+ * Raspored, pretraga i navigacija su iz teme Material; ovde se menjaju samo
+ * boje, tipografija i ivice. Pravila:
+ *   - jedna boja teksta, jedna boja linkova (plava), jedan akcenat
+ *     (narandzasta) za aktivnu stavku i upozorenja;
+ *   - ivice su tanke linije (1px), bez senki i zaobljenja vecih od 4px;
+ *   - nijedan element nema ukras koji ne nosi informaciju.
+ */
+
+/* ---- Paleta ---------------------------------------------------------- */
+:root {
+  --dus-ink:         #16202c;
+  --dus-ink-muted:   #4a5666;
+  --dus-ink-faint:   #6b7686;
+  --dus-link:        #0f5ea8;
+  --dus-link-hover:  #0a4a86;
+  --dus-accent:      #e35205;
+  --dus-accent-bg:   #fff5ef;
+  --dus-rule:        #e1e5ea;
+  --dus-rule-strong: #c9d0d8;
+  --dus-surface:     #f6f8fa;
+  --dus-header-bg:   #ffffff;
+  --dus-search-bg:   #eef1f4;
+}
+
+[data-md-color-scheme="slate"] {
+  --dus-ink:         #e6ebf1;
+  --dus-ink-muted:   #a9b4c2;
+  --dus-ink-faint:   #8693a3;
+  --dus-link:        #79b4ef;
+  --dus-link-hover:  #a3cbf4;
+  --dus-accent:      #ff8a4c;
+  --dus-accent-bg:   #2b1f18;
+  --dus-rule:        #2a323d;
+  --dus-rule-strong: #3a4452;
+  --dus-surface:     #171d25;
+  --dus-header-bg:   #10151c;
+  --dus-search-bg:   #1c232d;
+  --md-default-bg-color: #12171e;
+  --md-default-fg-color: #d7dde5;
+  --md-default-fg-color--light: #a9b4c2;
+  --md-code-bg-color: #171d25;
+}
+
+:root,
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        var(--dus-header-bg);
+  --md-primary-fg-color--light: var(--dus-header-bg);
+  --md-primary-fg-color--dark:  var(--dus-header-bg);
+  --md-primary-bg-color:        var(--dus-ink);
+  --md-primary-bg-color--light: var(--dus-ink-muted);
+  --md-accent-fg-color:         var(--dus-accent);
+  --md-accent-fg-color--transparent: rgba(227, 82, 5, 0.08);
+  --md-typeset-a-color:         var(--dus-link);
+}
+:root {
+  --md-code-bg-color: var(--dus-surface);
+}
+
+/* ---- Zaglavlje: belo, tanka linija ----------------------------------- */
+.md-header {
+  background-color: var(--dus-header-bg);
+  color: var(--dus-ink);
+  box-shadow: none;
+  border-bottom: 1px solid var(--dus-rule);
+}
+.md-header--shadow {
+  box-shadow: none;
+}
+.md-header__button.md-logo {
+  display: none;
+}
+.md-header__title {
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  margin-left: 0.8rem;
+}
+.md-header__button,
+.md-header__option {
+  color: var(--dus-ink-muted);
+}
+
+/* pretraga u zaglavlju: svetlo polje */
+.md-search__form {
+  background-color: var(--dus-search-bg);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.md-search__form:hover {
+  background-color: var(--dus-search-bg);
+}
+.md-search__input {
+  color: var(--dus-ink);
+}
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--dus-ink-faint);
+}
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: var(--md-default-bg-color);
+  box-shadow: 0 0 0 1px var(--dus-rule-strong);
+}
+
+/* link ka repozitorijumu: bez brojaca zvezdica i grana */
+.md-source {
+  color: var(--dus-ink-muted);
+}
+.md-source__facts {
+  display: none;
+}
+.md-source__repository {
+  font-weight: 500;
+}
+
+/* traka sa odeljcima */
+.md-tabs {
+  background-color: var(--dus-header-bg);
+  color: var(--dus-ink);
+  border-bottom: 1px solid var(--dus-rule);
+}
+.md-tabs__link {
+  color: var(--dus-ink-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 1;
+}
+.md-tabs__link:hover {
+  color: var(--dus-ink);
+}
+.md-tabs__item--active .md-tabs__link {
+  color: var(--dus-ink);
+}
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 var(--dus-accent);
+}
+
+/* ---- Tipografija ----------------------------------------------------- */
+/* Skala (osnova 20 px): tekst 16, h4 16, h3 19, h2 24, h1 32 px, odnos oko 1.25.
+   Naslovi su iste debljine, razlikuju se velicinom i razmakom. */
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--dus-ink);
+}
+[data-md-color-scheme="slate"] .md-typeset {
+  color: var(--md-default-fg-color);
+}
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin: 0 0 0.9em;
+}
+.md-typeset li {
+  margin-bottom: 0.3em;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--dus-ink);
+  font-weight: 600;
+}
+.md-typeset h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin: 0 0 0.9rem;
+}
+.md-typeset h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin: 2.6rem 0 0.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--dus-rule);
+}
+.md-typeset h1 + h2,
+.md-typeset h1 + p + h2 {
+  border-top: none;
+  padding-top: 0;
+}
+.md-typeset h3 {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  margin: 2rem 0 0.6rem;
+}
+.md-typeset h4 {
+  font-size: 0.8rem;
+  margin: 1.4rem 0 0.4rem;
+}
+.md-typeset a {
+  text-underline-offset: 0.18em;
+}
+.md-typeset a:hover {
+  color: var(--dus-link-hover);
+  text-decoration: underline;
+}
+.md-typeset .headerlink {
+  color: var(--dus-ink-faint);
+}
+.md-typeset abbr {
+  text-decoration: underline dotted var(--dus-ink-faint);
+  border-bottom: none;
+  cursor: help;
+}
+
+/* putanja stranice iznad naslova */
+.md-path {
+  font-size: 0.66rem;
+  margin-bottom: 0.3rem;
+}
+.md-path__link {
+  color: var(--dus-ink-faint);
+}
+.md-path__link:hover {
+  color: var(--dus-link);
+}
+
+/* ---- Navigacija ------------------------------------------------------ */
+.md-nav {
+  font-size: 0.7rem;
+}
+.md-nav__title {
+  color: var(--dus-ink);
+  font-weight: 600;
+}
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  color: var(--dus-ink-faint);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-top: 1.1rem;
+}
+.md-nav__link {
+  color: var(--dus-ink-muted);
+}
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--dus-ink);
+}
+.md-nav--primary .md-nav__link--active {
+  color: var(--dus-accent);
+  font-weight: 600;
+}
+.md-nav--secondary .md-nav__link--active {
+  color: var(--dus-ink);
+  font-weight: 600;
+}
+.md-sidebar--secondary .md-nav__title {
+  color: var(--dus-ink-faint);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---- Tabele ---------------------------------------------------------- */
+.md-typeset__table {
+  display: block;
+  width: 100%;
+}
+.md-typeset__table table:not([class]) {
+  display: table;
+  width: 100%;
+}
+.md-typeset table:not([class]) {
+  border: 1px solid var(--dus-rule);
+  border-radius: 4px;
+  box-shadow: none;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--dus-surface);
+  color: var(--dus-ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--dus-rule);
+  padding: 0.6em 1em;
+}
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--dus-rule);
+  padding: 0.6em 1em;
+  vertical-align: top;
+}
+.md-typeset table:not([class]) tr:first-child td {
+  border-top: none;
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* ---- Kod ------------------------------------------------------------- */
+.md-typeset code {
+  font-size: 0.84em;
+}
+.md-typeset :not(pre) > code {
+  background-color: var(--dus-surface);
+  border: none;
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  color: var(--dus-ink);
+}
+.md-typeset a > code {
+  color: var(--dus-link);
+}
+.md-typeset .highlight {
+  border: 1px solid var(--dus-rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.md-typeset pre > code {
+  border-radius: 0;
+  background-color: var(--dus-surface);
+}
+.md-typeset .highlight span.filename {
+  background-color: var(--dus-surface);
+  border-bottom: 1px solid var(--dus-rule);
+  color: var(--dus-ink-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+/* ---- Napomene i upozorenja ------------------------------------------- */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--dus-rule);
+  border-left-width: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+  font-size: 0.76rem;
+  background-color: var(--dus-surface);
+}
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-weight: 600;
+  background-color: transparent !important;
+}
+.md-typeset .admonition.note,
+.md-typeset details.note,
+.md-typeset .admonition.info,
+.md-typeset details.info,
+.md-typeset .admonition.tip,
+.md-typeset details.tip {
+  border-left-color: var(--dus-link);
+}
+.md-typeset .note > .admonition-title::before,
+.md-typeset .info > .admonition-title::before,
+.md-typeset .tip > .admonition-title::before,
+.md-typeset .note > summary::before,
+.md-typeset .info > summary::before,
+.md-typeset .tip > summary::before {
+  background-color: var(--dus-link);
+}
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-left-color: var(--dus-accent);
+  background-color: var(--dus-accent-bg);
+}
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .warning > summary::before {
+  background-color: var(--dus-accent);
+}
+
+/* ---- Pocetna strana -------------------------------------------------- */
+.md-typeset .dus-subtitle {
+  color: var(--dus-ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  max-width: 40rem;
+  margin: -0.4rem 0 1.8rem;
+}
+
+/* panel dokumentacije: naslov, opis, spisak strana */
+.md-typeset .dus-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .dus-panels {
+    grid-template-columns: 1fr;
+  }
+}
+.md-typeset .dus-panel {
+  border: 1px solid var(--dus-rule);
+  border-radius: 4px;
+  padding: 1rem 1.2rem 0.9rem;
+  background-color: var(--md-default-bg-color);
+}
+.md-typeset .dus-panel > :first-child {
+  margin-top: 0;
+}
+.md-typeset .dus-panel .dus-panel-title {
+  color: var(--dus-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.md-typeset .dus-panel p {
+  color: var(--dus-ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  margin: 0 0 0.6rem;
+}
+.md-typeset .dus-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--dus-rule);
+}
+.md-typeset .dus-panel ul li {
+  margin: 0 0 0.3rem;
+  padding: 0;
+  font-size: 0.72rem;
+}
+.md-typeset .dus-panel ul li::before {
+  content: "\2192";
+  color: var(--dus-ink-faint);
+  margin-right: 0.45em;
+}
+
+/* ---- Podnozje -------------------------------------------------------- */
+.md-footer {
+  background-color: var(--dus-surface);
+  color: var(--dus-ink);
+  border-top: 1px solid var(--dus-rule);
+}
+.md-footer__link,
+.md-footer__title,
+.md-footer__direction {
+  color: var(--dus-ink-muted);
+}
+.md-footer__link:hover .md-footer__title {
+  color: var(--dus-ink);
+}
+.md-footer-meta {
+  background-color: var(--dus-surface);
+  border-top: 1px solid var(--dus-rule);
+}
+.md-footer-meta,
+.md-copyright,
+.md-copyright__highlight {
+  color: var(--dus-ink-faint);
+  font-size: 0.64rem;
+}
+
+/* ---- Boje koje tema postavlja po semi (jace od :root) ----------------- */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color:          var(--dus-link);
+  --md-accent-fg-color:          var(--dus-accent);
+  /* dijagrami: neutralni cvorovi, tamne linije */
+  --md-mermaid-font-family:      var(--md-text-font-family), sans-serif;
+  --md-mermaid-edge-color:       var(--dus-ink-muted);
+  --md-mermaid-node-bg-color:    var(--dus-surface);
+  --md-mermaid-node-fg-color:    var(--dus-ink);
+  --md-mermaid-label-bg-color:   var(--md-default-bg-color);
+  --md-mermaid-label-fg-color:   var(--dus-ink);
+  --md-mermaid-sequence-actor-bg-color:     var(--dus-surface);
+  --md-mermaid-sequence-actor-fg-color:     var(--dus-ink);
+  --md-mermaid-sequence-actor-border-color: var(--dus-rule-strong);
+  --md-mermaid-sequence-actor-line-color:   var(--dus-rule-strong);
+  --md-mermaid-sequence-message-fg-color:   var(--dus-ink);
+  --md-mermaid-sequence-message-line-color: var(--dus-ink-muted);
+  --md-mermaid-sequence-note-bg-color:      var(--dus-accent-bg);
+  --md-mermaid-sequence-note-fg-color:      var(--dus-ink);
+  --md-mermaid-sequence-note-border-color:  var(--dus-accent);
+}
+
+/* skracenice: objasnjenje na prelaz misem, podvlacenje samo u tekstu */
+.md-typeset abbr {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--dus-rule-strong);
+}
+.md-typeset h1 abbr,
+.md-typeset h2 abbr,
+.md-typeset h3 abbr,
+.md-typeset strong abbr,
+.md-typeset th abbr,
+.md-typeset .admonition-title abbr,
+.md-typeset a abbr {
+  text-decoration: none;
+}
+
+/* ---- Izvorni kod u referenci: neutralan sklopivi okvir sa ikonom koda ---- */
+.md-typeset details.example {
+  border-color: var(--dus-rule);
+  border-left-width: 1px;
+  background-color: transparent;
+}
+.md-typeset .example > summary {
+  color: var(--dus-ink-muted);
+  font-weight: 500;
+}
+.md-typeset .example > summary::before {
+  background-color: var(--dus-ink-muted);
+}
+.md-typeset details.example .highlight {
+  border: none;
+}
+
+/* naslovi koji su ime iz koda (funkcija, tip): font koda bez okvira.
+   Na kraju fajla, da bi imalo prednost nad opstim pravilom za kod u tekstu. */
+.md-typeset h2 > code,
+.md-typeset h3 > code {
+  font-size: 0.92em;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* imena funkcija i tipova u tabelama se ne lome usred reci */
+.md-typeset td > code,
+.md-typeset td > a > code {
+  white-space: nowrap;
+  word-break: normal;
+}
+
+/* razmak izmedju bloka koda i teksta ispod njega */
+.md-typeset .highlight + p {
+  margin-top: 0.9em;
+}

@@ -18,6 +18,8 @@ dus_regulator/
 ├── board/
 │   ├── board.h, .c         pokretanje mikrokontrolera
 │   ├── control_loop.h, .c  tajmer koji poziva korak upravljanja svakih T
+│   ├── heartbeat.h, .c     signal „program radi“ ka HIL-u (GPIO1)
+│   ├── power_stage.h, .c   signal „pretvarač spreman“ sa HIL-a (GPIO61)
 │   └── led.h, .c           LED diode
 └── device/                 fajlovi iz C2000Ware-a, ne menjaju se
 ```
@@ -34,13 +36,17 @@ flowchart TD
     MAIN --> LOOP["board/control_loop"]
     MAIN --> LED["board/led"]
     MAIN --> BOARD["board/board"]
+    MAIN --> PS["board/power_stage"]
     AD --> DISC["discretization.h"]
     DA --> DISC
     LOOP --> BOARD
+    LOOP --> HB["board/heartbeat"]
     AD --> TI["C2000Ware: driverlib, device"]
     DA --> TI
     LOOP --> TI
     LED --> TI
+    HB --> TI
+    PS --> TI
     BOARD --> TI
 ```
 
@@ -61,6 +67,8 @@ odabiranja, pa je posle svake izmene dovoljno ponovo prevesti projekat.
 
 | Signal | HIL | MCU | Skaliranje |
 |---|---|---|---|
-| izlazni napon `y` | AO1 | `MCU_AI1` | `y = 25 · napon na pinu` |
-| referenca `r` | AO2 | `MCU_AI2` | `r = 25 · napon na pinu` |
-| faktor ispune `d` | AI3 | `MCU_AO3` | `napon na pinu = 3.3 · d` |
+| izlazni napon `y` | AO1 | `MCU_AI1` | `y = 25 × napon na pinu` |
+| referenca `r` | AO2 | `MCU_AI2` | `r = 25 × napon na pinu` |
+| faktor ispune `d` | AI3 | `MCU_AO3` | `napon na pinu = 3.3 × d` |
+| program radi | DI2 | GPIO1 | pin menja stanje svake 1 ms |
+| pretvarač spreman | DO1 | GPIO61 | 1 = PWM radi i meki start je završen |

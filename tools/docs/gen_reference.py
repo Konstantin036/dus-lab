@@ -1,8 +1,9 @@
 """Pravi stranice reference (docs/t03/referenca/*.md) iz Doxygen XML opisa koda.
 
 Za svaku funkciju: deklaracija, parametri, povratna vrednost, odakle se poziva,
-sta poziva (funkcije projekta i C2000Ware), mesto definicije i izvorni kod.
-Opisi se uzimaju iz komentara u kodu, pa referenca uvek odgovara kodu.
+sta poziva (funkcije projekta i C2000Ware, sa opisom iz c2000ware.py), mesto definicije i
+izvorni kod. Opisi se uzimaju iz komentara u kodu, pa referenca uvek odgovara kodu. Tekst
+komentara dobija dijakritike (dijakritika.py), a izvorni kod se prikazuje kakav jeste.
 
 Pokretanje: python tools/docs/gen_reference.py  (posle doxygen tools/docs/Doxyfile)
 Poziva se automatski pri mkdocs build (tools/docs/hooks.py).
@@ -10,6 +11,9 @@ Poziva se automatski pri mkdocs build (tools/docs/hooks.py).
 import os
 import re
 import xml.etree.ElementTree as ET
+
+from c2000ware import DESCRIPTIONS
+from dijakritika import restore
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROJECT = os.path.join(ROOT, "T03_regulator", "dus_regulator")
@@ -25,6 +29,8 @@ MODULES = [
     ("ad-converter", "A/D konverzija", ["discretization/ad_converter.h", "discretization/ad_converter.c"]),
     ("da-converter", "D/A konverzija", ["discretization/da_converter.h", "discretization/da_converter.c"]),
     ("control-loop", "Upravljačka petlja", ["board/control_loop.h", "board/control_loop.c"]),
+    ("heartbeat", "Signal „program radi“", ["board/heartbeat.h", "board/heartbeat.c"]),
+    ("power-stage", "Signal „pretvarač spreman“", ["board/power_stage.h", "board/power_stage.c"]),
     ("board", "Ploča", ["board/board.h", "board/board.c"]),
     ("led", "LED diode", ["board/led.h", "board/led.c"]),
 ]
@@ -54,7 +60,7 @@ def esc(s):
     """Markdown escape za tekst iz komentara (formule sa * i _), osim unutar `...`."""
     parts = s.split("`")
     for i in range(0, len(parts), 2):
-        parts[i] = re.sub(r"([*_|<>])", r"\\\1", parts[i])
+        parts[i] = re.sub(r"([*_|<>])", r"\\\1", restore(parts[i]))
     return "`".join(parts)
 
 
@@ -109,17 +115,24 @@ def header_comment(relpath):
         elif cur:
             blocks.append(cur)
             cur = []
-    out = []
+    out, code = [], []
     for block in blocks:
         indented = [t for t in block if t.startswith(" ")]
-        if indented and all(re.match(r"^\s+- ", t) for t in indented):
+        if indented and not all(re.match(r"^\s+- ", t) for t in indented):
+            # uzastopni blokovi formula i tabela idu u jedan okvir, bez dugmeta za kopiranje
+            code += ([""] if code else []) + [restore(t) for t in block]
+            continue
+        if code:
+            out.append("``` { .text .no-copy }\n" + "\n".join(code) + "\n```")
+            code = []
+        if indented:
             head = " ".join(t for t in block if not t.startswith(" "))
             items = "\n".join("- " + esc(t.strip()[2:]) for t in indented)
             out.append(esc(head) + "\n\n" + items)
-        elif indented:
-            out.append("```text\n" + "\n".join(block) + "\n```")
         else:
             out.append(esc(" ".join(block)))
+    if code:
+        out.append("``` { .text .no-copy }\n" + "\n".join(code) + "\n```")
     return out
 
 
@@ -259,7 +272,7 @@ def related(group, tag, members):
 def function_section(group, members, func_page, here):
     member = documented(group)
     name = member.findtext("name")
-    out = [f"### {name} {{ #{anchor(name)} }}", "", "```c", signature(member) + ";", "```", ""]
+    out = [f"### `{name}` {{ #{anchor(name)} }}", "", "```c", signature(member) + ";", "```", ""]
     out += paragraphs(member.find("briefdescription")) + [""]
     detail = paragraphs(member.find("detaileddescription"))
     if detail:
@@ -288,15 +301,19 @@ def function_section(group, members, func_page, here):
                 ti.append(m.group(1))
     rows = []
     if callers:
-        rows.append(("Poziva se iz", " · ".join(link(c, func_page, here) for c in callers)))
+        rows.append(("Poziva se iz", ", ".join(link(c, func_page, here) for c in callers)))
     if callees:
-        rows.append(("Poziva", " · ".join(link(c, func_page, here) for c in callees)))
-    if ti:
-        rows.append(("Poziva iz C2000Ware", " · ".join(f"`{t}`" for t in ti)))
+        rows.append(("Poziva", ", ".join(link(c, func_page, here) for c in callees)))
     if path:
         rows.append(("Definicija", f"[`{path}`, linija {start}]({SOURCE_URL}{path}#L{start})"))
     if rows:
         out += ["| | |", "|---|---|"] + [f"| **{k}** | {v} |" for k, v in rows] + [""]
+    if ti:
+        missing = [t for t in ti if t not in DESCRIPTIONS]
+        if missing:
+            raise KeyError(f"{name}: nema opisa u c2000ware.py za {', '.join(missing)}")
+        out += ["**Funkcije iz C2000Ware**", "", "| Funkcija | Šta radi |", "|---|---|"]
+        out += [f"| `{t}` | {DESCRIPTIONS[t]} |" for t in ti] + [""]
     if body:
         out += ['??? example "Izvorni kod"', "", "    ```c"]
         out += ["    " + line if line else "" for line in body]
@@ -306,7 +323,7 @@ def function_section(group, members, func_page, here):
 
 def struct_section(cdef):
     name = cdef.findtext("compoundname")
-    out = [f"### {name} {{ #{anchor(name)} }}", ""]
+    out = [f"### `{name}` {{ #{anchor(name)} }}", ""]
     out += paragraphs(cdef.find("briefdescription")) + paragraphs(cdef.find("detaileddescription")) + [""]
     out += ["| Polje | Tip | Opis |", "|---|---|---|"]
     for m in cdef.iter("memberdef"):
@@ -320,7 +337,7 @@ def struct_section(cdef):
 
 def enum_section(member):
     name = member.findtext("name")
-    out = [f"### {name} {{ #{anchor(name)} }}", ""]
+    out = [f"### `{name}` {{ #{anchor(name)} }}", ""]
     out += paragraphs(member.find("briefdescription")) + [""]
     values = [v.findtext("name") for v in member.findall("enumvalue")]
     out += ["Vrednosti: " + ", ".join(f"`{v}`" for v in values), ""]
@@ -333,7 +350,7 @@ def module_page(slug, title, paths, files, structs, members, func_page):
     brief = paragraphs(head.find("briefdescription"))
     if brief:
         out += [f"*{brief[0]}*", ""]
-    out += ["**Fajlovi:** " + " · ".join(f"[`{p}`]({SOURCE_URL}{p})" for p in paths), ""]
+    out += ["**Fajlovi:** " + ", ".join(f"[`{p}`]({SOURCE_URL}{p})" for p in paths), ""]
     intro = header_comment(paths[0])
     if intro:
         out += intro[:1] + [""] + sum(([b, ""] for b in intro[1:]), [])

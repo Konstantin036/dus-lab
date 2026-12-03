@@ -2,9 +2,9 @@
  * @file    da_converter.c
  * @brief   D/A konverzija preko EPWM7 i EPWM8.
  *
- * Brojac EPWM modula broji 0 .. DA_LEVELS-1 taktom od 100 MHz. Izlaz je 1
- * od pocetka periode do trenutka kada brojac dostigne COMPARE, pa je
- * faktor ispune COMPARE / DA_LEVELS.
+ * Brojac EPWM modula broji 0 .. DA_LEVELS-1 taktom od 100 MHz. Izlaz je 1 od pocetka periode
+ * do trenutka kada brojac dostigne COMPARE, pa je faktor ispune COMPARE / DA_LEVELS. Svaki
+ * modul ima dva izlaza (A i B) sa zajednickim brojacem i posebnim COMPARE registrima.
  */
 #include <stdbool.h>
 #include "driverlib.h"
@@ -16,6 +16,7 @@
 #define MAX_VOLTS       ((float)MAX_CODE * DA_LSB_V)            /* najveci izlazni napon  */
 #define CODES_PER_VOLT  ((float)DA_LEVELS / DA_FULL_SCALE_V)    /* prevodi napon u kod    */
 
+/** EPWM modul mikrokontrolera. */
 typedef enum
 {
     PWM_EPWM8,
@@ -25,6 +26,7 @@ typedef enum
 
 static const uint32_t pwmBase[PWM_MODULE_COUNT] = { EPWM8_BASE, EPWM7_BASE };   /* registri EPWM */
 
+/** Veza izlaza MCU-a sa EPWM modulom, COMPARE registrom i pinom. */
 typedef struct
 {
     PwmModuleId                module;      /* EPWM modul                       */
@@ -44,12 +46,16 @@ static const PwmChannel channelMap[MCU_AO_COUNT] =
 static bool moduleReady[PWM_MODULE_COUNT];     /* EPWM modul je podesen         */
 static bool channelReady[MCU_AO_COUNT];        /* izlaz je pripremljen za upis  */
 
+/** Podesava EPWM modul kao D/A: brojanje navise, izlazi A i B na 0 V. */
 static void initPwmModule(uint32_t base)
 {
+    /* vremenska baza: takt brojaca je takt modula (100 MHz), bez deljenja */
     EPWM_setClockPrescaler(base, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);
+    /* brojac broji 0 .. MAX_CODE, pa perioda ima DA_LEVELS taktova */
     EPWM_setTimeBasePeriod(base, (uint16_t)MAX_CODE);
     EPWM_setTimeBaseCounter(base, 0U);
     EPWM_setTimeBaseCounterMode(base, EPWM_COUNTER_MODE_UP);
+    /* modul ne prati sinhronizaciju sa drugim modulima */
     EPWM_disablePhaseShiftLoad(base);
 
     /* novi COMPARE vazi od sledece periode, da ne bi nastao skracen impuls */
@@ -58,6 +64,7 @@ static void initPwmModule(uint32_t base)
     EPWM_setCounterCompareValue(base, EPWM_COUNTER_COMPARE_A, 0U);
     EPWM_setCounterCompareValue(base, EPWM_COUNTER_COMPARE_B, 0U);
 
+    /* action qualifier: izlaz ide na 1 kada brojac krene od nule, a na 0 kada dostigne COMPARE */
     EPWM_setActionQualifierAction(base, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH,
                                   EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);
     EPWM_setActionQualifierAction(base, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW,
@@ -71,6 +78,7 @@ static void initPwmModule(uint32_t base)
     EPWM_setEmulationMode(base, EPWM_EMULATION_FREE_RUN);
 }
 
+/** Prevodi napon u COMPARE kod, zaokruzen na najblizi nivo i ogranicen na 0 .. MAX_CODE. */
 static uint16_t quantize(float volts)
 {
     if (!(volts > 0.0f))            /* hvata i NaN */
@@ -96,6 +104,8 @@ void DAConverter_init(McuAnalogOutput output)
 
     if (!moduleReady[ch->module])
     {
+        /* TBCLKSYNC zaustavlja brojace svih EPWM modula dok se modul podesava, pa brojac
+           krece tek kada je cela perioda podesena */
         SysCtl_disablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);
         initPwmModule(pwmBase[ch->module]);
         SysCtl_enablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);
@@ -119,6 +129,7 @@ float DAConverter_write(McuAnalogOutput output, float u_d)
     ch   = &channelMap[output];
     code = quantize(u_d);
 
+    /* upis u senku COMPARE registra, a modul ga preuzima kada brojac dodje do nule */
     EPWM_setCounterCompareValue(pwmBase[ch->module], ch->compare, code);
     return (float)code * DA_LSB_V;
 }

@@ -23,35 +23,35 @@ sequenceDiagram
     TMR->>ISR: prekid, svakih T = 100 µs
     ISR->>STEP: userStep()
     STEP->>AD: MCU_AI2
-    AD-->>STEP: napon na pinu → r = 25 · napon
+    AD-->>STEP: napon na pinu → r = 25 × napon
     STEP->>AD: MCU_AI1
-    AD-->>STEP: napon na pinu → y = 25 · napon
+    AD-->>STEP: napon na pinu → y = 25 × napon
     alt loop.closed = 1
         STEP->>REG: Regulator_PID(&regulator, r, y)
         REG-->>STEP: d
     else otvorena sprega
         STEP->>STEP: d = d0, Regulator_reset(&regulator, y)
     end
-    STEP->>DA: MCU_AO3, 3.3 · d
+    STEP->>DA: MCU_AO3, 3.3 × d
     STEP->>STEP: loop.r, loop.y, loop.e, loop.d
     STEP-->>ISR: povratak
     ISR->>ISR: Interrupt_clearACKGroup: potvrda, može sledeći prekid
 ```
 
-!!! question "Zašto prekid, a ne petlja u `main()`?"
+### Zašto prekid, a ne petlja u `main()`
 
-    Koeficijenti diskretnog regulatora (`bi`, `cD`, `dD`) izračunati su za tačno određenu
-    periodu T. Petlja u `main()` bi se izvršavala onoliko brzo koliko traje njeno telo, a to
-    zavisi od koda i optimizacije prevodioca. Tajmer meri vreme nezavisno od programa, pa je
-    razmak između dva koraka uvek T.
+Koeficijenti diskretnog regulatora (`bi`, `cD`, `dD`) izračunati su za tačno određenu
+periodu T. Petlja u `main()` bi se izvršavala onoliko brzo koliko traje njeno telo, a to
+zavisi od koda i optimizacije prevodioca. Tajmer meri vreme nezavisno od programa, pa je
+razmak između dva koraka uvek T.
 
-!!! question "Zašto `control_loop` prima pokazivač na funkciju?"
+### Zašto `control_loop` prima pokazivač na funkciju
 
-    `ControlLoop_start(SAMPLE_PERIOD_S, controlStep)` predaje tajmeru *adresu* funkcije koju
-    treba da poziva. Tako modul `board/control_loop` ne zna ništa o regulatoru i ne uključuje
-    `main.c`: isti modul bi radio i sa potpuno drugim programom. Tip te funkcije je
-    [`ControlStepFunction`](referenca/control-loop.md), funkcija bez parametara i bez povratne
-    vrednosti.
+`ControlLoop_start(SAMPLE_PERIOD_S, controlStep)` predaje tajmeru *adresu* funkcije koju
+treba da poziva. Tako modul `board/control_loop` ne zna ništa o regulatoru i ne uključuje
+`main.c`: isti modul bi radio i sa potpuno drugim programom. Tip te funkcije je
+[`ControlStepFunction`](referenca/control-loop.md), funkcija bez parametara i bez povratne
+vrednosti.
 
 ## Korak po korak
 
@@ -61,23 +61,26 @@ static void controlStep(void)
     float r = VOLTS_PER_PIN_VOLT * ADConverter_sample(MCU_AI2); // (1)!
     float y = VOLTS_PER_PIN_VOLT * ADConverter_sample(MCU_AI1);
     float d;
+    int ready = PowerStage_isReady(); // (2)!
 
-    if (loop.closed) // (2)!
+    /* dok pretvarac ne radi, regulator ne sabira gresku: drzi se u pocetnom stanju */
+    if (loop.closed && ready) // (3)!
     {
-        d = Regulator_PID(&regulator, r, y);        /* izbor regulatora */ // (3)!
+        d = Regulator_PID(&regulator, r, y);        /* izbor regulatora */ // (4)!
     }
     else
     {
         d = REGULATOR_PARAMS.d0;
-        Regulator_reset(&regulator, y); // (4)!
+        Regulator_reset(&regulator, y); // (5)!
     }
 
-    DAConverter_write(MCU_AO3, DUTY_PIN_VOLTS * d); // (5)!
+    DAConverter_write(MCU_AO3, DUTY_PIN_VOLTS * d); // (6)!
 
-    loop.r = r; // (6)!
+    loop.r = r; // (7)!
     loop.y = y;
     loop.e = r - y;
     loop.d = d;
+    loop.ready = ready;
 }
 ```
 
@@ -85,17 +88,20 @@ static void controlStep(void)
     0 .. 3.0 V. HIL na izlaz AO2 šalje referencu podeljenu sa 25, pa se množenjem sa
     `VOLTS_PER_PIN_VOLT = 25` dobija referenca u voltima pretvarača. Isto važi za izlazni napon
     na AO1. Detalji: [A/D konverzija](referenca/ad-converter.md#ADConverter_sample).
-2.  `loop.closed` se menja iz prozora **Expressions** u CCS-u dok program radi. Na početku je 0,
-    pa pretvarač radi u otvorenoj sprezi sa `d = d0`.
-3.  Ovde se bira regulator. Svaki regulator je funkcija oblika
+2.  HIL javlja da li pretvarač zaista radi: PWM je uključen i meki start je završen. Detalji:
+    [Zaštita i redosled rada](zastita.md#pretvarac-spreman).
+3.  `loop.closed` se menja iz prozora **Expressions** u CCS-u dok program radi. Na početku je 0,
+    pa pretvarač radi u otvorenoj sprezi sa `d = d0`. Regulator radi samo kada je sprega
+    zatvorena **i** pretvarač spreman.
+4.  Ovde se bira regulator. Svaki regulator je funkcija oblika
     `d = Regulator_xxx(&regulator, r, y)`, pa se drugi regulator uključuje promenom samo ovog
     poziva.
-4.  Dok je sprega otvorena, regulator se u svakom koraku vraća u početno stanje i pamti
-    poslednje merenje. Kada se sprega zatvori, prvi korak kreće od `d0`, bez skoka.
-5.  HIL čita faktor ispune kao napon na ulazu AI3: `d = AI3 / 3.3`. `DAConverter_write`
+5.  Dok je sprega otvorena ili pretvarač ne radi, regulator se u svakom koraku vraća u početno
+    stanje i pamti poslednje merenje. Kada regulator krene, prvi korak počinje od `d0`, bez skoka.
+6.  HIL čita faktor ispune kao napon na ulazu AI3: `d = AI3 / 3.3`. `DAConverter_write`
     postavlja taj napon preko PWM signala i RC filtra. Detalji:
     [D/A konverzija](referenca/da-converter.md#DAConverter_write).
-6.  Signali se upisuju u strukturu `loop` samo da bi se videli u **Expressions**. Na
+7.  Signali se upisuju u strukturu `loop` samo da bi se videli u **Expressions**. Na
     upravljanje ne utiču.
 
 ## Otvorena i zatvorena sprega
@@ -111,6 +117,12 @@ koraku poziva [`Regulator_reset`](referenca/regulator.md#Regulator_reset):
 | `I` | 0 | integralno dejstvo kreće od nule, pa je prvi `d` blizu `d0` |
 | `D` | 0 | diferencijalno dejstvo nema „istoriju" |
 | `yOld` | trenutno `y` | razlika `y - yOld` u prvom zatvorenom koraku je mala, pa D dejstvo ne daje impuls |
+
+Isti mehanizam radi i kada pretvarač stane, na primer kada se isključi PWM Enable ili reaguje
+zaštita. Regulator tada ne vidi da `d` više ne deluje na napon, pa bi integralno dejstvo
+sabiralo grešku `r - 0` i za nekoliko milisekundi otišlo u zasićenje. Zato se regulator, dok
+pretvarač nije spreman, drži u početnom stanju, a kada pretvarač ponovo krene, nastavlja bez
+udara.
 
 ## Zašto `&regulator` i zašto struktura
 
@@ -128,7 +140,7 @@ nalazi se u jednoj strukturi tipa [`Regulator`](referenca/regulator.md#Regulator
 ## Zašto je `loop` `volatile`
 
 Strukturu `loop` koriste i program i debager, ali na različite načine. Program upisuje
-`loop.r`, `loop.y`, `loop.e` i `loop.d`, a nikad ih ne čita; čita ih samo debager. Obrnuto,
+`loop.r`, `loop.y`, `loop.e`, `loop.d` i `loop.ready`, a nikad ih ne čita, čita ih samo debager. Obrnuto,
 `loop.closed` program samo čita, a menja ga debager. Prevodilac vidi samo program, pa bi pri
 optimizaciji smeo da zadrži vrednosti u registrima procesora ili da upise koje niko ne čita
 odloži ili izostavi. Reč `volatile` mu to zabranjuje: svako čitanje i svaki upis zaista idu u

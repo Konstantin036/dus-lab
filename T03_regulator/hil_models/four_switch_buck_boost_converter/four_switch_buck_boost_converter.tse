@@ -1,0 +1,1009 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.4
+//
+
+model "buck_boost_4s" {
+    configuration {
+        hil_device = "HIL404"
+        hil_configuration_id = 4
+        simulation_method = exact
+        simulation_time_step = auto
+        fine_auto_sim_step = False
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "internal memory"
+        data_section = "internal memory"
+        sys_sp_rate_1 = 0.0001
+        sys_sp_rate_2 = 0.05
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-4
+        simulation_time = 1.0
+        abs_tol = 1e-3
+        rel_tol = 1e-3
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.2
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = error
+    }
+
+    component Subsystem Root {
+        component "core/Voltage Source" Vin {
+            init_const_value = "24.0"
+            param_set = ""
+        }
+        [
+            position = 7548, 8020
+            rotation = right
+        ]
+
+        component "core/Resistor" R1 {
+            resistance = "12"
+        }
+        [
+            position = 8552, 8028
+            rotation = right
+        ]
+
+        component "core/Capacitor" C {
+            capacitance = "0.00047"
+        }
+        [
+            position = 8272, 8064
+            rotation = right
+        ]
+
+        component "core/Resistor" ESR {
+            resistance = "0.001"
+        }
+        [
+            position = 8272, 7984
+            rotation = right
+        ]
+
+        component "core/Resistor" R2 {
+            resistance = "12"
+        }
+        [
+            position = 8648, 8028
+            rotation = right
+        ]
+
+        component "core/SCADA Input" Reference {
+            addr = "1427111940"
+            def_value = "24"
+            execution_rate = "Ts"
+            max = "31"
+            min = "0"
+            unit = ""
+        }
+        [
+            position = 8392, 8208
+        ]
+
+        component "core/SCADA Input" "PWM Enable" {
+            addr = "1427111936"
+            execution_rate = "Ts"
+            max = "1"
+            min = "0"
+            unit = ""
+        }
+        [
+            position = 7596, 8300
+        ]
+
+        component "core/Probe" "Modulation Signal" {
+            addr = "8960"
+        }
+        [
+            position = 8416, 8396
+        ]
+
+        component "core/Digital Probe" enable {
+        }
+        [
+            position = 8264, 8216
+        ]
+
+        component "core/Single Pole Single Throw Contactor" Load {
+        }
+        [
+            position = 8604, 7924
+        ]
+
+        component "core/Voltage Measurement" Vout {
+            addr = "3"
+            execution_rate = "Ts"
+            sig_output = "True"
+        }
+        [
+            position = 8416, 8028
+            rotation = right
+        ]
+
+        component "core/Current Measurement" Iin {
+        }
+        [
+            position = 7628, 7912
+        ]
+
+        component "core/Current Measurement" Iout {
+        }
+        [
+            position = 8344, 7924
+        ]
+
+        component "core/Analog Input" AI3_u {
+            addr = "3"
+            execution_rate = "Ts"
+        }
+        [
+            position = 7416, 8372
+        ]
+
+        component "core/Initial Settings" "Initial Settings1" {
+            analog_outputs = "[\'AO1;..y.value;25;0.00;True;0;3\', \'AO2;..r.value;25;0.00;True;0;3\']"
+            model_load_legacy = "1"
+        }
+        [
+            position = 8680, 8232
+        ]
+
+        component "core/Probe" r {
+            execution_rate = "Ts"
+        }
+        [
+            position = 8584, 8208
+        ]
+
+        component "core/Probe" y {
+            execution_rate = "Ts"
+        }
+        [
+            position = 8584, 8264
+        ]
+
+        component Subsystem Skaliranje {
+            layout = dynamic
+            component "core/Gain" Gain1 {
+                execution_rate = "Ts"
+                gain = "1/3.3"
+            }
+            [
+                position = 8152, 8192
+            ]
+
+            component "core/Limit" Limit1 {
+                execution_rate = "Ts"
+                lower_limit = "0"
+                upper_limit = "0.8"
+            }
+            [
+                position = 8232, 8192
+            ]
+
+            port "AI [V]" {
+                position = left:1
+                kind = sp
+                direction =  out
+                sp_type {
+                    default = auto
+                    readonly = True
+                }
+            }
+            [
+                position = 8080, 8192
+            ]
+
+            port Duty {
+                position = right:1
+                kind = sp
+                direction =  in
+                sp_type {
+                    default = inherit
+                    readonly = True
+                }
+            }
+            [
+                position = 8296, 8192
+            ]
+
+            connect Limit1.out Duty as Connection126
+            connect Gain1.in "AI [V]" as Connection125
+            connect Gain1.out Limit1.in as Connection124
+        }
+        [
+            position = 7500, 8372
+            size = 80, 80
+        ]
+
+        component "core/C function" Zastita {
+            execution_rate = "Ts"
+            global_variables = "uint s_last;
+uint s_quiet;
+uint s_good;
+uint s_ovp;
+real s_ramp;
+uint s_rst_old;
+uint s_lock;"
+            init_fnc = "s_last = 0;
+s_quiet = 1000;   /* na startu: heartbeat-a nema */
+s_good = 0;
+s_ovp = 0;
+s_ramp = 0.0;
+s_rst_old = 0;
+s_lock = 0;"
+            input_terminals = "real u_pwm;uint u_hb;real u_vout;real u_d;real u_rst;"
+            input_terminals_dimensions = "inherit"
+            input_terminals_feedthrough = "True;True;True;True;True;"
+            input_terminals_show_labels = "True;True;True;True;True;"
+            output_fnc = "/* Parametri (Ts = 100 us):
+     5..30 koraka  dozvoljen razmak dve promene heartbeat-a, 0.5..3 ms
+                   (MCU menja pin na 1 ms; duze cutanje gasi PWM)
+     4             ispravnih razmaka zaredom pre dozvole PWM-a
+     34.0 V        prenaponska zastita, oko 1.4 x nazivni napon
+     DO1           \"pretvarac spreman\": PWM radi i soft-start je zavrsen
+     0.002         soft-start: porast granice faktora ispune po koraku (0 -> 1 za 50 ms) */
+
+/* heartbeat: MCU menja stanje pina dok program radi */
+if (u_hb != s_last) {
+    if (s_quiet + 1 >= 5 && s_quiet + 1 <= 30) {
+        if (s_good < 4) s_good++;
+    } else {
+        s_good = 0;    /* prebrzo (smetnja) ili posle dugog cutanja */
+    }
+    s_last = u_hb;
+    s_quiet = 0;
+} else if (s_quiet < 1000) {
+    s_quiet++;
+}
+if (s_quiet > 30) {
+    s_good = 0;
+}
+
+/* Reset (SCADA): potvrdjuje i brise zapamcenu gresku */
+if (u_rst > 0.5 && !s_rst_old) {
+    s_ovp = 0;
+}
+s_rst_old = (u_rst > 0.5) ? 1 : 0;
+
+/* prenapon: greska se pamti do pritiska na Reset */
+if (u_vout > 34.0) {
+    s_ovp = 1;
+    s_lock = 1;
+}
+/* bez samostalnog ponovnog starta: posle potvrde greske PWM Enable mora da se iskljuci */
+if (u_pwm < 0.5 && !s_ovp) {
+    s_lock = 0;
+}
+
+y_mcu = (s_good >= 4) ? 1 : 0;
+y_ovp = s_ovp;
+y_en = (u_pwm > 0.5 && y_mcu && !s_ovp && !s_lock) ? 1.0 : 0.0;
+
+/* soft-start: posle dozvole faktor ispune raste od 0, pa LC filtar ne prebacuje */
+if (y_en < 0.5) {
+    s_ramp = 0.0;
+} else if (s_ramp < 1.0) {
+    s_ramp += 0.002;
+}
+y_d = (u_d < s_ramp) ? u_d : s_ramp;
+
+/* spreman: PWM radi i soft-start je zavrsen; MCU tek tada pusta regulator */
+y_rdy = (y_en > 0.5 && s_ramp >= 1.0) ? 1 : 0;"
+            output_terminals = "real y_en;uint y_mcu;uint y_ovp;real y_d;uint y_rdy;"
+            output_terminals_dimensions = "inherit"
+            output_terminals_feedthrough = "True;True;True;True;True;"
+            output_terminals_show_labels = "True;True;True;True;True;"
+            refresh = "now"
+        }
+        [
+            position = 7980, 8348
+            size = 120, 96
+        ]
+
+        component "core/SCADA Input" Reset {
+            execution_rate = "Ts"
+            max = "1"
+            min = "0"
+            unit = ""
+        }
+        [
+            position = 7672, 8416
+        ]
+
+        component "core/Digital Probe" Spreman {
+            addr = "1"
+            execution_rate = "Ts"
+        }
+        [
+            position = 8268, 8436
+        ]
+
+        component "core/Digital Probe" "MCU radi" {
+        }
+        [
+            position = 8264, 8292
+        ]
+
+        component "core/Digital Probe" Prenapon {
+        }
+        [
+            position = 8264, 8348
+        ]
+
+        component "core/Digital Input" "DI2 heartbeat" {
+            addr = "2"
+            execution_rate = "Ts"
+        }
+        [
+            position = 7656, 8324
+        ]
+
+        component "core/Resistor" RL {
+            resistance = "0.1"
+        }
+        [
+            position = 7816, 8028
+        ]
+
+        component "core/Inductor" L {
+            inductance = "0.001"
+        }
+        [
+            position = 7904, 8028
+        ]
+
+        component "core/Current Measurement" IL {
+            execution_rate = "Ts"
+        }
+        [
+            position = 7992, 8028
+        ]
+
+        component "core/Half Bridge" LEG1 {
+            ctrl_src = "Internal modulator"
+            d_time = "1e-6"
+            fvd_def_method = "LUT"
+            ref_sig_min_max = "[0.0, 1.0]"
+        }
+        [
+            position = 7720, 8028
+        ]
+
+        component "core/Half Bridge" LEG2 {
+            ctrl_src = "Internal modulator"
+            d_time = "1e-6"
+            fvd_def_method = "LUT"
+            ref_sig_min_max = "[0.0, 1.0]"
+        }
+        [
+            position = 8080, 8028
+            scale = -1, 1
+        ]
+
+        component "core/C function" Komplement {
+            execution_rate = "Ts"
+            input_terminals = "real u_d;"
+            input_terminals_dimensions = "inherit"
+            input_terminals_show_labels = "True;"
+            output_fnc = "y_d2 = 1.0 - u_d;"
+            output_terminals = "real y_d2;"
+            output_terminals_dimensions = "inherit"
+            output_terminals_show_labels = "True;"
+            refresh = "now"
+        }
+        [
+            position = 7892, 8224
+            size = 96, 80
+        ]
+
+        tag Goto1 {
+            value = "enable"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8268, 8264
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag From1 {
+            value = "enable"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7612, 8004
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag From2 {
+            value = "reference"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7612, 8072
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Goto2 {
+            value = "reference"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8416, 8360
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Goto3 {
+            value = "Vout"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8496, 8084
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag From3 {
+            value = "Vout"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8392, 8264
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag From_Vout_zastita {
+            value = "Vout"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7760, 8336
+            size = 60, 20
+        ]
+
+        tag From_en2 {
+            value = "enable"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8184, 7976
+            scale = -1, 1
+            size = 60, 20
+        ]
+
+        tag From_d2 {
+            value = "reference"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7760, 8224
+            size = 60, 20
+        ]
+
+        tag From_d2n {
+            value = "d2"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8184, 8084
+            hide_name = True
+            scale = -1, 1
+            size = 60, 20
+        ]
+
+        tag Goto_d2 {
+            value = "d2"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8024, 8224
+            hide_name = True
+            size = 60, 20
+        ]
+
+        junction Junction5 pe
+        [
+            position = 8272, 7924
+        ]
+
+        junction Junction10 pe
+        [
+            position = 8552, 8156
+        ]
+
+        junction Junction11 pe
+        [
+            position = 8552, 7924
+        ]
+
+        junction Junction14 pe
+        [
+            position = 8416, 7924
+        ]
+
+        junction Junction15 pe
+        [
+            position = 8416, 8156
+        ]
+
+        junction Junction19 sp
+        [
+            position = 8216, 8264
+        ]
+
+        junction Junction22 pe
+        [
+            position = 8272, 8156
+        ]
+
+        junction Junction23 sp
+        [
+            position = 8364, 8396
+        ]
+
+        connect C.p_node ESR.n_node as Connection3
+        connect ESR.p_node Junction5 as Connection5
+        connect Goto1 Junction19 as Connection8
+        connect Iout.n_node Junction14 as Connection13
+        connect Junction10 Junction15 as Connection15
+        [
+            breakpoints = 8552, 8156; 8416, 8156
+        ]
+        connect Junction11 R1.p_node as Connection16
+        connect Junction14 Junction11 as Connection18
+        connect Junction5 Iout.p_node as Connection26
+        connect Load.a_in Junction11 as Connection32
+        connect Load.a_out R2.p_node as Connection33
+        connect R1.n_node Junction10 as Connection35
+        connect R2.n_node Junction10 as Connection36
+        connect Vin.p_node Iin.p_node as Connection42
+        connect Vout.p_node Junction14 as Connection43
+        connect Vout.n_node Junction15 as Connection44
+        connect Junction15 Junction22 as Connection114
+        [
+            breakpoints = 8416, 8156; 8416, 8156; 8416, 8156; 8272, 8156
+        ]
+        connect Goto3 Vout.out as Connection117
+        connect Reference.out r.in as Connection118
+        connect From3 y.in as Connection119
+        connect Goto2 Junction23 as Connection121
+        connect Junction23 "Modulation Signal.in" as Connection122
+        connect AI3_u.out "Skaliranje.AI [V]" as Connection123
+        connect Junction19 enable.in as Connection125
+        [
+            breakpoints = 8216, 8264; 8216, 8232
+        ]
+        connect "PWM Enable.out" Zastita.u_pwm as Connection139
+        connect Zastita.y_en Junction19 as Connection140
+        connect Skaliranje.Duty Zastita.u_d as Connection141
+        connect Zastita.y_d Junction23 as Connection142
+        [
+            breakpoints = 8232, 8364; 8232, 8396; 8364, 8396
+        ]
+        connect From_Vout_zastita Zastita.u_vout as Connection143
+        connect Reset.out Zastita.u_rst as Connection144
+        connect Zastita.y_rdy Spreman.in as Connection145
+        [
+            breakpoints = 8220, 8380; 8220, 8436
+        ]
+        connect Zastita.y_mcu "MCU radi.in" as Connection146
+        connect Zastita.y_ovp Prenapon.in as Connection147
+        connect "DI2 heartbeat.out" Zastita.u_hb as Connection148
+        connect LEG1.a_in RL.p_node as Connection151
+        connect RL.n_node L.p_node as Connection152
+        connect L.n_node IL.p_node as Connection153
+        connect IL.n_node LEG2.a_in as Connection154
+        connect LEG2.pos_out Junction5 as Connection155
+        connect LEG2.neg_out Junction22 as Connection156
+        [
+            breakpoints = 8080, 8156; 8272, 8156
+        ]
+        connect From1 LEG1.En as Connection158
+        connect From2 LEG1.In as Connection159
+        connect From_d2 Komplement.u_d as Connection161
+        connect Junction22 C.n_node as Connection163
+        connect Vin.n_node LEG1.neg_out as Connection164
+        [
+            breakpoints = 7548, 8156; 7664, 8156
+        ]
+        connect LEG1.neg_out LEG2.neg_out as Connection165
+        [
+            breakpoints = 7720, 8156; 8080, 8156
+        ]
+        connect From_en2 LEG2.En as Connection166
+        connect From_d2n LEG2.In as Connection167
+        connect Komplement.y_d2 Goto_d2 as Connection168
+        connect LEG1.pos_out Iin.n_node as Connection169
+        [
+            breakpoints = 7720, 7908; 7672, 7908
+        ]
+    }
+
+    default {
+        "core/Analog Input" {
+            addr = "1"
+            ai_offset = "0"
+            ai_gain = "1"
+            execution_rate = "100e-6"
+        }
+
+        "core/C function" {
+            input_terminals = "real in;"
+            input_terminals_show_labels = "False;"
+            input_terminals_feedthrough = "True;"
+            input_terminals_dimensions = "inherit;"
+            output_terminals = "real out;"
+            output_terminals_show_labels = "False;"
+            output_terminals_feedthrough = "True;"
+            output_terminals_dimensions = "inherit;"
+            output_fnc = ""
+            update_fnc = ""
+            init_fnc = ""
+            global_variables = ""
+            parameters = ""
+            library_load_type = "Compile-time load"
+            dll_file_path = ""
+            dll_file_path_full = ""
+            arm_a9_file_path = ""
+            arm_a9_file_path_full = ""
+            arm_a53_file_path = ""
+            arm_a53_file_path_full = ""
+            h_file_path = ""
+            h_file_path_full = ""
+            add_src_path = ""
+            add_src_path_full = ""
+            convert_to_relative_dll = "True"
+            convert_to_relative_a = "True"
+            convert_to_relative_src = "True"
+            arb_defs = ""
+            add_macros = ""
+            skip_pre_cmpl_check = "False"
+            generate_for_hil = "True"
+            execution_rate = "inherit"
+            _supported_platforms = "[\'generic\']"
+            refresh = "refresh"
+        }
+
+        "core/Capacitor" {
+            signal_access = "inherit"
+            capacitance = "1e-6"
+            initial_voltage = "0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Digital Input" {
+            addr = "1"
+            invert = "false"
+            signal_type = "uint"
+            execution_rate = "100e-6"
+        }
+
+        "core/Digital Probe" {
+            signal_access = "inherit"
+            override_signal_name = "False"
+            signal_name = ""
+            streaming_en = "False"
+            addr = "0"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Gain" {
+            gain = "1"
+            multiplication = "Element-wise(K.*u)"
+            force_tml = "True"
+            _tunable = "False"
+            execution_rate = "inherit"
+        }
+
+        "core/Inductor" {
+            signal_access = "inherit"
+            inductance = "1e-3"
+            initial_current = "0.0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Initial Settings" {
+            analog_outputs = "[]"
+            digital_outputs = "[]"
+            hil_id = "0"
+            overridable_switches_dict = "{}"
+            signal = ""
+            model_load_legacy = "0"
+        }
+
+        "core/Limit" {
+            upper_limit = "[\'inf\']"
+            lower_limit = "[\'-inf\']"
+            execution_rate = "inherit"
+        }
+
+        "core/Probe" {
+            signal_access = "inherit"
+            addr = "0"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "generic"
+            streaming_en = "False"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Resistor" {
+            resistance = "1"
+            param_set = ""
+        }
+
+        "core/SCADA Input" {
+            signal_access = "inherit"
+            addr = "0"
+            format = "real"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "real"
+            min = "-1e6"
+            max = "1e6"
+            def_value = "0"
+            unit = " "
+            execution_rate = "100e-6"
+        }
+
+        "core/Voltage Source" {
+            sig_input = "False"
+            type = "signal generator"
+            param_set = "1phase"
+            parent_label = ""
+            dtsm_switch_name = ""
+            addr = "0"
+            spc_nb = "0"
+            execution_rate = "100e-6"
+            cpd_visible = "True"
+            enable_snb = "False"
+            snb_type = "R2"
+            R2 = "0.0"
+            L1 = "0.1"
+            override_signal_name = "False"
+            signal_name = ""
+            init_source_nature = "Constant"
+            init_const_value = "0.0"
+            init_rms_value = "0.0"
+            init_frequency = "50.0"
+            init_phase = "0.0"
+        }
+
+        "core/Current Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+
+        "core/Half Bridge" {
+            signal_access = "inherit"
+            model_type = "Global GDS oversampling"
+            ctrl_src = "Digital input per switch"
+            op_mode = "Fixed carrier frequency"
+            carrier_freq = "10000.0"
+            phase_op_mode = "Fixed carrier phase offset"
+            carr_ph_offset = "0.0"
+            d_time = "5e-6"
+            ref_sig_min_max = "[-1.0, 1.0]"
+            load_mode = "on min"
+            execution_rate = "inherit"
+            S_top = "1"
+            S_top_logic = "active high"
+            S_bot = "2"
+            S_bot_logic = "active high"
+            S_top_I = "False"
+            S_bot_I = "False"
+            _control_property = "all high"
+            switches_names_at_mask = "[\'S1\', \'S2\']"
+            switches_names_at_mask_previous = "[\'S_top\', \'S_bot\']"
+            pwm_enabling = "False"
+            pwm_enable_di = "13"
+            pwm_enable_inv = "active high"
+            delay_enabled = "False"
+            fixed_delay = "1e-6"
+            var_delay_lut = "[-10.0, 1e-6, 10.0, 1e-6]"
+            preview_var_delay = "Preview"
+            vout_cmp_pullup_mode = "False"
+            vout_cmp_timeout = "5e-6"
+            show_monitoring = "False"
+            fvd = "False"
+            losses_estimation = "False"
+            load_xml_en = "User tables"
+            fvd_def_method = "Voltage and Resistance"
+            Switch_type = "IGBT"
+            Import_igbt_xml = "not selected"
+            Import_diode_xml = "not selected"
+            xml_data = "{}"
+            transistor_data = "{\'package_class\': \'IGBT\', \'variables\': {}, \'constants\': {}, \'custom_tables\': {}, \'turn_on_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.4068, 1.001, 1.822]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.6317, 1.38, 1.784]]], \'parsed_formula\': \'E_turn_on_losses\'}, \'turn_off_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.6, 0.88, 1.177]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.9094, 1.25, 1.784]]], \'parsed_formula\': \'E_turn_off_losses\'}, \'conduction_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0], \'temperature_axis\': [25.0, 125.0], \'voltage_drop\': [[0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31], [0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7]], \'parsed_formula\': \'v_conduction_losses\'}, \'c_function_code\': {\'output_fnc\': \'E_turn_on_losses = lookup3d(turn_on_losses_table, i, v, T, current_axis_turn_on_losses, voltage_axis_turn_on_losses, temperature_axis_turn_on_losses, 4, 2, 2);\nE_turn_off_losses = lookup3d(turn_off_losses_table, i, v, T,current_axis_turn_off_losses, voltage_axis_turn_off_losses, temperature_axis_turn_off_losses, 4, 2, 2);\nv_conduction_losses = lookup2d(conduction_losses_table, i, T,current_axis_conduction_losses, temperature_axis_conduction_losses, 12, 2);\ne_t_on = E_turn_on_losses;\ne_t_off = E_turn_off_losses;\nv_ce = v_conduction_losses;\n\', \'arb_defs\': \'real current_axis_turn_off_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_off_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_off_losses[2] = { 25.0, 125.0 };\nreal E_turn_off_losses;\nreal turn_off_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.88, 1.177, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9094, 1.25, 1.784 };\nreal current_axis_conduction_losses[12] = { 0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0 };\nreal temperature_axis_conduction_losses[2] = { 25.0, 125.0 };\nreal v_conduction_losses;\nreal conduction_losses_table[24] = { 0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31, 0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7 };\nreal current_axis_turn_on_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_on_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_on_losses[2] = { 25.0, 125.0 };\nreal E_turn_on_losses;\nreal turn_on_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.4068, 1.001, 1.822, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6317, 1.38, 1.784 };\n\'}}"
+            diode_data = "{\'package_class\': \'Diode\', \'variables\': {}, \'constants\': {}, \'custom_tables\': {}, \'turn_on_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.4068, 1.001, 1.822]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.6317, 1.38, 1.784]]], \'parsed_formula\': \'E_turn_on_losses\'}, \'turn_off_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.6, 0.88, 1.177]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.9094, 1.25, 1.784]]], \'parsed_formula\': \'E_turn_off_losses\'}, \'conduction_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0], \'temperature_axis\': [25.0, 125.0], \'voltage_drop\': [[0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31], [0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7]], \'parsed_formula\': \'v_conduction_losses\'}, \'c_function_code\': {\'output_fnc\': \'E_turn_on_losses = lookup3d(turn_on_losses_table, i, v, T, current_axis_turn_on_losses, voltage_axis_turn_on_losses, temperature_axis_turn_on_losses, 4, 2, 2);\nE_turn_off_losses = lookup3d(turn_off_losses_table, i, v, T,current_axis_turn_off_losses, voltage_axis_turn_off_losses, temperature_axis_turn_off_losses, 4, 2, 2);\nv_conduction_losses = lookup2d(conduction_losses_table, i, T,current_axis_conduction_losses, temperature_axis_conduction_losses, 12, 2);\ne_t_on = E_turn_on_losses;\ne_t_off = E_turn_off_losses;\nv_ce = v_conduction_losses;\n\', \'arb_defs\': \'real current_axis_turn_off_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_off_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_off_losses[2] = { 25.0, 125.0 };\nreal E_turn_off_losses;\nreal turn_off_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.88, 1.177, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9094, 1.25, 1.784 };\nreal current_axis_conduction_losses[12] = { 0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0 };\nreal temperature_axis_conduction_losses[2] = { 25.0, 125.0 };\nreal v_conduction_losses;\nreal conduction_losses_table[24] = { 0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31, 0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7 };\nreal current_axis_turn_on_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_on_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_on_losses[2] = { 25.0, 125.0 };\nreal E_turn_on_losses;\nreal turn_on_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.4068, 1.001, 1.822, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6317, 1.38, 1.784 };\n\'}}"
+            user_vars_transistor = "User variables transistor"
+            user_vars_diode = "User variables diode"
+            Vce = "1.3"
+            Rce = "0"
+            Vd = "1.2"
+            Rd = "0"
+            i_sw = "[0.0, 6.0, 12.0, 18.0, 24.0]"
+            v_sw = "[0.0, 600.0]"
+            temp_sw = "[25.0, 50.0, 75.0, 100.0, 125.0]"
+            vce_table_out = "[1.3, 1.3, 1.3, 1.3, 1.3]"
+            vd_table_out = "[1.2, 1.2, 1.2, 1.2, 1.2]"
+            et_on_table_out = "[[0.0, 0.0275e-3, 0.15e-3, 0.275e-3, 0.3e-3], [0.35*3.8e-3, 0.4*3.8e-3, 0.8*3.8e-3, 0.68*3.8e-3, 0.9*3.8e-3], [0.65*3.8e-3, 0.9*3.8e-3, 1.2*3.8e-3, 1.5*3.8e-3, 1.7*3.8e-3], [0.9*3.8e-3, 1.3*3.8e-3, 1.7*3.8e-3, 1.9*3.8e-3, 2.25*3.8e-3], [1.1*3.8e-3, 1.7*3.8e-3, 2.1*3.8e-3, 2.3*3.8e-3, 2.5*3.8e-3]]"
+            et_off_table_out = "[[0.0, 0.0275e-3, 0.15e-3, 0.275e-3, 0.3e-3], [0.35*2.1e-3, 0.4*2.1e-3, 0.8*2.1e-3, 0.68*2.1e-3, 0.9*2.1e-3], [0.65*2.1e-3, 0.9*2.1e-3, 1.2*2.1e-3, 1.5*2.1e-3, 1.7*2.1e-3], [0.9*2.1e-3, 1.3*2.1e-3, 1.7*2.1e-3, 1.9*2.1e-3, 2.25*2.1e-3], [1.1*2.1e-3, 1.7*2.1e-3, 2.1*2.1e-3, 2.3*2.1e-3, 2.5*2.1e-3]]"
+            ed_off_table_out = "[[0.0, 0.0275e-3, 0.15e-3, 0.275e-3, 0.3e-3], [0.35*2.2e-3, 0.4*2.2e-3, 0.8*2.2e-3, 0.68*2.2e-3, 0.9*2.2e-3], [0.65*2.2e-3, 0.9*2.2e-3, 1.2*2.2e-3, 1.5*2.2e-3, 1.7*2.2e-3], [0.9*2.2e-3, 1.3*2.2e-3, 1.7*2.2e-3, 1.9*2.2e-3, 2.25*2.2e-3], [1.1*2.2e-3, 1.7*2.2e-3, 2.1*2.2e-3, 2.3*2.2e-3, 2.5*2.2e-3]]"
+            load_switching_data_from_xml = "Import losses data from xml files"
+            temp_estimation = "False"
+            thermal_networks_type = "Foster"
+            switch_Rth = "[0.159, 0.133, 0.120, 0.038]"
+            switch_Tth = "[1.1e-1, 1.56e-2, 1.35e-3, 1.51e-4]"
+            switch_Cth = "[0.0029, 0.0097, 0.1068, 0.8500]"
+            diode_Rth = "[0.159, 0.133, 0.120, 0.038]"
+            diode_Tth = "[1.1e-1, 1.56e-2, 1.35e-3, 1.51e-4]"
+            diode_Cth = "[0.0029, 0.0097, 0.1068, 0.8500]"
+            loss_exec_rate = "100e-6"
+            visualize_luts = "Visualize Lookup Tables"
+            show_cnt_out = "False"
+            PESB_Optimization = "True"
+            dtv_flag_en = "True"
+            reserved_parameter1 = "0"
+            predictive_diode_turn_off = "False"
+        }
+
+        "core/Single Pole Single Throw Contactor" {
+            signal_access = "inherit"
+            switches_option = "False"
+            resistance = "1.0"
+            ctrl_src = "Digital input"
+            ctrl_mode = "switch"
+            Sa = "1"
+            Sa_logic = "active high"
+            pwm_enabling = "False"
+            pwm_enable_di = "13"
+            pwm_enable_inv = "active high"
+            enable_fb_out = "False"
+            fb_out_type = "real"
+            execution_rate = "inherit"
+            dtsm_switch_name = ""
+            dtsm_switch_ctrl = ""
+            initial_state = "off"
+            on_delay = "0"
+            off_delay = "0"
+            switching = "any current"
+            hide_int_meas = "False"
+        }
+
+        "core/Voltage Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+    }
+
+    CODE model_init
+        # Numpy module is imported as 'np'
+        # Scipy module is imported as 'sp'
+        # The Schematic API is imported as 'mdl'
+        # To get the model file path, use 'mdl.get_model_file_path()'
+        # To print information to the console, use info()
+        
+        Ts = 100e-6
+    ENDCODE
+}

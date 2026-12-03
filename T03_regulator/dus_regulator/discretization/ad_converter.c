@@ -2,9 +2,13 @@
  * @file    ad_converter.c
  * @brief   A/D konverzija preko ADC-a A, B i C mikrokontrolera F28379D.
  *
- * Svaki ulaz ima svoj SOC (start of conversion): zapamcen pin i trajanje
- * odabiranja. Merenje se pokrece softverski, a kraj konverzije se ceka
- * proverom flega ADCINT1.
+ * Mikrokontroler ima cetiri nezavisna ADC modula (A, B, C, D), od kojih kartica koristi tri.
+ * Svaki modul ima 16 SOC-ova (start of conversion): SOC pamti koji pin se meri, koliko dugo se
+ * odabira i sta pokrece merenje. Ovde svaki ulaz ima svoj SOC, merenje se pokrece softverski,
+ * a kraj konverzije se ceka proverom flega ADCINT1.
+ *
+ * Konverzija ima dve faze: odabiranje (kondenzator ADC-a se puni na napon pina, 100 ns) i
+ * kvantizaciju (napon se pretvara u 12-bitni broj). Ceo postupak traje oko 0.5 us.
  */
 #include <stdbool.h>
 #include "driverlib.h"
@@ -13,10 +17,11 @@
 #include "ad_converter.h"
 
 #define ADC_POWER_UP_US         1000U   /* cekanje posle ukljucenja ADC-a [us] */
-#define SAMPLE_WINDOW_CYCLES    20U     /* 100 ns, najmanje je 75 ns */
+#define SAMPLE_WINDOW_CYCLES    20U     /* odabiranje: 20 taktova = 100 ns (min. 75 ns) */
 #define MAX_WAIT_CHECKS         100U    /* oko 5 us */
 #define DROPPED_BITS            (AD_HARDWARE_BITS - AD_BITS)   /* odbaceni najnizi biti */
 
+/** ADC modul mikrokontrolera. */
 typedef enum
 {
     ADC_A,
@@ -25,10 +30,11 @@ typedef enum
     ADC_COUNT
 } AdcId;
 
-/* registri ADC modula i registri sa rezultatima, redom A, B, C */
+/* adrese registara ADC modula (podesavanje) i registara sa rezultatima, redom A, B, C */
 static const uint32_t adcBase[ADC_COUNT]    = { ADCA_BASE,       ADCB_BASE,       ADCC_BASE       };
 static const uint32_t resultBase[ADC_COUNT] = { ADCARESULT_BASE, ADCBRESULT_BASE, ADCCRESULT_BASE };
 
+/** Veza ulaza MCU-a sa ADC modulom, njegovim pinom i SOC-om. */
 typedef struct
 {
     AdcId          adc;     /* ADC modul: A, B ili C        */
@@ -63,12 +69,18 @@ static const AdcChannel channelMap[MCU_AI_COUNT] =
 static bool adcPowered[ADC_COUNT];         /* ADC modul je ukljucen          */
 static bool channelReady[MCU_AI_COUNT];    /* ulaz je pripremljen za merenje */
 
+/** Podesava i ukljucuje jedan ADC modul. */
 static void powerUpAdc(uint32_t base)
 {
-    ADC_setPrescaler(base, ADC_CLK_DIV_4_0);                /* 200 MHz / 4 = 50 MHz */
+    /* takt ADC-a: 200 MHz / 4 = 50 MHz, najveca ucestanost za ovaj ADC */
+    ADC_setPrescaler(base, ADC_CLK_DIV_4_0);
+    /* 12 bita, napon pina u odnosu na masu (VREFLO); ucitava i fabricke korekcije modula */
     ADC_setMode(base, ADC_RESOLUTION_12BIT, ADC_MODE_SINGLE_ENDED);
-    ADC_setInterruptPulseMode(base, ADC_PULSE_END_OF_CONV); /* fleg kad je rezultat upisan */
+    /* fleg kraja konverzije se postavlja kad je rezultat upisan, a ne posle odabiranja */
+    ADC_setInterruptPulseMode(base, ADC_PULSE_END_OF_CONV);
+    /* fleg ADCINT1 je ukljucen: program ga cita, prekid procesora se ne koristi */
     ADC_enableInterrupt(base, ADC_INT_NUMBER1);
+    /* ukljucuje napajanje analognog dela; pre prvog merenja ceka se ADC_POWER_UP_US */
     ADC_enableConverter(base);
 }
 
@@ -89,6 +101,7 @@ void ADConverter_init(McuAnalogInput input)
         adcPowered[ch->adc] = true;
     }
 
+    /* SOC pamti pin i trajanje odabiranja, a merenje pokrece samo softver (ADC_forceSOC) */
     ADC_setupSOC(adcBase[ch->adc], ch->soc, ADC_TRIGGER_SW_ONLY, ch->pin, SAMPLE_WINDOW_CYCLES);
     channelReady[input] = true;
 }
@@ -108,16 +121,21 @@ float ADConverter_sample(McuAnalogInput input)
     base = adcBase[ch->adc];
 
     /* odabiranje */
+    /* fleg ADCINT1 prati kraj konverzije bas ovog SOC-a */
     ADC_setInterruptSource(base, ADC_INT_NUMBER1, ch->soc);
+    /* brise fleg prethodnog merenja */
     ADC_clearInterruptStatus(base, ADC_INT_NUMBER1);
+    /* softverski pokrece konverziju: odabiranje pina, zatim kvantizacija */
     ADC_forceSOC(base, ch->soc);
 
-    /* kvantizacija; ako ADC ne odgovori, ostaje prethodni rezultat */
+    /* kvantizacija, ako ADC ne odgovori, ostaje prethodni rezultat */
+    /* ADC_getInterruptStatus vraca true kada je fleg postavljen, odnosno rezultat upisan */
     while (!ADC_getInterruptStatus(base, ADC_INT_NUMBER1) && (checks < MAX_WAIT_CHECKS))
     {
         checks++;
     }
 
+    /* cita 12-bitni rezultat SOC-a iz registara rezultata (0 .. 4095), pa odbacuje najnize bite */
     code = ADC_readResult(resultBase[ch->adc], ch->soc) >> DROPPED_BITS;
     return (float)code * AD_LSB_V;
 }

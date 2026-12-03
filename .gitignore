@@ -14,3 +14,7 @@ docs/t03/referenca/
 # Python
 __pycache__/
 *.pyc
+.cache/
+
+# THCC: prevedeni modeli
+*Target files/

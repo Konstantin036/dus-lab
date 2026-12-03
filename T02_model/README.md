@@ -3,7 +3,7 @@
 Uputstvo za ovaj termin objavljeno je kao PDF na Canvas-u predmeta
 **Digitalni upravljački sistemi**:
 
-**[canvas.ftn.uns.ac.rs](https://canvas.ftn.uns.ac.rs)** → Digitalni upravljački sistemi → Računarske vežbe
+**[canvas.ftn.uns.ac.rs](https://canvas.ftn.uns.ac.rs)** → Digitalni upravljački sistemi → Laboratorijske vežbe
 
 ## Sadržaj uputstva
 

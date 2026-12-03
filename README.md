@@ -1,6 +1,6 @@
-# DUS – računarske vežbe
+# Digitalni upravljački sistemi – laboratorijske vežbe
 
-Materijali za računarske vežbe iz predmeta **Digitalni upravljački sistemi**,
+Materijali za laboratorijske vežbe iz predmeta **Digitalni upravljački sistemi**,
 Fakultet tehničkih nauka, Univerzitet u Novom Sadu, školska 2026/2027.
 
 Na vežbama se regulator izvršava na mikrokontroleru TI LAUNCHXL-F28379D, a objekat

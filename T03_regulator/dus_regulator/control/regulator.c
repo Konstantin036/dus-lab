@@ -1,9 +1,12 @@
 /**
  * @file    regulator.c
  * @brief   Diskretni PID regulator faktora ispune.
+ *
+ * Jednacine, parametri i redosled racunanja opisani su u regulator.h.
  */
 #include "regulator.h"
 
+/** Ogranicava x na opseg [lo, hi], koristi se za zasicenje faktora ispune. */
 static float sat(float x, float lo, float hi)
 {
     if (x > hi)
