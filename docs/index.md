@@ -95,7 +95,7 @@ flowchart LR
 |:---:|---|---|
 | 1 | C-HIL postavka, instalacija THCC, CCS i C2000Ware | uputstvo na Canvas-u |
 | 2 | Model pretvarača, usrednjavanje, linearizacija, funkcija prenosa | uputstvo na Canvas-u |
-| 3 | Digitalni ekvivalent, PID regulator, implementacija u jeziku C | uputstvo na Canvas-u, [projekat](t03/index.md) |
+| 3 | PID regulator, implementacija u jeziku C | uputstvo na Canvas-u, [projekat](t03/index.md) |
 | 4 | Integralni wind-up i zaštita od njega | – |
 | 5 | Ocenjivanje | – |
 
