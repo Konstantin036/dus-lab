@@ -89,10 +89,10 @@ html_theme_options = {
         "image_dark": "_static/img/logo-dark.svg",
         "alt_text": project,
     },
-    "navbar_start": ["navbar-logo"],
-    "navbar_center": ["navbar-nav"],
+    "navbar_start": ["navbar-logo", "navbar-nav"],
+    "navbar_center": ["search-button-field"],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
-    "navbar_persistent": ["search-button-field"],
+    "navbar_persistent": ["search-button"],     # samo na uskim ekranima (dus.css)
     "navbar_align": "left",
     "header_links_before_dropdown": 6,
     "icon_links": [

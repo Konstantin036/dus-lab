@@ -1187,8 +1187,8 @@ ol.dus-timeline > li:nth-child(3)::before {
 /* uža leva traka: više mesta za tekst i dijagrame */
 @media (min-width: 960px) {
   .bd-sidebar-primary {
-    flex: 0 0 16rem;
-    max-width: 16rem;
+    flex: 0 0 15rem;
+    max-width: 15rem;
   }
 }
 
@@ -1283,8 +1283,8 @@ nav.bd-links code,
 
 @media (min-width: 1200px) {
   .bd-sidebar-secondary {
-    flex: 0 0 15rem;
-    max-width: 15rem;
+    flex: 0 0 13.5rem;
+    max-width: 13.5rem;
     padding-left: 1rem;
     padding-right: .75rem;
   }
@@ -1384,4 +1384,78 @@ nav.bd-links code,
 /* tema u tamnom režimu invertuje dijagrame; boje su već iz palete sajta */
 html[data-theme="dark"] pre.mermaid > svg {
   filter: none;
+}
+
+/* Zaglavlje preko cele širine: znak i odeljci skroz levo, pretraga na sredini */
+.bd-header .bd-header__inner,
+.bd-container .bd-container__inner {
+  max-width: none;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.bd-sidebar-primary {
+  padding-left: 1rem;
+  padding-right: .75rem;
+}
+
+@media (min-width: 960px) {
+  .bd-header .navbar-header-items__start {
+    flex: 1 1 0;
+    margin-right: 0;
+  }
+  .bd-header .navbar-header-items__center {
+    flex: 0 0 auto;
+    margin: 0 auto;
+  }
+  .bd-header .navbar-header-items__end {
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+  .bd-header .navbar-header-items__start .navbar-nav {
+    margin-left: 1.5rem;
+  }
+  .bd-header .navbar-header-items__center .search-button-field {
+    min-width: 14rem;
+  }
+  /* ikonica pretrage je za uske ekrane; na širokim je polje na sredini */
+  .bd-header .navbar-persistent--container {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* pretraga tačno na sredini zaglavlja, nezavisno od širine leve i desne grupe */
+  .bd-header .bd-header__inner {
+    position: relative;
+  }
+  .bd-header .navbar-header-items__center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 959.98px) {
+  /* na uskim ekranima odeljci su u meniju (☰) */
+  .bd-header .navbar-header-items__start .navbar-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bd-header .navbar-header-items__center .search-button-field {
+    min-width: 22rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .bd-header .navbar-header-items__start .navbar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+  .bd-header .navbar-header-items__start .nav-link {
+    white-space: nowrap;
+  }
 }
