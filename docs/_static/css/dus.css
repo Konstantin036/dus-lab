@@ -160,7 +160,7 @@ body {
 
 .bd-article p,
 .bd-article li {
-  max-width: 52rem;
+  max-width: none;
 }
 
 .dus-lead,
@@ -1269,7 +1269,24 @@ nav.bd-links code,
 /* srednja kolona koristi sav prostor između bočnih traka */
 @media (min-width: 1200px) {
   .bd-main .bd-content .bd-article-container {
-    max-width: 62rem;
+    max-width: none;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Raspored: bočne kolone široke koliko im sadržaj traži, srednja dobija ostatak.
+   Strana je šira od podrazumevane (88rem) da na širokim ekranima ne ostaje prazno sa strane. */
+.bd-page-width {
+  max-width: 108rem;
+}
+
+@media (min-width: 1200px) {
+  .bd-sidebar-secondary {
+    flex: 0 0 15rem;
+    max-width: 15rem;
+    padding-left: 1rem;
+    padding-right: .75rem;
   }
 }
 
