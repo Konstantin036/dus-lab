@@ -43,7 +43,7 @@ WORDS = {
     "zadrske": "zadrške", "zadrzan": "zadržan", "zadrzao": "zadržao",
     "zajednickim": "zajedničkim", "zakljucane": "zaključane", "zaokruzen": "zaokružen",
     "zaokruzuje": "zaokružuje", "zapamceno": "zapamćeno", "zasicenja": "zasićenja",
-    "zasicenje": "zasićenje", "zastita": "zaštita", "zastite": "zaštite", "zavrsen": "završen",
+    "zasicenje": "zasićenje", "zastita": "zaštita", "zastite": "zaštite", "zavrsen": "završen", "zavrsi": "završi",
     "zavrsenog": "završenog", "zeljeni": "željeni",
 }
 

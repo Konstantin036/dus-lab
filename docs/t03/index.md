@@ -1,3 +1,4 @@
+(termin-3)=
 # Termin 3: projekat `dus_regulator`
 
 Program meri izlazni napon pretvarača i referencu, računa faktor ispune i šalje ga nazad na
@@ -54,9 +55,9 @@ flowchart TD
 
 | Šta | Gde |
 |---|---|
-| parametri regulatora `d0`, `K`, `Ti`, `Td`, `N` | `main.c`, [`REGULATOR_PARAMS`](referenca/main.md#promenljive) |
-| jednačine regulatora | `control/regulator.c`, [`Regulator_PID`](referenca/regulator.md#Regulator_PID) |
-| izbor regulatora | `main.c`, jedan poziv u [`controlStep`](referenca/main.md#controlStep) |
+| parametri regulatora `d0`, `K`, `Ti`, `Td`, `N` | `main.c`, {c:var}`REGULATOR_PARAMS` |
+| jednačine regulatora | `control/regulator.c`, {c:func}`Regulator_PID` |
+| izbor regulatora | `main.c`, jedan poziv u {c:func}`controlStep` |
 | perioda odabiranja `SAMPLE_PERIOD_S` | [`discretization.h`](referenca/discretization.md) |
 | rezolucija A/D (`AD_BITS`) i D/A (`DA_BITS`) | [`discretization.h`](referenca/discretization.md) |
 
@@ -72,3 +73,35 @@ odabiranja, pa je posle svake izmene dovoljno ponovo prevesti projekat.
 | faktor ispune `d` | AI3 | `MCU_AO3` | `napon na pinu = 3.3 × d` |
 | program radi | DI2 | GPIO1 | pin menja stanje svake 1 ms |
 | pretvarač spreman | DO1 | GPIO61 | 1 = PWM radi i meki start je završen |
+
+```{toctree}
+:caption: Uputstva
+:hidden:
+
+rad-sa-postavkom
+```
+
+```{toctree}
+:caption: Objašnjenja
+:hidden:
+
+korak-upravljanja
+zastita
+```
+
+```{toctree}
+:caption: Referenca
+:hidden:
+
+Pregled modula <referenca/index>
+referenca/main
+referenca/regulator
+referenca/discretization
+referenca/ad-converter
+referenca/da-converter
+referenca/control-loop
+referenca/heartbeat
+referenca/power-stage
+referenca/board
+referenca/led
+```

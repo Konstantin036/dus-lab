@@ -6,10 +6,11 @@
 .DS_Store
 Thumbs.db
 
-# dokumentacija (MkDocs, Doxygen)
+# dokumentacija (Sphinx, Doxygen)
 build/
 site/
 docs/t03/referenca/
+docs/locales/**/*.mo
 
 # Python
 __pycache__/

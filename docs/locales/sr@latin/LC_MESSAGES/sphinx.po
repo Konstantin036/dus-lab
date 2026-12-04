@@ -1,0 +1,86 @@
+# Natpisi teme PyData Sphinx Theme na srpskom (latinica). Sphinx ih prevodi u .mo pri build-u.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr@latin\n"
+
+msgid "Click to expand"
+msgstr "Klik za proširenje"
+
+msgid "Click to collapse"
+msgstr "Klik za skupljanje"
+
+msgid "Skip to main content"
+msgstr "Pređi na sadržaj"
+
+msgid "Back to top"
+msgstr "Na vrh"
+
+msgid "Search"
+msgstr "Pretraga"
+
+msgid "Error"
+msgstr "Greška"
+
+msgid "Please activate JavaScript to enable the search functionality."
+msgstr "Za pretragu je potreban JavaScript."
+
+msgid "Breadcrumb"
+msgstr "Putanja"
+
+msgid "Home"
+msgstr "Početna"
+
+msgid "Edit on %(provider)s"
+msgstr "Izmeni na %(provider)s"
+
+msgid "Edit"
+msgstr "Izmeni"
+
+msgid "Last updated on %(last_updated)s."
+msgstr "Poslednja izmena: %(last_updated)s"
+
+msgid "On this page"
+msgstr "Na ovoj strani"
+
+msgid "previous page"
+msgstr "prethodna strana"
+
+msgid "previous"
+msgstr "prethodna"
+
+msgid "next page"
+msgstr "sledeća strana"
+
+msgid "next"
+msgstr "sledeća"
+
+msgid "Collapse Sidebar"
+msgstr "Sakrij bočnu traku"
+
+msgid "Expand Sidebar"
+msgstr "Prikaži bočnu traku"
+
+msgid "Section Navigation"
+msgstr "Navigacija odeljka"
+
+msgid "Show Source"
+msgstr "Prikaži izvor"
+
+msgid "Color mode"
+msgstr "Tema"
+
+msgid "Light"
+msgstr "Svetla"
+
+msgid "Dark"
+msgstr "Tamna"
+
+msgid "System Settings"
+msgstr "Kao sistem"
+
+msgid "Announcement"
+msgstr "Obaveštenje"
+
+msgid "Site navigation"
+msgstr "Navigacija sajta"

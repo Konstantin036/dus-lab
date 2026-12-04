@@ -50,12 +50,14 @@ razmak između dva koraka uvek T.
 `ControlLoop_start(SAMPLE_PERIOD_S, controlStep)` predaje tajmeru *adresu* funkcije koju
 treba da poziva. Tako modul `board/control_loop` ne zna ništa o regulatoru i ne uključuje
 `main.c`: isti modul bi radio i sa potpuno drugim programom. Tip te funkcije je
-[`ControlStepFunction`](referenca/control-loop.md), funkcija bez parametara i bez povratne
+{c:type}`ControlStepFunction`, funkcija bez parametara i bez povratne
 vrednosti.
 
 ## Korak po korak
 
-```c title="T03_regulator/dus_regulator/main.c"
+```{code-block} c
+:caption: T03_regulator/dus_regulator/main.c
+
 static void controlStep(void)
 {
     float r = VOLTS_PER_PIN_VOLT * ADConverter_sample(MCU_AI2); // (1)!
@@ -84,12 +86,13 @@ static void controlStep(void)
 }
 ```
 
+{.dus-annotations}
 1.  `ADConverter_sample` pokreće jednu A/D konverziju i vraća napon na pinu u voltima,
     0 .. 3.0 V. HIL na izlaz AO2 šalje referencu podeljenu sa 25, pa se množenjem sa
     `VOLTS_PER_PIN_VOLT = 25` dobija referenca u voltima pretvarača. Isto važi za izlazni napon
-    na AO1. Detalji: [A/D konverzija](referenca/ad-converter.md#ADConverter_sample).
+    na AO1. Detalji: {c:func}`ADConverter_sample`.
 2.  HIL javlja da li pretvarač zaista radi: PWM je uključen i meki start je završen. Detalji:
-    [Zaštita i redosled rada](zastita.md#pretvarac-spreman).
+    {ref}`Zaštita i redosled rada <pretvarac-spreman>`.
 3.  `loop.closed` se menja iz prozora **Expressions** u CCS-u dok program radi. Na početku je 0,
     pa pretvarač radi u otvorenoj sprezi sa `d = d0`. Regulator radi samo kada je sprega
     zatvorena **i** pretvarač spreman.
@@ -100,17 +103,18 @@ static void controlStep(void)
     stanje i pamti poslednje merenje. Kada regulator krene, prvi korak počinje od `d0`, bez skoka.
 6.  HIL čita faktor ispune kao napon na ulazu AI3: `d = AI3 / 3.3`. `DAConverter_write`
     postavlja taj napon preko PWM signala i RC filtra. Detalji:
-    [D/A konverzija](referenca/da-converter.md#DAConverter_write).
+    {c:func}`DAConverter_write`.
 7.  Signali se upisuju u strukturu `loop` samo da bi se videli u **Expressions**. Na
     upravljanje ne utiču.
 
+(otvorena-i-zatvorena-sprega)=
 ## Otvorena i zatvorena sprega
 
 Program uvek kreće u otvorenoj sprezi: `loop.closed = 0`, `d = d0`. Tako se najpre proverava
 da li pretvarač u radnoj tački daje očekivani napon, pa tek onda uključuje regulator.
 
 Prelaz u zatvorenu spregu mora biti bez udara. Zato se, dok je sprega otvorena, u svakom
-koraku poziva [`Regulator_reset`](referenca/regulator.md#Regulator_reset):
+koraku poziva {c:func}`Regulator_reset`:
 
 | Stanje | Vrednost posle `Regulator_reset(&regulator, y)` | Zašto |
 |---|---|---|
@@ -128,7 +132,7 @@ udara.
 
 Regulator ima **stanje**: integralno i diferencijalno dejstvo i prethodno merenje moraju da se
 pamte od jednog koraka do drugog. Sve to, zajedno sa parametrima i izračunatim koeficijentima,
-nalazi se u jednoj strukturi tipa [`Regulator`](referenca/regulator.md#Regulator).
+nalazi se u jednoj strukturi tipa {c:struct}`Regulator`.
 
 - **Struktura** drži na okupu sve što pripada jednom regulatoru. U **Expressions** se jednim
   unosom, `regulator`, vidi celo njegovo stanje, a u programu bi mogla da postoje i dva

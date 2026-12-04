@@ -2,7 +2,8 @@ name: Dokumentacija
 
 on:
   push:
-    branches: [main]
+    # docs: pregled dokumentacije pre spajanja u main
+    branches: [main, docs]
   workflow_dispatch:
 
 permissions:
@@ -25,11 +26,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Doxygen
-        run: sudo apt-get update && sudo apt-get install -y doxygen
-      - name: MkDocs
+        # ista verzija kao lokalno, da XML opis koda bude isti
+        run: |
+          curl -sSL -o doxygen.tar.gz https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz
+          tar -xzf doxygen.tar.gz
+          echo "DOXYGEN=$PWD/doxygen-1.18.0/bin/doxygen" >> "$GITHUB_ENV"
+      - name: Sphinx
         run: pip install -r tools/docs/requirements.txt
       - name: Build
-        run: mkdocs build --strict
+        run: sphinx-build -E -W --keep-going -b html docs site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -1,0 +1,1275 @@
+/* Izgled sajta.
+ *
+ * Raspored, pretraga i navigacija su iz teme PyData Sphinx Theme; ovde su boje, tipografija
+ * i nekoliko komponenti (početna strana, referenca, napomene u kodu, oblačići pojmova).
+ * Pravila:
+ *   - jedna boja teksta, jedna boja veza (plava), jedan akcenat (narandžasta) za ono što
+ *     je aktivno ili važno;
+ *   - ivice su tanke linije, senke samo na elementima koji lebde (oblačići);
+ *   - nijedan ukras ne postoji bez informacije: grafik na početnoj je stvarni odziv
+ *     zatvorene sprege, a znak sajta su odbirci tog odziva.
+ */
+
+/* ---- Paleta ------------------------------------------------------------------------- */
+html[data-theme="light"] {
+  --dus-ink: #16202c;
+  --dus-ink-muted: #4a5666;
+  --dus-ink-faint: #6b7686;
+  --dus-link: #0f5ea8;
+  --dus-link-hover: #0a4a86;
+  --dus-accent: #e35205;
+  --dus-accent-strong: #c24400;
+  --dus-accent-bg: #fff4ec;
+  --dus-rule: #e3e7ec;
+  --dus-rule-strong: #c9d0d8;
+  --dus-surface: #f6f8fa;
+  --dus-surface-2: #eef1f5;
+  --dus-bg: #ffffff;
+  --dus-shadow: 0 1px 2px rgba(22, 32, 44, .06), 0 8px 24px rgba(22, 32, 44, .10);
+
+  --pst-color-primary: var(--dus-ink);
+  --pst-color-secondary: var(--dus-accent);
+  --pst-color-accent: var(--dus-accent);
+  --pst-color-text-base: var(--dus-ink);
+  --pst-color-text-muted: var(--dus-ink-muted);
+  --pst-color-heading: var(--dus-ink);
+  --pst-color-background: var(--dus-bg);
+  --pst-color-on-background: var(--dus-bg);
+  --pst-color-surface: var(--dus-surface);
+  --pst-color-on-surface: var(--dus-rule);
+  --pst-color-border: var(--dus-rule);
+  --pst-color-border-muted: var(--dus-rule);
+  --pst-color-shadow: rgba(22, 32, 44, .08);
+  --pst-color-link: var(--dus-link);
+  --pst-color-link-hover: var(--dus-link-hover);
+  --pst-color-inline-code: #8a3b06;
+  --pst-color-inline-code-links: var(--dus-link);
+  --pst-color-target: var(--dus-accent-bg);
+  --pst-color-table-row-hover-bg: var(--dus-surface);
+  --pst-color-info: #0f5ea8;
+  --pst-color-info-bg: #eef5fc;
+  --pst-color-warning: var(--dus-accent);
+  --pst-color-warning-bg: var(--dus-accent-bg);
+  --sd-color-primary: var(--dus-accent);
+  --sd-color-primary-highlight: var(--dus-accent-strong);
+  --sd-color-primary-text: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --dus-ink: #e6ebf1;
+  --dus-ink-muted: #a9b4c2;
+  --dus-ink-faint: #8693a3;
+  --dus-link: #79b4ef;
+  --dus-link-hover: #a3cbf4;
+  --dus-accent: #ff8a4c;
+  --dus-accent-strong: #ffa575;
+  --dus-accent-bg: #2b1f18;
+  --dus-rule: #26303b;
+  --dus-rule-strong: #384350;
+  --dus-surface: #141a22;
+  --dus-surface-2: #1a222c;
+  --dus-bg: #0f141a;
+  --dus-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .45);
+
+  --pst-color-primary: var(--dus-ink);
+  --pst-color-secondary: var(--dus-accent);
+  --pst-color-accent: var(--dus-accent);
+  --pst-color-text-base: #d7dde5;
+  --pst-color-text-muted: var(--dus-ink-muted);
+  --pst-color-heading: var(--dus-ink);
+  --pst-color-background: var(--dus-bg);
+  --pst-color-on-background: var(--dus-surface);
+  --pst-color-surface: var(--dus-surface);
+  --pst-color-on-surface: var(--dus-rule);
+  --pst-color-border: var(--dus-rule);
+  --pst-color-border-muted: var(--dus-rule);
+  --pst-color-shadow: rgba(0, 0, 0, .3);
+  --pst-color-link: var(--dus-link);
+  --pst-color-link-hover: var(--dus-link-hover);
+  --pst-color-inline-code: #ffad7a;
+  --pst-color-inline-code-links: var(--dus-link);
+  --pst-color-target: var(--dus-accent-bg);
+  --pst-color-table-row-hover-bg: var(--dus-surface);
+  --pst-color-info: #79b4ef;
+  --pst-color-info-bg: #142231;
+  --pst-color-warning: var(--dus-accent);
+  --pst-color-warning-bg: var(--dus-accent-bg);
+  --sd-color-primary: var(--dus-accent);
+  --sd-color-primary-highlight: var(--dus-accent-strong);
+  --sd-color-primary-text: #1a0d05;
+}
+
+/* ---- Tipografija -------------------------------------------------------------------- */
+/* Skala oko 1.25: tekst 16, h3 19, h2 24, h1 34 px. */
+html {
+  --pst-font-family-base: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pst-font-family-heading: var(--pst-font-family-base);
+  --pst-font-family-monospace: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --pst-font-size-base: 1rem;
+  --pst-font-size-h1: 2.125rem;
+  --pst-font-size-h2: 1.5rem;
+  --pst-font-size-h3: 1.1875rem;
+  --pst-font-size-h4: 1rem;
+  --pst-font-weight-heading: 600;
+  --pst-header-height: 4rem;
+  --pst-sidebar-font-size: .9rem;
+  --pst-sidebar-header-font-size: .78rem;
+  --pst-font-size-milli: .875rem;
+}
+
+body {
+  font-feature-settings: "kern", "liga", "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.bd-article {
+  line-height: 1.68;
+}
+
+.bd-article h1,
+.bd-article h2,
+.bd-article h3 {
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+
+.bd-article h1 {
+  margin-bottom: .6rem;
+}
+
+.bd-article h2 {
+  margin-top: 3rem;
+  padding-top: .25rem;
+}
+
+/* kratka narandžasta crta iznad h2: ritam strane bez punih linija */
+.bd-article section > h2::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--dus-accent);
+  margin-bottom: .85rem;
+}
+
+.bd-article h3 {
+  margin-top: 2.2rem;
+}
+
+.bd-article p,
+.bd-article li {
+  max-width: 46rem;
+}
+
+.dus-lead,
+.bd-article p.dus-lead {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--dus-ink-muted);
+  max-width: 44rem;
+  margin-bottom: 1.6rem;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+.bd-article a.reference:not(:hover) {
+  text-decoration: none;
+}
+
+code.literal,
+.bd-article code {
+  font-size: .875em;
+  padding: .08em .32em;
+  border-radius: 4px;
+  background: var(--dus-surface);
+  border: 1px solid var(--dus-rule);
+}
+
+a.reference code.literal,
+a code {
+  color: var(--dus-link);
+}
+
+/* ---- Zaglavlje ---------------------------------------------------------------------- */
+.bd-header {
+  background: color-mix(in srgb, var(--dus-bg) 88%, transparent) !important;
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--dus-rule);
+}
+
+.bd-header .navbar-brand {
+  gap: .65rem;
+}
+
+.bd-header .navbar-brand img {
+  height: 30px;
+  width: 30px;
+}
+
+.bd-header .navbar-brand p.title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--dus-ink);
+  letter-spacing: -0.005em;
+}
+
+.bd-header .navbar-nav .nav-link {
+  color: var(--dus-ink-muted);
+  font-weight: 500;
+  font-size: .95rem;
+}
+
+.bd-header .navbar-nav .nav-link:hover {
+  color: var(--dus-ink);
+  text-decoration: none;
+}
+
+.bd-header .navbar-nav li.current > .nav-link,
+.bd-header .navbar-nav .nav-link.nav-internal.current,
+.bd-header .navbar-nav li.active > .nav-link {
+  color: var(--dus-ink);
+  border-bottom: 2px solid var(--dus-accent);
+}
+
+.navbar-header-items__start .navbar-item {
+  margin-right: 1.25rem;
+}
+
+.search-button-field {
+  border-radius: 8px;
+  border: 1px solid var(--dus-rule-strong);
+  background: var(--dus-surface);
+  color: var(--dus-ink-faint);
+  min-width: 14rem;
+}
+
+.search-button-field:hover {
+  border-color: var(--dus-ink-faint);
+  box-shadow: none;
+}
+
+.search-button-field .kbd-shortcut__modifier,
+.search-button-field kbd {
+  background: var(--dus-bg);
+  border-color: var(--dus-rule-strong);
+  color: var(--dus-ink-faint);
+  box-shadow: none;
+}
+
+.theme-switch-button,
+.navbar-icon-links .nav-link {
+  color: var(--dus-ink-muted) !important;
+}
+
+/* ---- Bočne trake -------------------------------------------------------------------- */
+.bd-sidebar-primary {
+  border-right: 1px solid var(--dus-rule);
+  background: var(--dus-bg);
+}
+
+.bd-sidebar-primary .caption-text,
+nav.bd-links p.bd-links__title,
+.bd-sidebar-primary p.caption {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--dus-ink-faint);
+}
+
+nav.bd-links li > a {
+  color: var(--dus-ink-muted);
+  border-radius: 6px;
+  padding-top: .28rem;
+  padding-bottom: .28rem;
+}
+
+nav.bd-links li > a:hover {
+  color: var(--dus-ink);
+  background: var(--dus-surface);
+  text-decoration: none;
+}
+
+nav.bd-links .current > a,
+nav.bd-links li > a.current {
+  color: var(--dus-ink) !important;
+  font-weight: 600;
+  background: var(--dus-accent-bg);
+  box-shadow: inset 2px 0 0 var(--dus-accent) !important;
+}
+
+.bd-sidebar-secondary {
+  border-left: none;
+  background: transparent;
+}
+
+.toc-entry a.nav-link {
+  color: var(--dus-ink-faint);
+}
+
+.toc-entry a.nav-link.active {
+  color: var(--dus-ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--dus-accent);
+}
+
+.bd-sidebar-secondary .onthispage {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--dus-ink-faint);
+}
+
+.dus-page-meta {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--dus-rule);
+  font-size: .82rem;
+  color: var(--dus-ink-faint);
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+
+.dus-page-meta-label {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .68rem;
+  font-weight: 600;
+}
+
+.bd-breadcrumbs {
+  font-size: .82rem;
+  color: var(--dus-ink-faint);
+}
+
+/* ---- Tabele ------------------------------------------------------------------------- */
+.bd-article table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .925rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.bd-article table.table thead th {
+  font-weight: 600;
+  color: var(--dus-ink);
+  background: transparent;
+  border-bottom: 1.5px solid var(--dus-rule-strong) !important;
+  border-top: none;
+  padding: .55rem .75rem;
+  white-space: nowrap;
+}
+
+.bd-article table.table td {
+  padding: .6rem .75rem;
+  border-color: var(--dus-rule) !important;
+  vertical-align: top;
+}
+
+.bd-article table.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bd-article table.table code {
+  white-space: nowrap;
+}
+
+/* tabela bez zaglavlja (Poziva se iz / Poziva / Definicija): prva kolona kao oznaka */
+.bd-article table.table thead th:empty {
+  display: none;
+}
+
+.bd-article table.table:has(thead th:empty) thead {
+  display: none;
+}
+
+.bd-article table.table:has(thead th:empty) td:first-child {
+  width: 9.5rem;
+  color: var(--dus-ink-muted);
+  white-space: nowrap;
+}
+
+.bd-article table.table:has(thead th:empty) td:first-child strong {
+  font-weight: 500;
+}
+
+/* ---- Blokovi koda ------------------------------------------------------------------- */
+div.highlight {
+  border-radius: 8px;
+  border: 1px solid var(--dus-rule);
+  background: var(--dus-surface) !important;
+}
+
+div.highlight pre {
+  border: none;
+  background: transparent !important;
+  font-size: .86rem;
+  line-height: 1.6;
+  padding: .95rem 1.1rem;
+}
+
+div.literal-block-wrapper {
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+}
+
+div.literal-block-wrapper div.code-block-caption {
+  font-family: var(--pst-font-family-monospace);
+  font-size: .78rem;
+  color: var(--dus-ink-muted);
+  background: var(--dus-surface-2);
+  border: 1px solid var(--dus-rule);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: .45rem 1.1rem;
+}
+
+div.literal-block-wrapper div.code-block-caption + div div.highlight {
+  border-radius: 0 0 8px 8px;
+}
+
+button.copybtn {
+  border-radius: 6px;
+  border-color: var(--dus-rule-strong);
+  background: var(--dus-bg);
+}
+
+/* ---- Napomene u kodu (// (n)! u isečku) -------------------------------------------- */
+button.dus-ann {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-left: .35rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  vertical-align: .05em;
+  background: var(--dus-accent);
+  color: #fff;
+  font: 600 .72rem/1 var(--pst-font-family-base);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+html[data-theme="dark"] button.dus-ann {
+  color: #1a0d05;
+}
+
+button.dus-ann:hover,
+button.dus-ann[aria-expanded="true"] {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dus-accent) 22%, transparent);
+}
+
+button.dus-ann:focus-visible {
+  outline: 2px solid var(--dus-link);
+  outline-offset: 2px;
+}
+
+ol.dus-annotations {
+  list-style: none;
+  counter-reset: ann;
+  padding-left: 0;
+  margin-top: 1.25rem;
+}
+
+ol.dus-annotations > li {
+  counter-increment: ann;
+  position: relative;
+  padding: .55rem .75rem .55rem 2.6rem;
+  border-radius: 8px;
+  transition: background .3s ease;
+  max-width: none;
+}
+
+ol.dus-annotations > li::before {
+  content: counter(ann);
+  position: absolute;
+  left: .7rem;
+  top: .72rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--dus-accent);
+  color: #fff;
+  font: 600 .72rem/1.3rem var(--pst-font-family-base);
+  text-align: center;
+}
+
+html[data-theme="dark"] ol.dus-annotations > li::before {
+  color: #1a0d05;
+}
+
+ol.dus-annotations > li.dus-flash {
+  background: var(--dus-accent-bg);
+}
+
+.dus-ann-pop {
+  position: absolute;
+  z-index: 1060;
+  max-width: min(30rem, calc(100vw - 2rem));
+  padding: .8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--dus-rule-strong);
+  background: var(--dus-bg);
+  color: var(--dus-ink);
+  box-shadow: var(--dus-shadow);
+  font-size: .9rem;
+  line-height: 1.55;
+  animation: dus-pop .14s ease-out;
+}
+
+.dus-ann-pop p {
+  margin: 0 0 .4rem;
+}
+
+.dus-ann-pop p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes dus-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Oblačići pojmova --------------------------------------------------------------- */
+abbr[data-tip] {
+  position: relative;
+  text-decoration: underline dotted var(--dus-ink-faint);
+  text-underline-offset: .2em;
+  cursor: help;
+}
+
+abbr[data-tip]:hover::after,
+abbr[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  z-index: 1050;
+  width: max-content;
+  max-width: 20rem;
+  padding: .55rem .75rem;
+  border-radius: 8px;
+  background: var(--dus-ink);
+  color: var(--dus-bg);
+  font-size: .82rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  box-shadow: var(--dus-shadow);
+  pointer-events: none;
+}
+
+abbr[data-tip]:focus-visible {
+  outline: 2px solid var(--dus-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- Napomene (admonitions) --------------------------------------------------------- */
+.bd-article .admonition {
+  border: 1px solid var(--dus-rule);
+  border-left-width: 3px;
+  border-radius: 8px;
+  box-shadow: none;
+  background: var(--dus-surface);
+  padding: 1rem 1.25rem;
+}
+
+.bd-article .admonition > .admonition-title {
+  background: transparent;
+  font-weight: 600;
+  padding: 0 0 .35rem;
+  margin: 0;
+}
+
+.bd-article .admonition > .admonition-title::after,
+.bd-article .admonition > .admonition-title::before {
+  display: none;
+}
+
+.bd-article .admonition.dus-summary {
+  border-left-color: var(--dus-accent);
+  background: var(--dus-accent-bg);
+}
+
+.bd-article .admonition.dus-summary > .admonition-title {
+  color: var(--dus-accent-strong);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .75rem;
+}
+
+html[data-theme="dark"] .bd-article .admonition.dus-summary > .admonition-title {
+  color: var(--dus-accent);
+}
+
+.bd-article .admonition.note {
+  border-left-color: var(--dus-link);
+}
+
+/* ---- Referenca (Sphinx C domen) ----------------------------------------------------- */
+.bd-article dl.c {
+  margin: 1.5rem 0 2.25rem;
+  border: 1px solid var(--dus-rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bd-article dl.c > dt {
+  font-family: var(--pst-font-family-monospace);
+  font-size: .9rem;
+  line-height: 1.5;
+  background: var(--dus-surface);
+  border-bottom: 1px solid var(--dus-rule);
+  border-left: 3px solid var(--dus-accent);
+  padding: .7rem 1rem;
+  margin: 0;
+  text-indent: 0;
+  padding-left: 1rem;
+  scroll-margin-top: calc(var(--pst-header-height) + 1rem);
+}
+
+.bd-article dl.c > dt .sig-name {
+  color: var(--dus-ink);
+  font-weight: 600;
+}
+
+.bd-article dl.c > dt .k,
+.bd-article dl.c > dt .kt,
+.bd-article dl.c > dt .sig-prefix {
+  color: var(--dus-link);
+}
+
+.bd-article dl.c > dt a.headerlink {
+  color: var(--dus-ink-faint);
+}
+
+.bd-article dl.c > dd {
+  margin: 0;
+  padding: .9rem 1.1rem .4rem;
+}
+
+.bd-article dl.c > dd > :last-child {
+  margin-bottom: .6rem;
+}
+
+/* vrsta unosa ispred potpisa */
+.bd-article dl.c > dt::before {
+  display: inline-block;
+  margin-right: .6rem;
+  padding: .05rem .45rem;
+  border-radius: 4px;
+  font: 600 .66rem/1.5 var(--pst-font-family-base);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  vertical-align: .12em;
+  color: var(--dus-ink-muted);
+  background: var(--dus-surface-2);
+  border: 1px solid var(--dus-rule);
+}
+
+.bd-article dl.c.function > dt::before { content: "funkcija"; }
+.bd-article dl.c.struct > dt::before { content: "struktura"; }
+.bd-article dl.c.enum > dt::before { content: "nabrajanje"; }
+.bd-article dl.c.type > dt::before { content: "tip"; }
+.bd-article dl.c.macro > dt::before { content: "makro"; }
+.bd-article dl.c.var > dt::before { content: "promenljiva"; }
+
+/* makroi i promenljive: kompaktno, jedan za drugim */
+.bd-article dl.c.macro,
+.bd-article dl.c.var {
+  margin: .6rem 0;
+}
+
+.bd-article dl.c.macro > dd,
+.bd-article dl.c.var > dd {
+  padding: .55rem 1.1rem .1rem;
+  font-size: .95rem;
+}
+
+/* izvorni kod: sklopivi blok na dnu unosa */
+.sd-dropdown.dus-source {
+  border: 1px solid var(--dus-rule);
+  border-radius: 8px;
+  box-shadow: none;
+  margin: .5rem 0 .75rem;
+}
+
+.sd-dropdown.dus-source > summary.sd-summary-title {
+  background: transparent;
+  color: var(--dus-ink-muted);
+  font-size: .875rem;
+  font-weight: 500;
+  padding: .5rem .9rem;
+  border: none;
+}
+
+.sd-dropdown.dus-source > summary.sd-summary-title:hover {
+  color: var(--dus-ink);
+}
+
+.sd-dropdown.dus-source .sd-summary-content {
+  padding: 0 .6rem .6rem;
+  border: none;
+}
+
+/* ---- Mermaid dijagrami -------------------------------------------------------------- */
+.bd-article pre.mermaid,
+.bd-article div.mermaid {
+  background: var(--dus-surface);
+  border: 1px solid var(--dus-rule);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+/* ---- Podnožje ----------------------------------------------------------------------- */
+.bd-footer {
+  border-top: 1px solid var(--dus-rule);
+  background: var(--dus-bg);
+}
+
+.dus-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.75rem;
+  font-size: .85rem;
+  color: var(--dus-ink-faint);
+  padding: .4rem 0;
+}
+
+.dus-footer p {
+  margin: 0;
+}
+
+.dus-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--dus-ink);
+  font-weight: 600;
+}
+
+.prev-next-area a p.prev-next-title {
+  color: var(--dus-ink);
+  font-weight: 600;
+}
+
+.prev-next-area a p.prev-next-subtitle {
+  color: var(--dus-ink-faint);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .72rem;
+}
+
+.prev-next-area a:hover p.prev-next-title {
+  color: var(--dus-link);
+}
+
+/* ---- Početna strana ----------------------------------------------------------------- */
+/* Prvi odeljak (naslov + uvod + grafik) je mreža od dve kolone; sve posle uvoda ide
+   preko cele širine. */
+.bd-main .bd-content .bd-article-container:has(.dus-hero-figure) {
+  max-width: 76rem;
+}
+
+section:has(> .dus-hero-figure) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap: 3.5rem;
+  align-items: center;
+  position: relative;
+}
+
+section:has(> .dus-hero-figure) > * {
+  grid-column: 1 / -1;
+}
+
+section:has(> .dus-hero-figure) > .dus-eyebrow { grid-column: 1; grid-row: 1; }
+section:has(> .dus-hero-figure) > h1 { grid-column: 1; grid-row: 2; }
+section:has(> .dus-hero-figure) > .dus-hero-lead { grid-column: 1; grid-row: 3; }
+section:has(> .dus-hero-figure) > .dus-hero-actions { grid-column: 1; grid-row: 4; }
+section:has(> .dus-hero-figure) > .dus-hero-figure { grid-column: 2; grid-row: 1 / span 4; }
+
+/* milimetarska mreža iza uvoda, bledi ka ivicama */
+section:has(> .dus-hero-figure)::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -4rem auto -4rem;
+  height: 34rem;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--dus-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dus-rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: .55;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 60% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 60% 35%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+.bd-article p.dus-eyebrow {
+  margin: 2.5rem 0 1rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dus-accent-strong);
+}
+
+html[data-theme="dark"] .bd-article p.dus-eyebrow {
+  color: var(--dus-accent);
+}
+
+section:has(> .dus-hero-figure) > h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+
+section:has(> .dus-hero-figure) > h1 a.headerlink {
+  display: none;
+}
+
+.bd-article p.dus-hero-lead {
+  font-size: 1.22rem;
+  line-height: 1.55;
+  color: var(--dus-ink-muted);
+  margin: 0 0 2rem;
+  max-width: 34rem;
+}
+
+.dus-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 2.5rem;
+}
+
+.dus-hero-actions p {
+  margin: 0;
+}
+
+a.dus-btn,
+.dus-hero-actions .sd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.2;
+  text-decoration: none !important;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.dus-hero-actions .sd-btn-primary {
+  background: var(--dus-accent);
+  border: 1px solid var(--dus-accent);
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .dus-hero-actions .sd-btn-primary {
+  color: #1a0d05 !important;
+}
+
+.dus-hero-actions .sd-btn-primary:hover {
+  background: var(--dus-accent-strong);
+  border-color: var(--dus-accent-strong);
+  transform: translateY(-1px);
+}
+
+.dus-hero-actions .sd-btn-primary::after {
+  content: "→";
+  font-weight: 500;
+  transition: transform .15s ease;
+}
+
+.dus-hero-actions .sd-btn-primary:hover::after {
+  transform: translateX(3px);
+}
+
+.dus-hero-actions .sd-btn-outline-secondary {
+  background: var(--dus-bg);
+  border: 1px solid var(--dus-rule-strong);
+  color: var(--dus-ink) !important;
+}
+
+.dus-hero-actions .sd-btn-outline-secondary:hover {
+  border-color: var(--dus-ink-faint);
+  background: var(--dus-surface);
+}
+
+/* grafik: odziv zatvorene sprege */
+.dus-hero-figure {
+  margin: 2rem 0 1.5rem;
+  padding: 1.25rem 1.25rem .5rem;
+  border-radius: 14px;
+  border: 1px solid var(--dus-rule);
+  background: color-mix(in srgb, var(--dus-bg) 82%, transparent);
+  box-shadow: var(--dus-shadow);
+}
+
+svg.dus-hero-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg.dus-hero-plot .grid { stroke: var(--dus-rule); stroke-width: 1; }
+svg.dus-hero-plot .axis { stroke: var(--dus-ink-faint); stroke-width: 1.25; }
+svg.dus-hero-plot .ref {
+  fill: none;
+  stroke: var(--dus-ink-faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+svg.dus-hero-plot .cont {
+  fill: none;
+  stroke: var(--dus-link);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: .55;
+}
+svg.dus-hero-plot .stem { stroke: var(--dus-accent); stroke-width: 1.6; }
+svg.dus-hero-plot .dot { fill: var(--dus-accent); stroke: var(--dus-bg); stroke-width: 1.5; }
+svg.dus-hero-plot .lbl {
+  fill: var(--dus-ink-muted);
+  font: 500 15px var(--pst-font-family-monospace);
+}
+svg.dus-hero-plot .lbl.small { font-size: 12px; fill: var(--dus-ink-faint); }
+svg.dus-hero-plot .lbl.accent { fill: var(--dus-accent); font-weight: 600; }
+
+/* odbirci se pojavljuju jedan za drugim, kao na osciloskopu */
+@media (prefers-reduced-motion: no-preference) {
+  svg.dus-hero-plot .cont {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: dus-draw 1.6s ease-out .15s forwards;
+  }
+  svg.dus-hero-plot .stem,
+  svg.dus-hero-plot .dot {
+    opacity: 0;
+    animation: dus-sample .35s ease-out forwards;
+    animation-delay: calc(.25s + var(--i) * 45ms);
+  }
+}
+
+@keyframes dus-draw { to { stroke-dashoffset: 0; } }
+@keyframes dus-sample { from { opacity: 0; } to { opacity: 1; } }
+
+/* četiri puta kroz dokumentaciju */
+.dus-paths {
+  margin: 1rem 0 1rem;
+}
+
+.sd-card.dus-path {
+  height: 100%;
+  border: 1px solid var(--dus-rule);
+  border-radius: 12px;
+  background: var(--dus-bg);
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sd-card.dus-path::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--dus-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+
+.sd-card.dus-path:hover {
+  border-color: var(--dus-rule-strong);
+  box-shadow: var(--dus-shadow);
+  transform: translateY(-2px);
+}
+
+.sd-card.dus-path:hover::before {
+  transform: scaleX(1);
+}
+
+.sd-card.dus-path .sd-card-body {
+  padding: 1.35rem 1.35rem 1.1rem;
+}
+
+.sd-card.dus-path .sd-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dus-ink);
+  margin-bottom: .45rem;
+}
+
+.sd-card.dus-path .sd-card-text,
+.sd-card.dus-path p {
+  font-size: .9rem;
+  color: var(--dus-ink-muted);
+  line-height: 1.55;
+}
+
+.sd-card.dus-path ul {
+  list-style: none;
+  padding: .75rem 0 0;
+  margin: .5rem 0 0;
+  border-top: 1px solid var(--dus-rule);
+}
+
+.sd-card.dus-path li {
+  margin: .2rem 0;
+  font-size: .92rem;
+}
+
+.sd-card.dus-path li a {
+  font-weight: 500;
+}
+
+.sd-card.dus-path li a::after {
+  content: " →";
+  color: var(--dus-ink-faint);
+  transition: color .15s ease;
+}
+
+.sd-card.dus-path li a:hover::after {
+  color: var(--dus-link);
+}
+
+/* termini: vremenska linija */
+ol.dus-timeline {
+  list-style: none;
+  counter-reset: termin;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+}
+
+ol.dus-timeline > li {
+  counter-increment: termin;
+  position: relative;
+  padding: 2.4rem 1rem 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--dus-ink-muted);
+  max-width: none;
+}
+
+ol.dus-timeline > li p {
+  margin: 0;
+}
+
+ol.dus-timeline > li strong {
+  display: block;
+  color: var(--dus-ink);
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+/* linija i tačka */
+ol.dus-timeline > li::before {
+  content: "Termin " counter(termin);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dus-ink-faint);
+}
+
+ol.dus-timeline > li::after {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--dus-rule);
+}
+
+ol.dus-timeline > li > p:first-child::before {
+  content: "";
+  position: absolute;
+  top: calc(1.45rem - 5px);
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dus-bg);
+  border: 2px solid var(--dus-rule-strong);
+  z-index: 1;
+}
+
+ol.dus-timeline > li:nth-child(-n+3)::after {
+  background: var(--dus-accent);
+}
+
+ol.dus-timeline > li:nth-child(-n+3) > p:first-child::before {
+  border-color: var(--dus-accent);
+  background: var(--dus-accent);
+}
+
+ol.dus-timeline > li:nth-child(3) > p:first-child::before {
+  background: var(--dus-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dus-accent) 22%, transparent);
+}
+
+ol.dus-timeline > li:nth-child(3)::after {
+  background: linear-gradient(90deg, var(--dus-accent), var(--dus-rule) 60%);
+}
+
+ol.dus-timeline > li:nth-child(3)::before {
+  color: var(--dus-accent-strong);
+}
+
+/* ---- Uži ekrani --------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  section:has(> .dus-hero-figure) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  section:has(> .dus-hero-figure) > .dus-hero-figure {
+    grid-column: 1;
+    grid-row: 5;
+    margin-top: 0;
+  }
+  ol.dus-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+  ol.dus-timeline > li {
+    padding: 0 0 1rem 1.75rem;
+  }
+  ol.dus-timeline > li::before {
+    position: static;
+    display: block;
+  }
+  ol.dus-timeline > li::after {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  ol.dus-timeline > li > p:first-child::before {
+    top: .2rem;
+    left: 0;
+  }
+}
+
+@media print {
+  .bd-header, .bd-sidebar-primary, .bd-sidebar-secondary, .prev-next-area, .bd-footer {
+    display: none !important;
+  }
+}
+
+/* ---- Dorade posle pregleda ---------------------------------------------------------- */
+/* uža leva traka: više mesta za tekst i dijagrame */
+@media (min-width: 960px) {
+  .bd-sidebar-primary {
+    flex: 0 0 17.5rem;
+    max-width: 17.5rem;
+  }
+}
+
+nav.bd-links p.bd-links__title {
+  display: none;
+}
+
+/* kod u navigaciji, sadržaju strane i putanji: bez okvira, kao običan tekst */
+nav.bd-links code,
+.bd-toc code,
+.page-toc code,
+.bd-breadcrumbs code,
+.prev-next-area code,
+.navbar-nav code {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: .92em;
+  font-weight: inherit;
+  color: inherit !important;
+}
+
+.bd-article code,
+.bd-article a code {
+  font-weight: 500;
+}
+
+/* tabele: samo horizontalne linije */
+.bd-article table.table th,
+.bd-article table.table td {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.bd-article table.table thead th {
+  background: transparent !important;
+}
+
+/* kartice na početnoj poravnate sa tekstom */
+.sd-container-fluid.dus-paths {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dus-hero-actions .sd-btn-outline-secondary,
+.dus-hero-actions .sd-btn-outline-secondary:focus {
+  border-color: var(--dus-rule-strong) !important;
+  box-shadow: none !important;
+}
+
+/* dijagrami: dugme za prikaz preko celog ekrana uvek vidljivo */
+.bd-article .mermaid-fullscreen-btn {
+  opacity: 1;
+  border: 1px solid var(--dus-rule-strong);
+  background: var(--dus-bg);
+  color: var(--dus-ink-muted);
+  border-radius: 6px;
+}
+
+/* mreža iza uvoda ne sme da proširi stranu na uskim ekranima */
+.bd-main {
+  overflow-x: clip;
+}
+
+@media (max-width: 960px) {
+  .search-button-field {
+    min-width: 0;
+  }
+  .search-button-field .search-button__default-text,
+  .search-button-field .search-button__kbd-shortcut {
+    display: none;
+  }
+  section:has(> .dus-hero-figure) > h1 {
+    font-size: 2.1rem;
+  }
+}

@@ -1,57 +1,82 @@
 ---
-title: Početna
-hide:
-  - navigation
+html_theme.sidebar_secondary.remove: true
 ---
 
 # Digitalni upravljački sistemi
 
-<p class="dus-subtitle">
-Dokumentacija za laboratorijske vežbe. Fakultet tehničkih nauka, Univerzitet u Novom Sadu,
-školska 2026/2027.
-</p>
+{.dus-eyebrow}
+Laboratorijske vežbe · školska 2026/2027
 
-<div class="dus-panels" markdown>
+{.dus-hero-lead}
+Regulacija DC/DC pretvarača na C-HIL postavci: PID regulator napisan u jeziku C izvršava se na
+mikrokontroleru, a pretvarač je model koji u realnom vremenu računa HIL simulator.
 
-<div class="dus-panel" markdown>
-<p class="dus-panel-title">Pregled</p>
+::::{div} dus-hero-actions
+:::{button-ref} termin-3
+:color: primary
+:class: dus-btn dus-btn-primary
+
+Projekat dus_regulator
+:::
+:::{button-ref} t03/rad-sa-postavkom
+:ref-type: doc
+:color: secondary
+:outline:
+:class: dus-btn
+
+Rad sa postavkom
+:::
+::::
+
+:::{div} dus-hero-figure
+```{raw} html
+:file: _static/img/odziv.svg
+```
+:::
+
+::::{grid} 1 2 2 4
+:gutter: 3
+:class-container: dus-paths
+
+:::{grid-item-card} Pregled
+:class-card: dus-path
 
 Šta program radi, od kojih se modula sastoji i šta se u njemu menja.
 
-- [Projekat dus_regulator](t03/index.md)
+- {ref}`Projekat dus_regulator <termin-3>`
 - [Postavka i podržane verzije](#postavka)
-</div>
+:::
 
-<div class="dus-panel" markdown>
-<p class="dus-panel-title">Uputstva</p>
+:::{grid-item-card} Uputstva
+:class-card: dus-path
 
 Postupci korak po korak, za konkretan zadatak na vežbama.
 
-- [Rad sa C-HIL postavkom](t03/rad-sa-postavkom.md)
-- [Snimanje odziva](t03/rad-sa-postavkom.md#snimanje-odziva)
-</div>
+- {doc}`Rad sa C-HIL postavkom <t03/rad-sa-postavkom>`
+- {ref}`Snimanje odziva <snimanje-odziva>`
+- {ref}`Posle greške <posle-greske>`
+:::
 
-<div class="dus-panel" markdown>
-<p class="dus-panel-title">Objašnjenja</p>
+:::{grid-item-card} Objašnjenja
+:class-card: dus-path
 
 Kako program radi i zašto je napravljen baš tako.
 
-- [Jedan korak upravljanja](t03/korak-upravljanja.md)
-- [Otvorena i zatvorena sprega](t03/korak-upravljanja.md#otvorena-i-zatvorena-sprega)
-- [Zaštita i redosled rada](t03/zastita.md)
-</div>
+- {doc}`Jedan korak upravljanja <t03/korak-upravljanja>`
+- {ref}`Otvorena i zatvorena sprega <otvorena-i-zatvorena-sprega>`
+- {doc}`Zaštita i redosled rada <t03/zastita>`
+:::
 
-<div class="dus-panel" markdown>
-<p class="dus-panel-title">Referenca</p>
+:::{grid-item-card} Referenca
+:class-card: dus-path
 
 Svaka funkcija, struktura i makro: parametri, povratna vrednost, pozivi.
 
-- [Glavni program](t03/referenca/main.md)
-- [Regulator](t03/referenca/regulator.md)
-- [A/D i D/A konverzija](t03/referenca/ad-converter.md)
-</div>
-
-</div>
+- {doc}`Glavni program <t03/referenca/main>`
+- {doc}`Regulator <t03/referenca/regulator>`
+- {doc}`A/D konverzija <t03/referenca/ad-converter>`
+:::
+::::
 
 ## Postavka
 
@@ -91,13 +116,24 @@ flowchart LR
 
 ## Termini
 
-| Termin | Tema | Materijal |
-|:---:|---|---|
-| 1 | C-HIL postavka, instalacija THCC, CCS i C2000Ware | uputstvo na Canvas-u |
-| 2 | Model pretvarača, usrednjavanje, linearizacija, funkcija prenosa | uputstvo na Canvas-u |
-| 3 | PID regulator, implementacija u jeziku C | uputstvo na Canvas-u, [projekat](t03/index.md) |
-| 4 | Integralni wind-up i zaštita od njega | – |
-| 5 | Ocenjivanje | – |
+{.dus-timeline}
+1. **C-HIL postavka**\
+   Instalacija THCC, CCS i C2000Ware. Uputstvo na Canvas-u.
+2. **Model pretvarača**\
+   Usrednjavanje, linearizacija, funkcija prenosa. Uputstvo na Canvas-u.
+3. **PID regulator, implementacija u jeziku C**\
+   Uputstvo na Canvas-u i {ref}`projekat dus_regulator <termin-3>`.
+4. **Integralni wind-up i zaštita od njega**\
+   Uskoro.
+5. **Ocenjivanje**\
+   Uskoro.
 
 Teorija (modeli pretvarača, projektovanje regulatora, diskretizacija) nalazi se u uputstvima za
 termine na [Canvas-u](https://canvas.ftn.uns.ac.rs). Ova dokumentacija opisuje kod.
+
+```{toctree}
+:hidden:
+
+Termin 3 <t03/index>
+Pojmovi <pojmovi>
+```

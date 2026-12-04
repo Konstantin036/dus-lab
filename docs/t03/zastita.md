@@ -6,15 +6,16 @@ Za rad na vežbi dovoljno je pratiti postupak sa strane
 [Rad sa C-HIL postavkom](rad-sa-postavkom.md). Ova strana objašnjava zašto je postupak baš
 takav i nije potrebna za izradu vežbe.
 
-!!! abstract "Ukratko"
+:::{admonition} Ukratko
+:class: dus-summary
 
-    1. Pretvarač radi samo dok je uključen **PWM Enable** i dok program na mikrokontroleru
-       radi (svetli **MCU radi**).
-    2. Regulator radi samo kada je sprega zatvorena (`loop.closed = 1`) i pretvarač spreman
-       (`loop.ready = 1`). Inače šalje `d = d0`.
-    3. Posle prenapona (svetli **Prenapon**): pritisnuti **RESET**, zatim isključiti i ponovo
-       uključiti **PWM Enable**.
-
+1. Pretvarač radi samo dok je uključen **PWM Enable** i dok program na mikrokontroleru
+   radi (svetli **MCU radi**).
+2. Regulator radi samo kada je sprega zatvorena (`loop.closed = 1`) i pretvarač spreman
+   (`loop.ready = 1`). Inače šalje `d = d0`.
+3. Posle prenapona (svetli **Prenapon**): pritisnuti **RESET**, zatim isključiti i ponovo
+   uključiti **PWM Enable**.
+:::
 ## Dva uređaja koja ne vide jedan drugog
 
 Postavku čine dva odvojena uređaja:
@@ -98,7 +99,8 @@ Regulator na isti način radi samo uz dva uslova: pretvarač je spreman i sprega
 | Pretvarač spreman | model pretvarača | `loop.ready` u Expressions | regulator se drži u početnom stanju, `d = d0` |
 | `loop.closed = 1` | korisnik, u prozoru Expressions | crvena LED dioda | regulator se drži u početnom stanju, `d = d0` |
 
-## Signal „program radi“ { #program-radi }
+(program-radi)=
+## Signal „program radi“
 
 **Problem.** Regulator određuje faktor ispune samo dok se program izvršava. Program staje u
 više situacija: pri učitavanju, na tački prekida (breakpoint), posle komande Suspend u
@@ -125,7 +127,8 @@ Prestanak signala nije greška koja se pamti. Kada program ponovo krene (**Resum
 ponovo uključuje pretvarač, uz meki start. Zato PWM Enable može da ostane uključen dok se
 program menja i ponovo učitava.
 
-## Signal „pretvarač spreman“ { #pretvarac-spreman }
+(pretvarac-spreman)=
+## Signal „pretvarač spreman“
 
 **Problem.** Korak upravljanja izvršava se svakih T, bez obzira na to da li pretvarač radi.
 Kada je PWM isključen, izlazni napon je nula. Regulator tada vidi grešku `r - y = r`, na
@@ -157,14 +160,17 @@ Kada pretvarač ponovo krene, regulator počinje od `d0` i mirno dolazi do refer
 signala vidi se u prozoru Expressions kao `loop.ready`. Promenljiva `loop.closed` pri tome
 ostaje onakva kakvu je korisnik upisao: program je ne menja.
 
-!!! note "Wind-up dok pretvarač radi je druga tema"
+:::{admonition} Wind-up dok pretvarač radi je druga tema
+:class: note
 
-    Signal „pretvarač spreman“ sprečava sabiranje greške dok pretvarač **ne radi**. Dok pretvarač
-    radi, faktor ispune može da dođe do ograničenja `dMin` ili `dMax`, na primer pri velikom
-    skoku reference, i integralno dejstvo tada takođe raste bez efekta. To je integralni wind-up,
-    tema termina 4, i rešava se u samom regulatoru.
+Signal „pretvarač spreman“ sprečava sabiranje greške dok pretvarač **ne radi**. Dok pretvarač
+radi, faktor ispune može da dođe do ograničenja `dMin` ili `dMax`, na primer pri velikom
+skoku reference, i integralno dejstvo tada takođe raste bez efekta. To je integralni wind-up,
+tema termina 4, i rešava se u samom regulatoru.
+:::
 
-## Prenaponska zaštita { #prenaponska-zastita }
+(prenaponska-zastita)=
+## Prenaponska zaštita
 
 ### Šta je prenapon
 

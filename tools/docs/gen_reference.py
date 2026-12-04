@@ -1,4 +1,4 @@
-"""Pravi stranice reference (docs/t03/referenca/*.md) iz Doxygen XML opisa koda.
+"""Pravi stranice reference (docs/t03/referenca/*.md, MyST) iz Doxygen XML opisa koda.
 
 Za svaku funkciju: deklaracija, parametri, povratna vrednost, odakle se poziva,
 sta poziva (funkcije projekta i C2000Ware, sa opisom iz c2000ware.py), mesto definicije i
@@ -6,7 +6,7 @@ izvorni kod. Opisi se uzimaju iz komentara u kodu, pa referenca uvek odgovara ko
 komentara dobija dijakritike (dijakritika.py), a izvorni kod se prikazuje kakav jeste.
 
 Pokretanje: python tools/docs/gen_reference.py  (posle doxygen tools/docs/Doxyfile)
-Poziva se automatski pri mkdocs build (tools/docs/hooks.py).
+Poziva se automatski pri sphinx-build (tools/docs/ext/dus_docs.py).
 """
 import os
 import re
@@ -43,7 +43,8 @@ TRAILING_COMMENT = re.compile(r"/\*\s*(.*?)\s*\*/")
 # ---------------- citanje izvornog koda ----------------
 
 def rel(path):
-    return os.path.relpath(path, PROJECT).replace("\\", "/")
+    """Putanja u odnosu na projekat; Doxygen daje putanje u odnosu na koren repozitorijuma."""
+    return os.path.relpath(os.path.join(ROOT, path), PROJECT).replace("\\", "/")
 
 
 _lines = {}
@@ -57,7 +58,7 @@ def source_lines(relpath):
 
 
 def esc(s):
-    """Markdown escape za tekst iz komentara (formule sa * i _), osim unutar `...`."""
+    """MyST (Markdown) escape za tekst iz komentara (formule sa * i _), osim unutar `...`."""
     parts = s.split("`")
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r"([*_|<>])", r"\\\1", restore(parts[i]))
@@ -123,7 +124,7 @@ def header_comment(relpath):
             code += ([""] if code else []) + [restore(t) for t in block]
             continue
         if code:
-            out.append("``` { .text .no-copy }\n" + "\n".join(code) + "\n```")
+            out.append(text_block(code))
             code = []
         if indented:
             head = " ".join(t for t in block if not t.startswith(" "))
@@ -132,8 +133,13 @@ def header_comment(relpath):
         else:
             out.append(esc(" ".join(block)))
     if code:
-        out.append("``` { .text .no-copy }\n" + "\n".join(code) + "\n```")
+        out.append(text_block(code))
     return out
+
+
+def text_block(lines):
+    """Formule i tabele iz komentara: okvir sa fiksnom sirinom slova, bez dugmeta za kopiranje."""
+    return "```{code-block} text\n:class: no-copy\n\n" + "\n".join(lines) + "\n```"
 
 
 def body_of(member):
@@ -219,11 +225,11 @@ def load():
     return files, structs, members
 
 
-# ---------------- pisanje stranica ----------------
-
-def anchor(name):
-    return name
-
+# ---------------- pisanje stranica (MyST, Sphinx C domen) ----------------
+#
+# Svaka funkcija, tip, makro i promenljiva postaje unos Sphinx C domena (c:function,
+# c:struct, c:macro ...). Zato Sphinx sam pravi indeks, sidra i unakrsne veze: u tekstu
+# {c:func}`Regulator_PID` vodi na opis funkcije, a neispravna veza obara build.
 
 def page_of_member(member, file_page):
     loc = member.find("location")
@@ -233,17 +239,16 @@ def page_of_member(member, file_page):
     return None
 
 
-def link(name, func_page, here):
-    page = func_page.get(name)
-    if page is None:
-        return f"`{name}`"
-    target = f"#{anchor(name)}" if page == here else f"{page}.md#{anchor(name)}"
-    return f"[`{name}`]({target})"
+def link(name, known):
+    return f"{{c:func}}`{name}`" if name in known else f"`{name}`"
+
+
+def flat(node):
+    return re.sub(r"\s+", " ", "".join(node.itertext())).strip() if node is not None else ""
 
 
 def signature(member):
-    mtype = re.sub(r"\s+", " ", "".join(member.find("type").itertext())).strip()
-    mtype = mtype.replace("static ", "")
+    mtype = flat(member.find("type")).replace("static ", "")
     static = "static " if member.get("static") == "yes" else ""
     return f"{static}{mtype} {member.findtext('name')}{member.findtext('argsstring')}"
 
@@ -269,10 +274,22 @@ def related(group, tag, members):
     return names
 
 
-def function_section(group, members, func_page, here):
+def description(member):
+    loc = member.find("location")
+    return " ".join(paragraphs(member.find("briefdescription"))) or nearby_comment(
+        rel(loc.get("file")), int(loc.get("line")))
+
+
+def code_dropdown(body, colons=4):
+    fence = ":" * colons
+    return [f"{fence}{{dropdown}} Izvorni kod", ":icon: code", ":class-container: dus-source", "",
+            "```c"] + body + ["```", fence, ""]
+
+
+def function_section(group, members, known):
     member = documented(group)
     name = member.findtext("name")
-    out = [f"### `{name}` {{ #{anchor(name)} }}", "", "```c", signature(member) + ";", "```", ""]
+    out = [f":::::{{c:function}} {signature(member)}", ""]
     out += paragraphs(member.find("briefdescription")) + [""]
     detail = paragraphs(member.find("detaileddescription"))
     if detail:
@@ -301,9 +318,9 @@ def function_section(group, members, func_page, here):
                 ti.append(m.group(1))
     rows = []
     if callers:
-        rows.append(("Poziva se iz", ", ".join(link(c, func_page, here) for c in callers)))
+        rows.append(("Poziva se iz", ", ".join(link(c, known) for c in callers)))
     if callees:
-        rows.append(("Poziva", ", ".join(link(c, func_page, here) for c in callees)))
+        rows.append(("Poziva", ", ".join(link(c, known) for c in callees)))
     if path:
         rows.append(("Definicija", f"[`{path}`, linija {start}]({SOURCE_URL}{path}#L{start})"))
     if rows:
@@ -312,50 +329,95 @@ def function_section(group, members, func_page, here):
         missing = [t for t in ti if t not in DESCRIPTIONS]
         if missing:
             raise KeyError(f"{name}: nema opisa u c2000ware.py za {', '.join(missing)}")
-        out += ["**Funkcije iz C2000Ware**", "", "| Funkcija | Šta radi |", "|---|---|"]
+        out += ["| Funkcija iz C2000Ware | Šta radi |", "|---|---|"]
         out += [f"| `{t}` | {DESCRIPTIONS[t]} |" for t in ti] + [""]
     if body:
-        out += ['??? example "Izvorni kod"', "", "    ```c"]
-        out += ["    " + line if line else "" for line in body]
-        out += ["    ```", ""]
-    return out
+        out += code_dropdown(body)
+    return out + [":::::", ""]
 
 
 def struct_section(cdef):
     name = cdef.findtext("compoundname")
-    out = [f"### `{name}` {{ #{anchor(name)} }}", ""]
+    out = [f"::::{{c:struct}} {name}", ""]
     out += paragraphs(cdef.find("briefdescription")) + paragraphs(cdef.find("detaileddescription")) + [""]
     out += ["| Polje | Tip | Opis |", "|---|---|---|"]
     for m in cdef.iter("memberdef"):
-        loc = m.find("location")
-        desc = " ".join(paragraphs(m.find("briefdescription"))) or nearby_comment(rel(loc.get("file")),
-                                                                                int(loc.get("line")))
-        mtype = re.sub(r"\s+", " ", "".join(m.find("type").itertext())).strip()
-        out.append(f"| `{m.findtext('name')}` | `{mtype}` | {desc} |")
-    return out + [""]
+        out.append(f"| `{m.findtext('name')}` | `{flat(m.find('type'))}` | {description(m)} |")
+    return out + ["", "::::", ""]
 
 
 def enum_section(member):
     name = member.findtext("name")
-    out = [f"### `{name}` {{ #{anchor(name)} }}", ""]
+    out = [f"::::{{c:enum}} {name}", ""]
     out += paragraphs(member.find("briefdescription")) + [""]
-    values = [v.findtext("name") for v in member.findall("enumvalue")]
-    out += ["Vrednosti: " + ", ".join(f"`{v}`" for v in values), ""]
+    for v in member.findall("enumvalue"):
+        out += [f":::{{c:enumerator}} {v.findtext('name')}"]
+        desc = " ".join(paragraphs(v.find("briefdescription")))
+        out += ["", desc, ":::"] if desc else [":::"]
+    return out + ["", "::::", ""]
+
+
+def typedef_section(member):
+    name = member.findtext("name")
+    mtype = flat(member.find("type"))
+    if mtype.endswith("(*)"):                        # pokazivac na funkciju
+        decl = f"{mtype[:-3].strip()} (*{name}){member.findtext('argsstring')}"
+    else:
+        decl = f"{mtype} {name}"
+    out = [f"::::{{c:type}} {decl}", ""]
+    out += paragraphs(member.find("briefdescription")) + paragraphs(member.find("detaileddescription"))
+    return out + ["", "::::", ""]
+
+
+def macro_section(member):
+    name = member.findtext("name")
+    params = [p.findtext("defname") for p in member.findall("param")]
+    decl = f"{name}({', '.join(params)})" if member.findall("param") else name
+    value = flat(member.find("initializer"))
+    out = [f"::::{{c:macro}} {decl}", ""]
+    if value:
+        out += [f"`{value}`", ""]
+    desc = description(member)
+    if desc:
+        out += [desc, ""]
+    return out + ["::::", ""]
+
+
+SHARED_STATIC_NAMES = set()     # static promenljive sa istim imenom u vise .c fajlova
+
+
+def variable_section(member):
+    name = member.findtext("name")
+    mtype = flat(member.find("type"))
+    static = "static " if member.get("static") == "yes" and "static" not in mtype else ""
+    out = [f"::::{{c:var}} {static}{mtype} {name}{member.findtext('argsstring') or ''}", ""]
+    scoped = static and name in SHARED_STATIC_NAMES
+    if scoped:
+        # static promenljive iz razlicitih .c fajlova smeju imati isto ime: takva promenljiva
+        # dobija prostor imena svog fajla u C domenu
+        scope = re.sub(r"\W", "_", os.path.splitext(rel(member.find("location").get("file")))[0])
+        out = ["```{c:namespace-push} " + scope, "```", ""] + out
+    desc = description(member)
+    if desc:
+        out += [desc, ""]
+    out += ["::::", ""]
+    if scoped:
+        out += ["```{c:namespace-pop}", "```", ""]
     return out
 
 
-def module_page(slug, title, paths, files, structs, members, func_page):
+def module_page(slug, title, paths, files, structs, members, known):
     head = files[paths[0]]
-    out = [f"# {title}", ""]
+    out = [f"(ref-{slug})=", f"# {title}", ""]
     brief = paragraphs(head.find("briefdescription"))
     if brief:
-        out += [f"*{brief[0]}*", ""]
+        out += ["{.dus-lead}", brief[0], ""]
     out += ["**Fajlovi:** " + ", ".join(f"[`{p}`]({SOURCE_URL}{p})" for p in paths), ""]
     intro = header_comment(paths[0])
     if intro:
         out += intro[:1] + [""] + sum(([b, ""] for b in intro[1:]), [])
 
-    groups, enums, defines, variables = {}, [], [], []
+    groups, enums, defines, variables, typedefs = {}, [], [], [], []
     seen = set()
     for p in paths:
         for sect in files[p].findall("sectiondef"):
@@ -372,69 +434,87 @@ def module_page(slug, title, paths, files, structs, members, func_page):
                     defines.append(m)
                 elif kind == "variable":
                     variables.append(m)
+                elif kind == "typedef":
+                    typedefs.append(m)
     is_main = paths[0].endswith("main.c")
     public = [g for g in groups.values() if not is_main and all(m.get("static") != "yes" for m in g)]
     internal = [g for g in groups.values() if g not in public]
     mod_structs = [s for s in structs.values() if rel(s.find("location").get("file")) in paths]
 
     if public:
-        out += ["## Funkcije", "", "| Funkcija | Opis |", "|---|---|"]
+        out += ["## Pregled", "", "| Funkcija | Opis |", "|---|---|"]
         for g in public:
             m = documented(g)
-            out.append(f"| [`{m.findtext('name')}`](#{anchor(m.findtext('name'))}) | "
+            out.append(f"| {link(m.findtext('name'), known)} | "
                        f"{' '.join(paragraphs(m.find('briefdescription')))} |")
         out.append("")
-    if mod_structs or enums:
+    if mod_structs or enums or typedefs:
         out += ["## Tipovi", ""]
         for s in mod_structs:
             out += struct_section(s)
         for e in enums:
             out += enum_section(e)
+        for t in typedefs:
+            out += typedef_section(t)
     if defines:
-        out += ["## Makroi", "", "| Makro | Vrednost | Opis |", "|---|---|---|"]
+        out += ["## Makroi", ""]
         for m in defines:
-            loc = m.find("location")
-            value = re.sub(r"\s+", " ", "".join(m.find("initializer").itertext())).strip() \
-                if m.find("initializer") is not None else ""
-            desc = " ".join(paragraphs(m.find("briefdescription"))) or nearby_comment(
-                rel(loc.get("file")), int(loc.get("line")))
-            out.append(f"| `{m.findtext('name')}` | `{value}` | {desc} |")
-        out.append("")
+            out += macro_section(m)
     if variables:
-        out += ["## Promenljive", "", "| Promenljiva | Tip | Opis |", "|---|---|---|"]
+        out += ["## Promenljive", ""]
         for m in variables:
-            loc = m.find("location")
-            mtype = re.sub(r"\s+", " ", "".join(m.find("type").itertext())).strip()
-            desc = " ".join(paragraphs(m.find("briefdescription"))) or nearby_comment(
-                rel(loc.get("file")), int(loc.get("line")))
-            out.append(f"| `{m.findtext('name')}` | `{mtype}` | {desc} |")
-        out.append("")
+            out += variable_section(m)
     if public:
-        out += ["## Opis funkcija", ""]
-        for m in public:
-            out += function_section(m, members, func_page, slug)
+        out += ["## Funkcije", ""]
+        for g in public:
+            out += function_section(g, members, known)
     if internal:
-        out += ["## Interne funkcije" if not paths[0].endswith("main.c") else "## Funkcije", ""]
-        if not paths[0].endswith("main.c"):
+        out += ["## Interne funkcije" if not is_main else "## Funkcije", ""]
+        if not is_main:
             out += ["Funkcije označene sa `static` vidljive su samo unutar svog `.c` fajla.", ""]
-        for m in internal:
-            out += function_section(m, members, func_page, slug)
+        for g in internal:
+            out += function_section(g, members, known)
     return "\n".join(out).rstrip() + "\n"
+
+
+def index_page():
+    out = ["(referenca)=", "# Referenca", "",
+           "{.dus-lead}",
+           "Svaka funkcija, struktura, makro i promenljiva projekta, sa parametrima, povratnom "
+           "vrednošću, pozivima i izvornim kodom. Stranice se prave iz komentara u kodu pri "
+           "svakom prevođenju dokumentacije, pa uvek odgovaraju kodu.", "",
+           "| Modul | Fajlovi |", "|---|---|"]
+    for slug, title, paths in MODULES:
+        out.append(f"| [{title}]({slug}.md) | " + ", ".join(f"`{p}`" for p in paths) + " |")
+    # navigacija ka modulima je u docs/t03/index.md (toctree, istim redom kao MODULES);
+    # modul koji tamo nedostaje obara build (-W)
+    return "\n".join(out) + "\n"
+
+
+def write(path, content):
+    """Upis samo kada se sadrzaj promeni, da Sphinx ne prevodi stranice bez potrebe."""
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() == content:
+                return
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
 
 
 def main():
     files, structs, members = load()
     file_page = {p: slug for slug, _, paths in MODULES for p in paths}
-    func_page = {}
-    for m in members.values():
-        if m.get("kind") == "function":
-            page = page_of_member(m, file_page)
-            if page and m.findtext("name") not in func_page:
-                func_page[m.findtext("name")] = page
+    known = {m.findtext("name") for m in members.values()
+             if m.get("kind") == "function" and page_of_member(m, file_page)}
+    statics = [m.findtext("name") for m in members.values()
+               if m.get("kind") == "variable" and m.get("static") == "yes"]
+    SHARED_STATIC_NAMES.clear()
+    SHARED_STATIC_NAMES.update(n for n in statics if statics.count(n) > 1)
     os.makedirs(OUT_DIR, exist_ok=True)
     for slug, title, paths in MODULES:
-        with open(os.path.join(OUT_DIR, slug + ".md"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(module_page(slug, title, paths, files, structs, members, func_page))
+        write(os.path.join(OUT_DIR, slug + ".md"),
+              module_page(slug, title, paths, files, structs, members, known))
+    write(os.path.join(OUT_DIR, "index.md"), index_page())
 
 
 if __name__ == "__main__":

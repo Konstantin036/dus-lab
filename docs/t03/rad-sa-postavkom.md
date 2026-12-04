@@ -48,6 +48,7 @@ stateDiagram-v2
     end note
 ```
 
+(posle-greske)=
 ## Posle greške
 
 Kada zaštita isključi pretvarač, svetli lampica **Prenapon**, a `loop.ready` pada na 0.
@@ -62,6 +63,7 @@ Regulator tada miruje u početnom stanju, pa ne treba ništa menjati u programu.
 Ako je greška posledica loših parametara regulatora, pre ponovnog pokretanja upisati
 `loop.closed = 0`.
 
+(snimanje-odziva)=
 ## Snimanje odziva
 
 U HIL SCADA, u prozoru **Capture**, snimaju se `Vout` i `Modulation Signal` (faktor ispune koji
@@ -80,5 +82,5 @@ smirenja čitaju se sa srednje vrednosti signala, a ne sa vrhova talasanja.
 | U zatvorenoj sprezi ostaje greška do oko 0.1 V (na postavci u laboratoriji od 70 do 130 mV, zavisno od pretvarača). | Regulator izjednačava referencu i izlaz onako kako ih vidi A/D konvertor. Ofset analognih kola od 1 mV na pinu postaje 25 mV na izlazu pretvarača, jedan korak A/D konvertora je 3 V / 4096 × 25 ≈ 18 mV. | Ništa: greška ne potiče od regulatora i ne može se ukloniti parametrima. |
 | CCS posle **Run → Debug** prikazuje „HALTED“, lampica **MCU radi** ne svetli, a promena reference nema efekta. | Debager je učitao program i zaustavio procesor na početku `main()`. Dok procesor stoji, signal „program radi“ ne stiže, pa model ne dozvoljava rad pretvarača. | Pritisnuti **Resume**. |
 | Izlazni napon ne prati referencu, a menja se sa ulaznim naponom. | Sprega je otvorena (`loop.closed = 0`, tako program počinje): faktor ispune je stalno `d0`, pa je izlazni napon srazmeran ulaznom. | Upisati `loop.closed = 1`. U zatvorenoj sprezi regulator menja `d` tako da izlaz ostane na referenci i pri promeni ulaznog napona. |
-| PWM Enable je uključen, a napon je nula. | Lampica **MCU radi** ne svetli: program nije pokrenut ili je zaustavljen u debageru. Ili svetli **Prenapon**. | Pokrenuti program (**Resume**), odnosno postupak iz odeljka [Posle greške](#posle-greske). |
+| PWM Enable je uključen, a napon je nula. | Lampica **MCU radi** ne svetli: program nije pokrenut ili je zaustavljen u debageru. Ili svetli **Prenapon**. | Pokrenuti program (**Resume**), odnosno postupak iz odeljka {ref}`Posle greške <posle-greske>`. |
 | `loop.closed = 1`, a crvena LED dioda ne svetli. | Pretvarač nije spreman (`loop.ready = 0`): PWM ne radi ili meki start nije završen. | Uključiti PWM Enable, regulator kreće sam čim pretvarač bude spreman. |
