@@ -1,12 +1,12 @@
 """Sphinx ekstenzija sajta dokumentacije.
 
 1. Referenca koda: pre citanja stranica pokrece Doxygen (XML) i gen_reference.py, koji pravi
-   stranice docs/t03/referenca/*.md sa unosima Sphinx C domena.
+   stranice dokumentacija/stranice/t03/referenca/*.md sa unosima Sphinx C domena.
 2. Isecci koda: blok ```{code-block} c sa opcijom :caption: putanja mora postojati u tom
    fajlu, red po red. Inace build ne prolazi, pa tekst ne moze da zastari u odnosu na kod.
 3. Napomene u kodu: oznaka // (n)! na kraju reda u isecku postaje numerisano dugme koje
    pokazuje n-tu stavku liste ispod isecka (lista ima klasu dus-annotations).
-4. Pojmovi: skracenice iz recnika (docs/pojmovi.md) dobijaju objasnjenje na svakom mestu u
+4. Pojmovi: skracenice iz recnika (dokumentacija/stranice/pojmovi.md) dobijaju objasnjenje na svakom mestu u
    tekstu, sem u naslovima, kodu i vezama.
 """
 import os
@@ -31,9 +31,9 @@ ROOT = gen_reference.ROOT
 
 def build_reference(app):
     doxygen = os.environ.get("DOXYGEN", "doxygen")
-    os.makedirs(os.path.join(ROOT, "build", "doxygen"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "dokumentacija", "_build", "doxygen"), exist_ok=True)
     try:
-        subprocess.run([doxygen, os.path.join("tools", "docs", "Doxyfile")], cwd=ROOT, check=True)
+        subprocess.run([doxygen, os.path.join("dokumentacija", "alati", "Doxyfile")], cwd=ROOT, check=True)
     except FileNotFoundError:
         raise RuntimeError("Doxygen nije pronadjen: instalirati ga ili zadati putanju u DOXYGEN")
     gen_reference.main()
@@ -82,8 +82,8 @@ GLOSSARY_PAGE = "pojmovi"
 
 
 def read_glossary():
-    """Pojam -> objasnjenje, iz direktive glossary u docs/pojmovi.md."""
-    with open(os.path.join(ROOT, "docs", GLOSSARY_PAGE + ".md"), encoding="utf-8") as fh:
+    """Pojam -> objasnjenje, iz direktive glossary u dokumentacija/stranice/pojmovi.md."""
+    with open(os.path.join(ROOT, "dokumentacija", "stranice", GLOSSARY_PAGE + ".md"), encoding="utf-8") as fh:
         text = fh.read()
     m = re.search(r"^```\{glossary\}\n(.*?)^```", text, re.M | re.S)
     terms, current = {}, None

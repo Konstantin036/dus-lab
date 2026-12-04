@@ -7,10 +7,9 @@
 Thumbs.db
 
 # dokumentacija (Sphinx, Doxygen)
-build/
-site/
-docs/t03/referenca/
-docs/locales/**/*.mo
+dokumentacija/_build/
+dokumentacija/stranice/t03/referenca/
+dokumentacija/stranice/locales/**/*.mo
 
 # Python
 __pycache__/

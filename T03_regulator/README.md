@@ -2,6 +2,8 @@
 
 Uputstvo za termin objavljeno je kao PDF na Canvas-u predmeta. Ovde se nalazi
 projekat za Code Composer Studio, `dus_regulator`, koji se koristi za sve pretvarače.
+Opis projekta, objašnjenja i referenca koda su na sajtu
+[konstantin036.github.io/dus-lab/t03](https://konstantin036.github.io/dus-lab/t03/).
 
 ## Struktura projekta
 

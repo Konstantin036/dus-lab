@@ -1,5 +1,8 @@
 # Digitalni upravljački sistemi – laboratorijske vežbe
 
+**Dokumentacija: [konstantin036.github.io/dus-lab](https://konstantin036.github.io/dus-lab/)**
+(otvara se u browser-u, ništa ne treba instalirati)
+
 Materijali za laboratorijske vežbe iz predmeta **Digitalni upravljački sistemi**,
 Fakultet tehničkih nauka, Univerzitet u Novom Sadu, školska 2026/2027.
 
@@ -20,3 +23,4 @@ upravljanja (DC/DC pretvarač) simulira se u realnom vremenu na Typhoon HIL404
 Uputstva za termine objavljuju se kao PDF na Canvas-u predmeta
 ([canvas.ftn.uns.ac.rs](https://canvas.ftn.uns.ac.rs)). U ovom repozitorijumu nalaze se
 opisi termina, a od trećeg termina i projekat za Code Composer Studio i modeli za THCC.
+Folder `dokumentacija` sadrži izvor sajta i za rad na vežbama nije potreban.

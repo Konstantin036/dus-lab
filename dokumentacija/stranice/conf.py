@@ -1,13 +1,13 @@
 """Podešavanja sajta dokumentacije (Sphinx).
 
 Prevođenje: sphinx-build -W -b html docs site   (iz korena repozitorijuma)
-Opis alata i lokalnog pregleda: tools/docs/README.md
+Opis alata i lokalnog pregleda: dokumentacija/alati/README.md
 """
 import os
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "tools", "docs", "ext"))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "dokumentacija", "alati", "ext"))
 
 # ---- projekat --------------------------------------------------------------------------
 project = "Digitalni upravljački sistemi"
@@ -24,7 +24,7 @@ extensions = [
     "sphinx_copybutton",
     "sphinxcontrib.mermaid",
     "sphinx_last_updated_by_git",
-    "dus_docs",                       # tools/docs/ext: referenca iz koda, provere, pojmovi
+    "dus_docs",                       # dokumentacija/alati/ext: referenca iz koda, provere, pojmovi
 ]
 
 exclude_patterns = ["_build", "locales"]
@@ -78,7 +78,7 @@ html_context = {
     "github_user": "Konstantin036",
     "github_repo": "dus-lab",
     "github_version": "main",
-    "doc_path": "docs",
+    "doc_path": "dokumentacija/stranice",
     "default_mode": "auto",
 }
 

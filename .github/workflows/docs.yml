@@ -32,12 +32,12 @@ jobs:
           tar -xzf doxygen.tar.gz
           echo "DOXYGEN=$PWD/doxygen-1.18.0/bin/doxygen" >> "$GITHUB_ENV"
       - name: Sphinx
-        run: pip install -r tools/docs/requirements.txt
+        run: pip install -r dokumentacija/alati/requirements.txt
       - name: Build
-        run: sphinx-build -E -W --keep-going -b html docs site
+        run: sphinx-build -E -W --keep-going -b html dokumentacija/stranice dokumentacija/_build/html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dokumentacija/_build/html
 
   deploy:
     needs: build

@@ -1,6 +1,6 @@
 # Doxygen se koristi samo za XML opis koda; stranice pravi gen_reference.py.
 PROJECT_NAME           = dus_regulator
-OUTPUT_DIRECTORY       = build/doxygen
+OUTPUT_DIRECTORY       = dokumentacija/_build/doxygen
 INPUT                  = T03_regulator/dus_regulator/main.c \
                          T03_regulator/dus_regulator/board \
                          T03_regulator/dus_regulator/control \

@@ -1,12 +1,12 @@
-"""Pravi stranice reference (docs/t03/referenca/*.md, MyST) iz Doxygen XML opisa koda.
+"""Pravi stranice reference (dokumentacija/stranice/t03/referenca/*.md, MyST) iz Doxygen XML opisa koda.
 
 Za svaku funkciju: deklaracija, parametri, povratna vrednost, odakle se poziva,
 sta poziva (funkcije projekta i C2000Ware, sa opisom iz c2000ware.py), mesto definicije i
 izvorni kod. Opisi se uzimaju iz komentara u kodu, pa referenca uvek odgovara kodu. Tekst
 komentara dobija dijakritike (dijakritika.py), a izvorni kod se prikazuje kakav jeste.
 
-Pokretanje: python tools/docs/gen_reference.py  (posle doxygen tools/docs/Doxyfile)
-Poziva se automatski pri sphinx-build (tools/docs/ext/dus_docs.py).
+Pokretanje: python dokumentacija/alati/gen_reference.py  (posle doxygen dokumentacija/alati/Doxyfile)
+Poziva se automatski pri sphinx-build (dokumentacija/alati/ext/dus_docs.py).
 """
 import os
 import re
@@ -17,8 +17,8 @@ from dijakritika import restore
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROJECT = os.path.join(ROOT, "T03_regulator", "dus_regulator")
-XML_DIR = os.path.join(ROOT, "build", "doxygen", "xml")
-OUT_DIR = os.path.join(ROOT, "docs", "t03", "referenca")
+XML_DIR = os.path.join(ROOT, "dokumentacija", "_build", "doxygen", "xml")
+OUT_DIR = os.path.join(ROOT, "dokumentacija", "stranice", "t03", "referenca")
 SOURCE_URL = "https://github.com/Konstantin036/dus-lab/blob/main/T03_regulator/dus_regulator/"
 
 # stranica, naslov, fajlovi modula (prvi je zaglavlje)
@@ -486,7 +486,7 @@ def index_page():
            "| Modul | Fajlovi |", "|---|---|"]
     for slug, title, paths in MODULES:
         out.append(f"| [{title}]({slug}.md) | " + ", ".join(f"`{p}`" for p in paths) + " |")
-    # navigacija ka modulima je u docs/t03/index.md (toctree, istim redom kao MODULES);
+    # navigacija ka modulima je u dokumentacija/stranice/t03/index.md (toctree, istim redom kao MODULES);
     # modul koji tamo nedostaje obara build (-W)
     return "\n".join(out) + "\n"
 

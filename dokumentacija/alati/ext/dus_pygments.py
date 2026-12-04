@@ -1,4 +1,4 @@
-"""Boje isticanja koda, uskladjene sa paletom sajta (docs/_static/css/dus.css).
+"""Boje isticanja koda, uskladjene sa paletom sajta (dokumentacija/stranice/_static/css/dus.css).
 
 Malo boja: kljucne reci i tipovi plavo, brojevi i makroi tamno narandzasto, komentari sivo.
 Kontrast svake boje prema pozadini bloka koda je bar 4.5:1 (WCAG AA).
