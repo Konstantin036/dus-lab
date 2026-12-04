@@ -1663,3 +1663,39 @@ html[data-theme="dark"] pre.mermaid > svg {
 .bd-header .dus-nav-toggle::after {
   margin-left: .4rem;
 }
+
+/* Mermaid meri tekst pre nego što se učita IBM Plex; širi font tada ne sme da bude odsečen */
+pre.mermaid svg foreignObject {
+  overflow: visible;
+}
+
+/* napomena u dijagramu stanja */
+.bd-article .mermaid svg .statediagram-note rect,
+.bd-article .mermaid svg g.note rect {
+  fill: var(--dus-accent-bg) !important;
+  stroke: var(--dus-accent) !important;
+  stroke-width: 1px !important;
+}
+
+.bd-article .mermaid svg .statediagram-note .nodeLabel,
+.bd-article .mermaid svg .statediagram-note span,
+.bd-article .mermaid svg .statediagram-note p,
+.bd-article .mermaid svg g.note text {
+  fill: var(--dus-ink) !important;
+  color: var(--dus-ink) !important;
+  background: transparent !important;
+}
+
+.bd-article .mermaid svg .note-edge {
+  stroke: var(--dus-accent) !important;
+}
+
+.bd-article .mermaid svg .statediagram-note .label-container > path:first-child {
+  fill: var(--dus-accent-bg) !important;
+}
+
+.bd-article .mermaid svg .statediagram-note .label-container > path:nth-child(2) {
+  fill: none !important;
+  stroke: var(--dus-accent) !important;
+  stroke-width: 1px !important;
+}

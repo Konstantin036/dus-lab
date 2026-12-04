@@ -1,0 +1,7 @@
+{%- extends "!layout.html" %}
+{#- Osnovni font se učitava odmah: Mermaid meri širinu teksta pri crtanju dijagrama. -#}
+{%- block extrahead %}
+{{ super() }}
+<link rel="preload" href="{{ pathto('_static/fonts/ibm-plex-sans-latin-400-normal.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ pathto('_static/fonts/ibm-plex-sans-latin-ext-400-normal.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
+{%- endblock %}

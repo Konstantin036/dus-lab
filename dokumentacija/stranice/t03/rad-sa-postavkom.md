@@ -43,8 +43,9 @@ stateDiagram-v2
     OtvorenaSprega --> ZatvorenaSprega: loop.closed = 1
     ZatvorenaSprega --> OtvorenaSprega: loop.closed = 0
     note right of ZatvorenaSprega
-        regulator radi samo dok je
-        pretvarač spreman (loop.ready = 1)
+        regulator radi samo
+        dok je pretvarač spreman
+        (loop.ready = 1)
     end note
 ```
 
