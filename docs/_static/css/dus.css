@@ -746,26 +746,17 @@ html[data-theme="dark"] .bd-article .admonition.dus-summary > .admonition-title 
   background: var(--dus-bg);
 }
 
+/* podnožje: samo veza ka repozitorijumu, na sredini */
+.bd-footer .footer-items__start {
+  flex-grow: 1;
+}
+
 .dus-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem 1.75rem;
+  justify-content: center;
+  width: 100%;
   font-size: .85rem;
-  color: var(--dus-ink-faint);
   padding: .4rem 0;
-}
-
-.dus-footer p {
-  margin: 0;
-}
-
-.dus-footer-brand {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  color: var(--dus-ink);
-  font-weight: 600;
 }
 
 .prev-next-area a p.prev-next-title {
@@ -1280,4 +1271,100 @@ nav.bd-links code,
   .bd-main .bd-content .bd-article-container {
     max-width: 62rem;
   }
+}
+
+/* Mermaid: boje sajta u obe teme, nezavisno od teme dijagrama */
+.bd-article .mermaid svg .node rect,
+.bd-article .mermaid svg .node polygon,
+.bd-article .mermaid svg .node circle,
+.bd-article .mermaid svg rect.actor,
+.bd-article .mermaid svg .stateGroup rect,
+.bd-article .mermaid svg g.stateGroup rect,
+.bd-article .mermaid svg .statediagram-state rect {
+  fill: var(--dus-bg) !important;
+  stroke: var(--dus-rule-strong) !important;
+  stroke-width: 1px !important;
+}
+
+.bd-article .mermaid svg .cluster rect {
+  fill: transparent !important;
+  stroke: var(--dus-rule-strong) !important;
+  stroke-dasharray: 4 4;
+  rx: 8px;
+}
+
+.bd-article .mermaid svg .nodeLabel,
+.bd-article .mermaid svg .cluster-label,
+.bd-article .mermaid svg .cluster-label span,
+.bd-article .mermaid svg .label,
+.bd-article .mermaid svg text.actor,
+.bd-article .mermaid svg text.actor > tspan,
+.bd-article .mermaid svg .messageText,
+.bd-article .mermaid svg .loopText,
+.bd-article .mermaid svg .loopText > tspan,
+.bd-article .mermaid svg .labelText,
+.bd-article .mermaid svg .noteText,
+.bd-article .mermaid svg .stateLabel text,
+.bd-article .mermaid svg g.stateGroup text {
+  fill: var(--dus-ink) !important;
+  color: var(--dus-ink) !important;
+}
+
+.bd-article .mermaid svg .cluster-label,
+.bd-article .mermaid svg .cluster-label span {
+  font-weight: 600;
+}
+
+.bd-article .mermaid svg .edgeLabel,
+.bd-article .mermaid svg .edgeLabel rect,
+.bd-article .mermaid svg .edgeLabel p,
+.bd-article .mermaid svg .labelBkg {
+  background-color: var(--dus-surface) !important;
+  fill: var(--dus-surface) !important;
+  color: var(--dus-ink-muted) !important;
+}
+
+.bd-article .mermaid svg .flowchart-link,
+.bd-article .mermaid svg .edgePath .path,
+.bd-article .mermaid svg .messageLine0,
+.bd-article .mermaid svg .messageLine1,
+.bd-article .mermaid svg .actor-line,
+.bd-article .mermaid svg .transition {
+  stroke: var(--dus-ink-faint) !important;
+}
+
+.bd-article .mermaid svg marker path,
+.bd-article .mermaid svg .arrowheadPath,
+.bd-article .mermaid svg #arrowhead path {
+  fill: var(--dus-ink-faint) !important;
+  stroke: var(--dus-ink-faint) !important;
+}
+
+.bd-article .mermaid svg .note {
+  fill: var(--dus-accent-bg) !important;
+  stroke: var(--dus-accent) !important;
+}
+
+.bd-article .mermaid svg .sequenceNumber {
+  fill: var(--dus-bg) !important;
+}
+
+.bd-article .mermaid svg circle.sequenceNumber,
+.bd-article .mermaid svg #sequencenumber {
+  fill: var(--dus-accent) !important;
+  stroke: none !important;
+}
+
+.bd-article .mermaid svg .labelBox {
+  fill: var(--dus-surface-2) !important;
+  stroke: var(--dus-rule-strong) !important;
+}
+
+.bd-article .mermaid svg .loopLine {
+  stroke: var(--dus-rule-strong) !important;
+}
+
+/* tema u tamnom režimu invertuje dijagrame; boje su već iz palete sajta */
+html[data-theme="dark"] pre.mermaid > svg {
+  filter: none;
 }
