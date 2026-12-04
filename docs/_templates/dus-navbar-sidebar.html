@@ -1,0 +1,23 @@
+{#- Odeljci u meniju na uskim ekranima (u zaglavlju za to nema mesta). -#}
+{%- from "dus-termini.html" import termini with context -%}
+<nav class="dus-nav-sidebar" aria-label="Odeljci">
+  <p class="dus-nav-sidebar-title">Termini</p>
+  <ul>
+    {%- for broj, tema, doc in termini %}
+    <li>
+      {%- if doc %}
+      <a class="dus-termin{% if pagename.startswith(doc.split('/')[0] ~ '/') %} active{% endif %}" href="{{ pathto(doc) }}">
+        <span class="dus-termin-broj">Termin {{ broj }}</span>
+        <span class="dus-termin-tema">{{ tema }}</span>
+      </a>
+      {%- else %}
+      <span class="dus-termin disabled" aria-disabled="true">
+        <span class="dus-termin-broj">Termin {{ broj }}{% if broj|int > 3 %} <span class="dus-badge">uskoro</span>{% endif %}</span>
+        <span class="dus-termin-tema">{{ tema }}{% if broj|int < 3 %}, uputstvo na Canvas-u{% endif %}</span>
+      </span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="dus-nav-sidebar-title"><a href="{{ pathto('pojmovi') }}">Pojmovi</a></p>
+</nav>

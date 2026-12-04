@@ -89,7 +89,7 @@ html_theme_options = {
         "image_dark": "_static/img/logo-dark.svg",
         "alt_text": project,
     },
-    "navbar_start": ["navbar-logo", "navbar-nav"],
+    "navbar_start": ["navbar-logo", "dus-navbar"],
     "navbar_center": ["search-button-field"],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
     "navbar_persistent": ["search-button"],     # samo na uskim ekranima (dus.css)
@@ -113,10 +113,11 @@ html_theme_options = {
     "search_bar_text": "Pretraga…",
 }
 
+# dus-navbar-sidebar je vidljiv samo na uskim ekranima (dus.css)
 html_sidebars = {
-    "**": ["sidebar-nav-bs"],
-    "index": [],
-    "pojmovi": [],
+    "**": ["dus-navbar-sidebar", "sidebar-nav-bs"],
+    "index": ["dus-navbar-sidebar"],
+    "pojmovi": ["dus-navbar-sidebar"],
 }
 
 # ---- dodaci ------------------------------------------------------------------------------
