@@ -5,7 +5,8 @@ html_theme.sidebar_secondary.remove: true
 # Digitalni upravljački sistemi
 
 {.dus-eyebrow}
-Laboratorijske vežbe · školska 2026/2027
+Laboratorijske vežbe\
+školska 2026/2027
 
 {.dus-hero-lead}
 Regulacija DC/DC pretvarača na C-HIL postavci: PID regulator napisan u jeziku C izvršava se na

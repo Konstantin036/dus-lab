@@ -160,7 +160,7 @@ body {
 
 .bd-article p,
 .bd-article li {
-  max-width: 46rem;
+  max-width: 52rem;
 }
 
 .dus-lead,
@@ -828,6 +828,7 @@ section:has(> .dus-hero-figure)::before {
 
 .bd-article p.dus-eyebrow {
   margin: 2.5rem 0 1rem;
+  line-height: 1.7;
   font-size: .78rem;
   font-weight: 600;
   letter-spacing: .1em;
@@ -1195,8 +1196,8 @@ ol.dus-timeline > li:nth-child(3)::before {
 /* uža leva traka: više mesta za tekst i dijagrame */
 @media (min-width: 960px) {
   .bd-sidebar-primary {
-    flex: 0 0 17.5rem;
-    max-width: 17.5rem;
+    flex: 0 0 16rem;
+    max-width: 16rem;
   }
 }
 
@@ -1271,5 +1272,12 @@ nav.bd-links code,
   }
   section:has(> .dus-hero-figure) > h1 {
     font-size: 2.1rem;
+  }
+}
+
+/* srednja kolona koristi sav prostor između bočnih traka */
+@media (min-width: 1200px) {
+  .bd-main .bd-content .bd-article-container {
+    max-width: 62rem;
   }
 }
