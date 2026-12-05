@@ -1,6 +1,7 @@
 {#- Odeljci u meniju na uskim ekranima (u zaglavlju za to nema mesta). -#}
 {%- from "dus-termini.html" import termini with context -%}
 <nav class="dus-nav-sidebar" aria-label="Odeljci">
+  <p class="dus-nav-sidebar-title"><a href="{{ pathto(root_doc) }}">Početna</a></p>
   <p class="dus-nav-sidebar-title">Termini</p>
   <ul>
     {%- for broj, tema, doc in termini %}

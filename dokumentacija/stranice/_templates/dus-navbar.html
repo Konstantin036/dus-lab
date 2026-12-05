@@ -1,9 +1,12 @@
-{#- Odeljci u zaglavlju: padajući meni sa terminima i Pojmovi.
+{#- Odeljci u zaglavlju: Početna, padajući meni sa terminima i Pojmovi.
     Termin koji još nema dokumentaciju prikazan je sivo, bez veze. -#}
 {%- from "dus-termini.html" import termini with context -%}
 {%- set in_termin = pagename.startswith("t03/") -%}
 <nav class="dus-nav" aria-label="Odeljci">
   <ul class="navbar-nav dus-nav-list">
+    <li class="nav-item dus-nav-item{% if pagename == root_doc %} current{% endif %}">
+      <a class="nav-link" href="{{ pathto(root_doc) }}">Početna</a>
+    </li>
     <li class="nav-item dropdown dus-nav-item{% if in_termin %} current{% endif %}">
       <button type="button" class="nav-link dropdown-toggle dus-nav-toggle" data-bs-toggle="dropdown"
               aria-expanded="false">Termini</button>

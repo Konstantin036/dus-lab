@@ -84,7 +84,6 @@ html_context = {
 
 html_theme_options = {
     "logo": {
-        "text": project,
         "image_light": "_static/img/logo.svg",
         "image_dark": "_static/img/logo-dark.svg",
         "alt_text": project,
