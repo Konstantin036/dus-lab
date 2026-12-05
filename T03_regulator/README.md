@@ -5,6 +5,31 @@ projekat za Code Composer Studio, `dus_regulator`, koji se koristi za sve pretva
 Opis projekta, objašnjenja i referenca koda su na sajtu
 [konstantin036.github.io/dus-lab/t03](https://konstantin036.github.io/dus-lab/t03/).
 
+## Preuzimanje i otvaranje
+
+1. Klonirati repozitorijum u folder čija putanja nema razmake ni slova č, ć, š, ž, đ:
+
+   ```
+   git clone https://github.com/Konstantin036/dus-lab.git C:\dus\dus-lab
+   ```
+
+   Bez Git-a: na strani repozitorijuma **Code → Download ZIP**, pa raspakovati u isti folder.
+2. Otvoriti projekat i model zadatog pretvarača:
+
+   | Program | Postupak | Putanja u `C:\dus\dus-lab` |
+   |---|---|---|
+   | CCS | **File → Import Projects...**, zatim **Project → Build Project** | `T03_regulator\dus_regulator` |
+   | THCC Schematic Editor | otvoriti model i prevesti ga (**Compile**) | `T03_regulator\hil_models\<pretvarač>\<pretvarač>.tse` |
+   | HIL SCADA | otvoriti panel i učitati prevedeni model | `T03_regulator\hil_models\<pretvarač>\<pretvarač>.cus` |
+
+   Imena foldera pretvarača su u tabeli [HIL modeli](#hil-modeli).
+
+Projekat se prevodi bez grešaka i pre nego što je regulator napisan, tada pretvarač radi u
+otvorenoj sprezi sa `d = d0`. Projekat očekuje C2000Ware 26.01 u
+`C:\ti\c2000\C2000Ware_26_01_00_00`. Za drugu verziju putanje se menjaju u
+**Project → Properties → Build → C2000 Compiler → Include Options** i
+**C2000 Linker → File Search Path**.
+
 ## Struktura projekta
 
 | Folder / fajl | Sadržaj |
@@ -41,21 +66,6 @@ pretvarač.
 | `inverting_buck_boost_converter` | invertujući spuštač-podizač | 36 V |
 | `flyback_converter` | flyback | 24 V |
 | `four_switch_buck_boost_converter` | spuštač-podizač sa četiri prekidača | 24 V |
-
-Model se otvara u Schematic Editor-u i prevodi (**Compile**), a zatim se u HIL SCADA otvara
-panel iz istog foldera i učitava prevedeni model.
-
-## Uvoz projekta
-
-1. Preuzeti repozitorijum (**Code → Download ZIP**) i raspakovati ga u folder čija
-   putanja nema razmake ni slova č, ć, š, ž, đ.
-2. U CCS-u: **File → Import Projects...**, izabrati folder `T03_regulator/dus_regulator`.
-3. **Project → Build Project**. Projekat se prevodi bez grešaka i pre nego što je
-   regulator napisan, tada pretvarač radi u otvorenoj sprezi sa `d = d0`.
-
-Projekat očekuje C2000Ware 26.01 u `C:\ti\c2000\C2000Ware_26_01_00_00`. Za drugu
-verziju putanje se menjaju u **Project → Properties → Build → C2000 Compiler → Include
-Options** i **C2000 Linker → File Search Path**.
 
 ## Signali
 
