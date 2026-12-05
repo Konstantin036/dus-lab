@@ -7,14 +7,27 @@ Opis projekta, objašnjenja i referenca koda su na sajtu
 
 ## Preuzimanje i otvaranje
 
-1. Klonirati repozitorijum u folder čija putanja nema razmake ni slova č, ć, š, ž, đ:
+1. Proveriti da li je Git instaliran (u PowerShell-u ili Command Prompt-u):
+
+   ```
+   git --version
+   ```
+
+   Ako komanda nije prepoznata, instalirati Git, pa zatvoriti i ponovo otvoriti prozor:
+
+   ```
+   winget install --id Git.Git -e --source winget
+   ```
+
+   Instalacija je dostupna i na [git-scm.com/install/windows](https://git-scm.com/install/windows).
+2. Klonirati repozitorijum u folder čija putanja nema razmake ni slova č, ć, š, ž, đ:
 
    ```
    git clone https://github.com/Konstantin036/dus-lab.git C:\dus\dus-lab
    ```
 
    Bez Git-a: na strani repozitorijuma **Code → Download ZIP**, pa raspakovati u isti folder.
-2. Otvoriti projekat i model zadatog pretvarača:
+3. Otvoriti projekat i model zadatog pretvarača:
 
    | Program | Postupak | Putanja u `C:\dus\dus-lab` |
    |---|---|---|
