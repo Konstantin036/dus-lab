@@ -2,8 +2,7 @@ name: Dokumentacija
 
 on:
   push:
-    # docs: pregled dokumentacije pre spajanja u main
-    branches: [main, docs]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
