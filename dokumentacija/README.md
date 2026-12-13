@@ -41,7 +41,7 @@ funkciji, tipu, makrou i promenljivoj).
   Oznaka `// (n)!` na kraju reda postaje dugme koje prikazuje n-tu stavku liste ispod isečka.
   Listi prethodi red `{.dus-annotations}`.
 - Pojmovi: rečnik je u `stranice/pojmovi.md` (direktiva `glossary`). Svaki pojam iz rečnika dobija
-  objašnjenje na svim stranama, bez posebnog označavanja u tekstu.
+  objašnjenje na svim stranicama, bez posebnog označavanja u tekstu.
 
 ## Lokalno
 

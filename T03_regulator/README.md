@@ -26,7 +26,7 @@ Opis projekta, objašnjenja i referenca koda su na sajtu
    git clone https://github.com/Konstantin036/dus-lab.git C:\dus\dus-lab
    ```
 
-   Bez Git-a: na strani repozitorijuma **Code → Download ZIP**, pa raspakovati u isti folder.
+   Bez Git-a: na stranici repozitorijuma **Code → Download ZIP**, pa raspakovati u isti folder.
 3. Otvoriti projekat i model zadatog pretvarača:
 
    | Program | Postupak | Putanja u `C:\dus\dus-lab` |
@@ -53,7 +53,7 @@ otvorenoj sprezi sa `d = d0`. Projekat očekuje C2000Ware 26.01 u
 | `board/` | pokretanje mikrokontrolera, tajmer upravljačke petlje, LED diode, signali „program radi“ i „pretvarač spreman“ |
 | `device/` | fajlovi iz C2000Ware-a, ne menjaju se |
 
-## Šta se menja
+## Šta je potrebno izmeniti
 
 | Šta | Gde |
 |---|---|
@@ -97,13 +97,14 @@ Skaliranje je isto u svim HIL modelima, pa se program ne menja kada se promeni p
 1. U HIL SCADA otvoriti panel pretvarača, učitati model i pokrenuti simulaciju. Referencu
    postaviti na napon radne tačke.
 2. U `main.c` upisati `d0`, `K`, `Ti`, `Td` i `N` iz projektovanja, prevesti projekat
-   i pokrenuti ga (**Run → Debug**, zatim **Resume**). Plava LED dioda trepće.
-3. Uključiti **PWM Enable**. Lampica **MCU radi** svetli, a napon mekim startom raste do
+   i pokrenuti ga (**Run → Debug**, zatim **Resume**). Plava LED dioda treba da trepće,
+   nakon sprovedenog postupka.
+3. Uključiti **PWM Enable**. Lampica **MCU radi** treba da svetli, a napon mekim startom raste do
    radne tačke.
 4. U prozor **Expressions** dodati `loop` i `regulator`. Proveriti da su `regulator.bi`,
    `regulator.cD` i `regulator.dD` jednaki izračunatim vrednostima i da je `loop.ready = 1`.
 5. U otvorenoj sprezi (`loop.closed = 0`) uporediti `loop.y` sa naponom radne tačke.
-6. Upisati `loop.closed = 1`. Crvena LED dioda svetli dok regulator radi.
+6. Upisati `loop.closed = 1`. Crvena LED dioda treba da svetli dok regulator radi.
    Odziv na promenu reference i opterećenja snima se u HIL SCADA (Capture).
 
 Ako zaštita isključi pretvarač (lampica **Prenapon**): otkloniti uzrok, pritisnuti
@@ -116,14 +117,14 @@ projekta.
 
 ## Promena regulatora
 
-Svaki regulator je posebna funkcija oblika `d = Regulator_xxx(&regulator, r, y)`.
+Svaki regulator se definiše kao posebna funkcija oblika `d = Regulator_xxx(&regulator, r, y)`.
 
-Nova varijanta dodaje se na tri mesta:
+Novu varijantu regulatora potrebno je implementirati na tri mesta:
 
 1. deklaracija u `control/regulator.h`,
 2. funkcija u `control/regulator.c`,
 3. poziv u funkciji `controlStep()` u `main.c`.
 
-Šablon za sva tri mesta nalazi se na kraju fajlova `regulator.h` i `regulator.c`.
+Šablon funkcije regulatora se nalazi na kraju fajlova `regulator.h` i `regulator.c`.
 Nova funkcija koristi postojeće parametre i stanje regulatora, pa se `Regulator_init`
 i `Regulator_reset` ne menjaju.

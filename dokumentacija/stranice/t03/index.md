@@ -1,8 +1,10 @@
 (termin-3)=
 # Termin 3: projekat `dus_regulator`
 
-Program meri izlazni napon pretvarača i referencu, računa faktor ispune i šalje ga nazad na
-HIL simulator, i to ponavlja svakih T = 100 µs. Isti program se koristi za sve pretvarače,
+Program koji se izvršava na mikrokontroleru meri (očitava) izlazni napon pretvarača, zadatu
+referencu, računa upravljanje (faktor ispune) na osnovu greške tj. razlike željene i izmerene
+vrednosti i tako izračunato upravljanje šalje nazad na HIL simulator periodično svakih
+T = 100 µs. Isti program se koristi za sve pretvarače,
 jer svi HIL modeli imaju isto skaliranje signala.
 
 ## Struktura projekta
@@ -51,7 +53,7 @@ flowchart TD
     BOARD --> TI
 ```
 
-## Šta se menja
+## Šta je potrebno izmeniti
 
 | Šta | Gde |
 |---|---|
@@ -61,7 +63,7 @@ flowchart TD
 | perioda odabiranja `SAMPLE_PERIOD_S` | [`discretization.h`](referenca/discretization.md) |
 | rezolucija A/D (`AD_BITS`) i D/A (`DA_BITS`) | [`discretization.h`](referenca/discretization.md) |
 
-Ostali fajlovi se ne menjaju. Koeficijenti regulatora računaju se iz parametara i periode
+Ostali fajlovi se ne menjaju. Koeficijenti regulatora se računaju iz parametara i periode
 odabiranja, pa je posle svake izmene dovoljno ponovo prevesti projekat.
 
 ## Signali

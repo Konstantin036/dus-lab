@@ -1,9 +1,9 @@
 # Zaštita i redosled rada
 
-Ova strana objašnjava šta rade taster **PWM Enable**, lampice **MCU radi** i **Prenapon**,
+Ova stranica objašnjava šta rade taster **PWM Enable**, lampice **MCU radi** i **Prenapon**,
 taster **RESET** i promenljiva `loop.ready`, i zašto postavka radi samo određenim redosledom.
-Za rad na vežbi dovoljno je pratiti postupak sa strane
-[Rad sa C-HIL postavkom](rad-sa-postavkom.md). Ova strana objašnjava zašto je postupak baš
+Za rad na vežbi dovoljno je pratiti postupak sa stranice
+[Rad sa C-HIL okruženjem](rad-sa-postavkom.md). Ova stranica objašnjava zašto je postupak baš
 takav i nije potrebna za izradu vežbe.
 
 :::{admonition} Ukratko
@@ -130,7 +130,7 @@ program menja i ponovo učitava.
 (pretvarac-spreman)=
 ## Signal „pretvarač spreman“
 
-**Problem.** Korak upravljanja izvršava se svakih T, bez obzira na to da li pretvarač radi.
+**Problem.** Korak upravljanja se izvršava svakih T, bez obzira na to da li pretvarač radi.
 Kada je PWM isključen, izlazni napon je nula. Regulator tada vidi grešku `r - y = r`, na
 primer 24 V, i integralno dejstvo je sabira u svakom koraku. Za nekoliko milisekundi faktor
 ispune dođe do gornje granice `dMax = 0.8`, a integral nastavlja da raste. Regulator se ponaša
@@ -157,7 +157,7 @@ else
 ```
 
 Kada pretvarač ponovo krene, regulator počinje od `d0` i mirno dolazi do reference. Stanje
-signala vidi se u prozoru Expressions kao `loop.ready`. Promenljiva `loop.closed` pri tome
+signala se vidi u prozoru Expressions kao `loop.ready`. Promenljiva `loop.closed` pri tome
 ostaje onakva kakvu je korisnik upisao: program je ne menja.
 
 :::{admonition} Wind-up dok pretvarač radi je druga tema
@@ -166,7 +166,7 @@ ostaje onakva kakvu je korisnik upisao: program je ne menja.
 Signal „pretvarač spreman“ sprečava sabiranje greške dok pretvarač **ne radi**. Dok pretvarač
 radi, faktor ispune može da dođe do ograničenja `dMin` ili `dMax`, na primer pri velikom
 skoku reference, i integralno dejstvo tada takođe raste bez efekta. To je integralni wind-up,
-tema termina 4, i rešava se u samom regulatoru.
+tema termina 4, i on se rešava u samom regulatoru.
 :::
 
 (prenaponska-zastita)=
@@ -223,7 +223,7 @@ isključi i ponovo uključi. To je uobičajeno pravilo u industriji, iz dva razl
 
 Na postavci fizički može da strada samo jedno: **analogni ulaz mikrokontrolera**, ako na pin
 dođe više od 3.3 V. Od toga ne štiti prenaponska zaštita nego podešavanje analognih izlaza
-modela. Izlazi AO1 i AO2 ograničeni su na opseg od 0 do 3 V, pa na pin LaunchPad-a ne može da
+modela. Izlazi AO1 i AO2 su ograničeni na opseg od 0 do 3 V, pa na pin LaunchPad-a ne može da
 dođe više od 3 V, kakav god napon model izračunao.
 
 ## Meki start
@@ -236,7 +236,7 @@ rampa završi, pa regulator kreće iz stanja blizu radne tačke.
 
 ## Stanja pretvarača
 
-Sve navedeno može se prikazati kao pet stanja modela i prelazi između njih:
+Sve navedeno se može prikazati kao pet stanja modela i prelazi između njih:
 
 ```mermaid
 stateDiagram-v2

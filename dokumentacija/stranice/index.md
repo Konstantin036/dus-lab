@@ -9,8 +9,9 @@ Laboratorijske vežbe\
 školska 2026/2027
 
 {.dus-hero-lead}
-Regulacija DC/DC pretvarača na C-HIL postavci: PID regulator napisan u jeziku C izvršava se na
-mikrokontroleru, a pretvarač je model koji u realnom vremenu računa HIL simulator.
+Regulacija DC/DC pretvarača implementiranih na C-HIL-u: PID regulator napisan u C programskom
+jeziku se izvršava na mikrokontroleru i upravlja modelom pretvarača koji se u realnom vremenu
+izvršava na HIL simulatoru.
 
 ::::{div} dus-hero-actions
 :::{button-ref} termin-3
@@ -25,7 +26,7 @@ Projekat dus_regulator
 :outline:
 :class: dus-btn
 
-Rad sa postavkom
+Rad sa C-HIL okruženjem
 :::
 ::::
 
@@ -42,7 +43,7 @@ Rad sa postavkom
 :::{grid-item-card} Pregled
 :class-card: dus-path
 
-Šta program radi, od kojih se modula sastoji i šta se u njemu menja.
+Šta program radi, od kojih modula se sastoji i šta se u njemu menja.
 
 - {ref}`Projekat dus_regulator <termin-3>`
 - [Postavka i podržane verzije](#postavka)
@@ -53,7 +54,7 @@ Rad sa postavkom
 
 Postupci korak po korak, za konkretan zadatak na vežbama.
 
-- {doc}`Rad sa C-HIL postavkom <t03/rad-sa-postavkom>`
+- {doc}`Rad sa C-HIL okruženjem <t03/rad-sa-postavkom>`
 - {ref}`Snimanje odziva <snimanje-odziva>`
 - {ref}`Posle greške <posle-greske>`
 :::
@@ -71,7 +72,7 @@ Kako program radi i zašto je napravljen baš tako.
 :::{grid-item-card} Referenca
 :class-card: dus-path
 
-Svaka funkcija, struktura i makro: parametri, povratna vrednost, pozivi.
+Svaka funkcija, struktura i makro koji se koriste: parametri, povratne vrednosti i pozivi.
 
 - {doc}`Glavni program <t03/referenca/main>`
 - {doc}`Regulator <t03/referenca/regulator>`
@@ -82,8 +83,8 @@ Svaka funkcija, struktura i makro: parametri, povratna vrednost, pozivi.
 ## Postavka
 
 Regulator se izvršava na mikrokontroleru **TMS320F28379D** (ploča LAUNCHXL-F28379D), a objekat
-upravljanja, DC/DC pretvarač, simulira se u realnom vremenu na **Typhoon HIL404**. Takva
-postavka zove se *controller-in-the-loop* (C-HIL): regulator je pravi program na pravom
+upravljanja, DC/DC pretvarač, se simulira u realnom vremenu na **Typhoon HIL404** uređaju.
+Takva postavka se zove *controller-in-the-loop* (C-HIL): regulator je pravi program na pravom
 mikrokontroleru, a pretvarač je model koji se ponaša kao pravi uređaj.
 
 ```mermaid
@@ -99,7 +100,7 @@ flowchart LR
         PL["model pretvarača<br/>u realnom vremenu"]
     end
     CCS -- USB --> MCU
-    THCC -- Ethernet --> HIL
+    THCC -- USB --> HIL
     PL -- "AO1: izlazni napon / 25<br/>AO2: referenca / 25" --> REG
     REG -- "AI3: faktor ispune × 3.3<br/>(PWM + RC filtar)" --> PL
 ```
@@ -129,7 +130,7 @@ flowchart LR
 5. **Ocenjivanje**\
    Uskoro.
 
-Teorija (modeli pretvarača, projektovanje regulatora, diskretizacija) nalazi se u uputstvima za
+Teorija (modeli pretvarača, projektovanje regulatora, diskretizacija) se nalazi u uputstvima za
 termine na [Canvas-u](https://canvas.ftn.uns.ac.rs). Ova dokumentacija opisuje kod.
 
 ```{toctree}

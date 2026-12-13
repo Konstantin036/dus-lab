@@ -7,8 +7,7 @@ Materijali za laboratorijske vežbe iz predmeta **Digitalni upravljački sistemi
 Fakultet tehničkih nauka, Univerzitet u Novom Sadu, školska 2026/2027.
 
 Na vežbama se regulator izvršava na mikrokontroleru TI LAUNCHXL-F28379D, a objekat
-upravljanja (DC/DC pretvarač) simulira se u realnom vremenu na Typhoon HIL404
-(controller-in-the-loop, C-HIL).
+upravljanja (DC/DC) pretvarač, se simulira u realnom vremenu na Typhoon HIL404 uređaju.
 
 ## Sadržaj
 
@@ -20,7 +19,8 @@ upravljanja (DC/DC pretvarač) simulira se u realnom vremenu na Typhoon HIL404
 | 4 | – | Integralni wind-up i zaštita od njega |
 | 5 | – | Ocenjivanje |
 
-Uputstva za termine objavljuju se kao PDF na Canvas-u predmeta
+Uputstvo za svaki termin se objavljuje u PDF formatu na Canvas-u predmeta
 ([canvas.ftn.uns.ac.rs](https://canvas.ftn.uns.ac.rs)). U ovom repozitorijumu nalaze se
-opisi termina, a od trećeg termina i projekat za Code Composer Studio i modeli za THCC.
-Folder `dokumentacija` sadrži izvor sajta i za rad na vežbama nije potreban.
+opisi termina, a od trećeg termina i projekat za Code Composer Studio i modeli za Typhoon HIL
+Control Center. Folder `dokumentacija` sadrži izvorni kod sajta dokumentacije koji je
+preporučljivo pogledati zarad boljeg razumevanja.

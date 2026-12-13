@@ -41,16 +41,16 @@ msgid "Last updated on %(last_updated)s."
 msgstr "Poslednja izmena: %(last_updated)s"
 
 msgid "On this page"
-msgstr "Na ovoj strani"
+msgstr "Na ovoj stranici"
 
 msgid "previous page"
-msgstr "prethodna strana"
+msgstr "prethodna stranica"
 
 msgid "previous"
 msgstr "prethodna"
 
 msgid "next page"
-msgstr "sledeća strana"
+msgstr "sledeća stranica"
 
 msgid "next"
 msgstr "sledeća"

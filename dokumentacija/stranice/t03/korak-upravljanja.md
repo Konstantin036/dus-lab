@@ -1,8 +1,8 @@
 # Jedan korak upravljanja
 
 Diskretni regulator radi u trenucima kT. U svakom trenutku program uradi isti niz koraka:
-izmeri referencu i izlazni napon, izračuna faktor ispune i pošalje ga pretvaraču. Ova strana
-prati taj niz od prekida tajmera do upisa na izlaz.
+izmeri referencu i izlazni napon, izračuna faktor ispune i pošalje ga pretvaraču. Ova stranica
+prati taj niz koraka od prekida tajmera do upisa na izlaz.
 
 ## Ko poziva korak upravljanja
 
@@ -96,7 +96,7 @@ static void controlStep(void)
 3.  `loop.closed` se menja iz prozora **Expressions** u CCS-u dok program radi. Na početku je 0,
     pa pretvarač radi u otvorenoj sprezi sa `d = d0`. Regulator radi samo kada je sprega
     zatvorena **i** pretvarač spreman.
-4.  Ovde se bira regulator. Svaki regulator je funkcija oblika
+4.  Ovde se bira regulator. Svaki regulator se definiše kao posebna funkcija oblika
     `d = Regulator_xxx(&regulator, r, y)`, pa se drugi regulator uključuje promenom samo ovog
     poziva.
 5.  Dok je sprega otvorena ili pretvarač ne radi, regulator se u svakom koraku vraća u početno
@@ -119,7 +119,7 @@ koraku poziva {c:func}`Regulator_reset`:
 | Stanje | Vrednost posle `Regulator_reset(&regulator, y)` | Zašto |
 |---|---|---|
 | `I` | 0 | integralno dejstvo kreće od nule, pa je prvi `d` blizu `d0` |
-| `D` | 0 | diferencijalno dejstvo nema „istoriju" |
+| `D` | 0 | diferencijalno dejstvo nema „istoriju“ |
 | `yOld` | trenutno `y` | razlika `y - yOld` u prvom zatvorenom koraku je mala, pa D dejstvo ne daje impuls |
 
 Isti mehanizam radi i kada pretvarač stane, na primer kada se isključi PWM Enable ili reaguje
@@ -132,7 +132,7 @@ udara.
 
 Regulator ima **stanje**: integralno i diferencijalno dejstvo i prethodno merenje moraju da se
 pamte od jednog koraka do drugog. Sve to, zajedno sa parametrima i izračunatim koeficijentima,
-nalazi se u jednoj strukturi tipa {c:struct}`Regulator`.
+se nalazi u jednoj strukturi tipa {c:struct}`Regulator`.
 
 - **Struktura** drži na okupu sve što pripada jednom regulatoru. U **Expressions** se jednim
   unosom, `regulator`, vidi celo njegovo stanje, a u programu bi mogla da postoje i dva
