@@ -548,22 +548,17 @@ ol.dus-annotations > li.dus-flash {
 
 /* ---- Oblačići pojmova --------------------------------------------------------------- */
 abbr[data-tip] {
-  position: relative;
   text-decoration: underline dotted var(--dus-ink-faint);
   text-underline-offset: .2em;
   cursor: help;
 }
 
-abbr[data-tip]:hover::after,
-abbr[data-tip]:focus-visible::after {
-  content: attr(data-tip);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%);
-  z-index: 1050;
+/* jedan oblačić u body (dus.js), position: fixed: ne seče ga overflow nijednog roditelja */
+.dus-tip {
+  position: fixed;
+  z-index: 1080;
   width: max-content;
-  max-width: 20rem;
+  max-width: min(20rem, calc(100vw - 16px));
   padding: .55rem .75rem;
   border-radius: 8px;
   background: var(--dus-ink);

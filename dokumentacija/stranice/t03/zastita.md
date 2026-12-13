@@ -236,22 +236,25 @@ rampa završi, pa regulator kreće iz stanja blizu radne tačke.
 
 ## Stanja pretvarača
 
-Sve navedeno se može prikazati kao pet stanja modela i prelazi između njih:
+Sve navedeno se može prikazati kao pet stanja modela i prelazi između njih. Meki start i Spreman
+su grupisani u stanje „Pretvarač radi“, jer iz oba važe isti prelazi:
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     state "Isključen" as Off
-    state "Meki start" as Soft
-    state "Spreman" as Ready
+    state "Pretvarač radi" as On {
+        state "Meki start" as Soft
+        state "Spreman" as Ready
+        [*] --> Soft
+        Soft --> Ready: posle 50 ms
+    }
     state "Greška" as Fault
     state "Čeka komandu" as Wait
     [*] --> Off
-    Off --> Soft: PWM Enable i program radi
-    Soft --> Ready: posle 50 ms
-    Soft --> Off: PWM Enable 0 ili program ne radi
-    Ready --> Off: PWM Enable 0 ili program ne radi
-    Ready --> Fault: prenapon
-    Soft --> Fault: prenapon
+    Off --> On: PWM Enable i program radi
+    On --> Off: PWM Enable 0 ili program ne radi
+    On --> Fault: prenapon
     Fault --> Wait: RESET
     Wait --> Off: PWM Enable 0
 ```

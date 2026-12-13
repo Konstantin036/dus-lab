@@ -128,6 +128,9 @@ mermaid_light_theme = "neutral"
 mermaid_dark_theme = "dark"
 mermaid_init_config = {
     "startOnLoad": False,
+    # ID dijagrama kao redni broj: podrazumevani ID je Date.now(), pa dva dijagrama iscrtana u istoj
+    # milisekundi dobiju isti ID i drugi ostane prazan (dijagram stanja na strani Zaštita)
+    "deterministicIds": True,
     "fontFamily": "IBM Plex Sans, system-ui, sans-serif",
     "flowchart": {"curve": "basis", "padding": 12},
     "sequence": {"actorMargin": 24, "width": 120, "messageFontSize": 15, "actorFontSize": 15,

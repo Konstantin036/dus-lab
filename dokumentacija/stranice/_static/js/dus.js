@@ -3,14 +3,118 @@
   "use strict";
 
   /* Pojmovi: title -> data-tip, da se ne prikazuju dva oblačića (sistemski i naš);
-     tabindex omogućava prikaz i sa tastature. */
+     tabindex omogućava prikaz i sa tastature.
+     Oblačić je jedan element u body, sa position: fixed. Zato ga ne seče nijedan roditelj sa
+     overflow (tabela, kolona sadržaja), a položaj se ograničava na vidljivi deo prozora. */
+  var tip = null;
+  var MARGIN = 8;
+
+  function hideTip() {
+    if (tip) {
+      tip.hidden = true;
+    }
+  }
+
+  function showTip(el) {
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.className = "dus-tip";
+      tip.setAttribute("role", "tooltip");
+      document.body.appendChild(tip);
+    }
+    tip.textContent = el.dataset.tip;
+    tip.hidden = false;
+    var r = el.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var w = tip.offsetWidth;
+    var h = tip.offsetHeight;
+    var left = Math.max(MARGIN, Math.min(r.left + r.width / 2 - w / 2, vw - w - MARGIN));
+    /* iznad reči, a ispod ako iznad nema mesta (ispod zaglavlja sajta) */
+    var header = document.querySelector(".bd-header");
+    var minTop = (header ? header.getBoundingClientRect().bottom : 0) + MARGIN;
+    var top = r.top - h - MARGIN;
+    if (top < minTop) {
+      top = r.bottom + MARGIN;
+    }
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
   function initAbbreviations() {
     document.querySelectorAll(".bd-article abbr[title]").forEach(function (el) {
       el.dataset.tip = el.getAttribute("title");
       el.setAttribute("aria-label", el.textContent + ": " + el.dataset.tip);
       el.removeAttribute("title");
       el.tabIndex = 0;
+      el.addEventListener("mouseenter", function () { showTip(el); });
+      el.addEventListener("focus", function () { showTip(el); });
+      el.addEventListener("mouseleave", hideTip);
+      el.addEventListener("blur", hideTip);
     });
+    window.addEventListener("scroll", hideTip, { passive: true, capture: true });
+    window.addEventListener("resize", hideTip);
+  }
+
+  /* Dijagrami: Mermaid meri tekst čvora u trenutku crtanja. Ako IBM Plex tada još nije učitan,
+     meri se rezervnim, užim fontom, pa tekst posle izlazi iz okvira. Kada su fontovi učitani i
+     dijagrami iscrtani, proverava se svaki natpis i, ako je širi od okvira, dijagrami se crtaju
+     ponovo (najviše dva puta). Proverava se rezultat, a ne pretpostavljeni uzrok. */
+  function labelOverflows() {
+    var labels = document.querySelectorAll("pre.mermaid svg foreignObject");
+    for (var i = 0; i < labels.length; i++) {
+      var fo = labels[i];
+      var box = fo.width.baseVal.value;
+      var screen = fo.getBoundingClientRect().width;
+      if (!box || !screen) {
+        continue;
+      }
+      var range = document.createRange();
+      range.selectNodeContents(fo);
+      if (range.getBoundingClientRect().width * box / screen > box + 1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function diagramsDrawn() {
+    var all = document.querySelectorAll("pre.mermaid");
+    var done = document.querySelectorAll("pre.mermaid[data-processed='true']");
+    return all.length === done.length;
+  }
+
+  function guardDiagrams(attempt) {
+    if (!document.querySelector("pre.mermaid") || attempt > 2) {
+      return;
+    }
+    var waited = 0;
+    (function poll() {
+      if (!diagramsDrawn() || typeof window.runMermaid !== "function") {
+        waited += 100;
+        if (waited < 15000) {
+          setTimeout(poll, 100);
+        }
+        return;
+      }
+      if (labelOverflows()) {
+        Promise.resolve(window.runMermaid(true)).then(function () { guardDiagrams(attempt + 1); });
+      }
+    })();
+  }
+
+  function initDiagramGuard() {
+    var fonts = document.fonts;
+    var ready = fonts
+      ? Promise.all([
+          fonts.load('400 16px "IBM Plex Sans"', "AaČćĐđŠšŽž"),
+          fonts.load('600 16px "IBM Plex Sans"', "AaČćĐđŠšŽž")
+        ]).then(function () { return fonts.ready; })
+      : Promise.resolve();
+    ready.then(function () { guardDiagrams(1); }, function () { guardDiagrams(1); });
+    /* font koji stigne kasnije (npr. stranica iz keša) menja širinu teksta: proveriti ponovo */
+    if (fonts && fonts.addEventListener) {
+      fonts.addEventListener("loadingdone", function () { guardDiagrams(1); });
+    }
   }
 
   /* Napomene: dugme n u isečku pokazuje n-tu stavku liste ol.dus-annotations ispod isečka. */
@@ -91,4 +195,5 @@
     initAbbreviations();
     initAnnotations();
   });
+  window.addEventListener("load", initDiagramGuard);
 })();
