@@ -2,8 +2,8 @@
    Mere su u milimetrima. Ploca: Gerber fajlovi i spisak polozaja komponenti iz TI paketa
    LAUNCHXL-F28379D R2.0. HIL404 i kartica: mehanicki crtezi iz Typhoon HIL dokumentacije, detalj
    koji crtez ne prikazuje ostaje ravna povrsina.
-   three.js se ucitava tek kada scena udje u ekran. Pod prefers-reduced-motion i bez WebGL-a ostaje
-   staticna slika sa istim oznakama. */
+   three.js se ucitava tek kada scena udje u ekran. Pod prefers-reduced-motion iskljucuje se samo
+   automatsko njihanje, dok okretanje i uvecanje ostaju aktivni; bez WebGL-a ostaje staticna slika. */
 
 const STATIC = new URL("../", import.meta.url);
 const THREE_URL = new URL("vendor/three/three.module.min.js", STATIC).href;
@@ -427,7 +427,7 @@ function bojaTeme(fig, ime) {
   return c;
 }
 
-async function pokreni(fig) {
+async function pokreni(fig, mirno) {
   const T = await import(THREE_URL);
   const loader = new T.TextureLoader();
   const [texGore, texDole] = await Promise.all([loader.loadAsync(TEX_GORE), loader.loadAsync(TEX_DOLE)]);
@@ -465,8 +465,8 @@ async function pokreni(fig) {
   const NAGIB_MIN = fig.dataset.scena === "postavka" ? 0.2 : -0.6;
 
   function postaviKameru() {
-    /* spora rotacija samo u celom prikazu; posle uvecanja scena miruje */
-    const ugao = osnova + (zum > 1.001 ? 0 : AMPL * Math.sin(faza));
+    /* spora rotacija samo u celom prikazu i kad sistem ne trazi smanjenje animacija */
+    const ugao = osnova + (mirno || zum > 1.001 ? 0 : AMPL * Math.sin(faza));
     const d = s.daljina / zum;
     kamera.position.set(
       cilj.x + d * Math.cos(nagib) * Math.sin(ugao),
@@ -502,7 +502,7 @@ async function pokreni(fig) {
 
   /* mere teksta oznaka citaju se jednom (ponovo posle promene velicine ili ucitanih fontova) */
   const mere = new Map();
-  const ponistiMere = () => mere.clear();
+  const ponistiMere = () => { mere.clear(); if (mirno) crtaj(); };
   window.addEventListener("resize", ponistiMere);
   if (document.fonts) document.fonts.ready.then(ponistiMere);
   function mera(el) {
@@ -706,37 +706,41 @@ async function pokreni(fig) {
     uvecaj(zum * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), tackaIspod(e));
   }, { passive: false });
 
-  let vidljivo = true, pre = performance.now();
-  function korak(sad) {
-    if (!vidljivo || document.hidden) {
-      pre = sad;
-      return;
-    }
-    const dt = Math.min(0.1, (sad - pre) / 1000);
-    pre = sad;
-    if (!vuce) faza += dt * 0.26;
-    for (const pt of s.putanje) {
-      pt.tacke.forEach((m, i) => {
-        const u = ((sad / 2600) + i / 3) % 1;
-        m.position.copy(pt.kriva.getPoint(pt.kaPinu ? 1 - u : u));
-      });
-    }
+  if (mirno) {
     crtaj();
+  } else {
+    let vidljivo = true, pre = performance.now();
+    function korak(sad) {
+      if (!vidljivo || document.hidden) {
+        pre = sad;
+        return;
+      }
+      const dt = Math.min(0.1, (sad - pre) / 1000);
+      pre = sad;
+      if (!vuce) faza += dt * 0.26;
+      for (const pt of s.putanje) {
+        pt.tacke.forEach((m, i) => {
+          const u = ((sad / 2600) + i / 3) % 1;
+          m.position.copy(pt.kriva.getPoint(pt.kaPinu ? 1 - u : u));
+        });
+      }
+      crtaj();
+    }
+    renderer.setAnimationLoop(korak);
+    new IntersectionObserver((e) => { vidljivo = e[0].isIntersecting; }).observe(fig);
   }
-  renderer.setAnimationLoop(korak);
-  new IntersectionObserver((e) => { vidljivo = e[0].isIntersecting; }).observe(fig);
 }
 
 function init() {
   const figure = document.querySelectorAll("figure.dus3d");
   if (!figure.length) return;
+  if (!imaWebGL()) return;      // bez WebGL-a ostaje staticna slika
   const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (mirno || !imaWebGL()) return;      // ostaje staticna slika
   const io = new IntersectionObserver((unosi) => {
     for (const u of unosi) {
       if (!u.isIntersecting) continue;
       io.unobserve(u.target);
-      pokreni(u.target).catch(() => {});             // greska: ostaje staticna slika
+      pokreni(u.target, mirno).catch(() => {});      // greska: ostaje staticna slika
     }
   }, { rootMargin: "200px" });
   figure.forEach((f) => io.observe(f));
