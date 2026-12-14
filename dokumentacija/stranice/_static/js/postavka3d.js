@@ -352,6 +352,23 @@ function scenaPostavka(T, renderer, M) {
   kablMesh.castShadow = true;
   scena.add(kablMesh);
 
+  /* kabl od racunara do zadnje strane HIL404 uredjaja */
+  const portHil = pc.localToWorld(new T.Vector3(-158, 8, -45));
+  const hilPozadi = new T.Vector3(95, 26, -HIL.d);
+  const utikacHil = kutija(T, M.plastika, 8, 6, 14);
+  utikacHil.position.copy(hilPozadi).add(new T.Vector3(0, 0, -7));
+  scena.add(utikacHil);
+  const kablHil = new T.CatmullRomCurve3([
+    portHil,
+    portHil.clone().addScaledVector(izPorta, 26).setY(3),
+    new T.Vector3(176, 3, -125),
+    new T.Vector3(156, 10, -222),
+    hilPozadi.clone().add(new T.Vector3(0, 0, -14)),
+  ]);
+  const kablHilMesh = new T.Mesh(new T.TubeGeometry(kablHil, 64, 2.2, 8), M.kabl);
+  kablHilMesh.castShadow = true;
+  scena.add(kablHilMesh);
+
   svetla(T, scena, 520);
 
   /* putanje signala: luk od pina na LaunchPad-u do konektora HIL-a (levo Analog I/O, desno
@@ -398,7 +415,7 @@ function scenaPostavka(T, renderer, M) {
   tacke.hil = new T.Vector3(-120, 90, -185);
   /* cilj je sredina postavke sa racunarom, okret ogranicava prevlacenje levo-desno [rad] */
   return { scena, tacke, cilj: new T.Vector3(115, 0, -5), daljina: 930, nagib: 0.78, zumMax: 5, putanje,
-    kabl: kabl.getPoints(32) };
+    kabl: kabl.getPoints(32).concat(kablHil.getPoints(32)) };
 }
 
 /* ---- pokretanje ---- */
