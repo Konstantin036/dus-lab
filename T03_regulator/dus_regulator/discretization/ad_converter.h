@@ -3,7 +3,8 @@
  * @brief   A/D konverzija napona sa analognih izlaza HIL-a.
  *
  * Ulaz MCU_AIx je preko Typhoon LaunchPad Interface kartice vezan na analogni izlaz HIL-a
- * AOx. Opseg je 0 .. 3.0 V, a HIL ogranicava svoje izlaze na isti opseg.
+ * AOx. Opseg je 0 .. 3.0 V, a HIL ogranicava svoje izlaze na isti opseg. Pin je oznaka ADC ulaza,
+ * na primer ADCINC3 je ulaz 3 ADC modula C.
  *
  *   Ulaz      Pin       HIL        Ulaz      Pin       HIL
  *   MCU_AI1   ADCIN14   AO1        MCU_AI9   ADCIN15   AO9
@@ -15,8 +16,9 @@
  *   MCU_AI7   ADCINA2   AO7        MCU_AI15  ADCINA4   AO15
  *   MCU_AI8   ADCINA0   AO8        MCU_AI16  ADCINA1   AO16
  *
- * Program koristi MCU_AI1 (izlazni napon) i MCU_AI2 (referenca). Ostali ulazi su dostupni za
- * druge signale modela.
+ * Program koristi MCU_AI1 (izlazni napon) i MCU_AI2 (referenca). Merenje daje napon na pinu,
+ * a ne napon pretvaraca. HIL model na AO1 i AO2 daje napon podeljen sa 25, pa se u main.c
+ * rezultat mnozi sa VOLTS_PER_PIN_VOLT.
  */
 #ifndef AD_CONVERTER_H
 #define AD_CONVERTER_H

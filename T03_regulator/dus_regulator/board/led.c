@@ -2,8 +2,7 @@
  * @file    led.c
  * @brief   Korisnicke LED diode. Dioda svetli kada je pin na 0.
  *
- * Diode su aktivne na niskom nivou: svetle kada pin vuce nivo na 0. Brojevi pinova
- * (DEVICE_GPIO_PIN_LED1, DEVICE_GPIO_PIN_LED2) su iz device.h.
+ * Brojevi pinova (DEVICE_GPIO_PIN_LED1, DEVICE_GPIO_PIN_LED2) su iz device.h.
  */
 #include "driverlib.h"
 #include "device.h"

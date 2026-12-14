@@ -1,86 +1,50 @@
-# Natpisi teme PyData Sphinx Theme na srpskom (latinica). Sphinx ih prevodi u .mo pri build-u.
+# Natpisi teme Read the Docs i Sphinx-a na srpskom (latinica). Sphinx ih prevodi u .mo pri build-u.
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sr@latin\n"
 
-msgid "Click to expand"
-msgstr "Klik za proširenje"
-
-msgid "Click to collapse"
-msgstr "Klik za skupljanje"
-
-msgid "Skip to main content"
-msgstr "Pređi na sadržaj"
-
-msgid "Back to top"
-msgstr "Na vrh"
-
 msgid "Search"
 msgstr "Pretraga"
 
-msgid "Error"
-msgstr "Greška"
+msgid "Search docs"
+msgstr "Pretraži dokumentaciju"
 
 msgid "Please activate JavaScript to enable the search functionality."
 msgstr "Za pretragu je potreban JavaScript."
 
-msgid "Breadcrumb"
-msgstr "Putanja"
+msgid "Index"
+msgstr "Indeks"
 
-msgid "Home"
-msgstr "Početna"
+msgid "Previous"
+msgstr "Prethodna"
 
-msgid "Edit on %(provider)s"
-msgstr "Izmeni na %(provider)s"
+msgid "Next"
+msgstr "Sledeća"
 
-msgid "Edit"
-msgstr "Izmeni"
+msgid "Footer"
+msgstr "Podnožje"
+
+msgid "Navigation menu"
+msgstr "Meni za navigaciju"
+
+msgid "Mobile navigation menu"
+msgstr "Meni za navigaciju na telefonu"
+
+msgid "Page navigation"
+msgstr "Navigacija po stranicama"
 
 msgid "Last updated on %(last_updated)s."
 msgstr "Poslednja izmena: %(last_updated)s"
 
-msgid "On this page"
-msgstr "Na ovoj stranici"
+msgid "Link to this heading"
+msgstr "Veza ka ovom naslovu"
 
-msgid "previous page"
-msgstr "prethodna stranica"
+msgid "Link to this definition"
+msgstr "Veza ka ovoj definiciji"
 
-msgid "previous"
-msgstr "prethodna"
+msgid "Link to this term"
+msgstr "Veza ka ovom pojmu"
 
-msgid "next page"
-msgstr "sledeća stranica"
-
-msgid "next"
-msgstr "sledeća"
-
-msgid "Collapse Sidebar"
-msgstr "Sakrij bočnu traku"
-
-msgid "Expand Sidebar"
-msgstr "Prikaži bočnu traku"
-
-msgid "Section Navigation"
-msgstr "Navigacija odeljka"
-
-msgid "Show Source"
-msgstr "Prikaži izvor"
-
-msgid "Color mode"
-msgstr "Tema"
-
-msgid "Light"
-msgstr "Svetla"
-
-msgid "Dark"
-msgstr "Tamna"
-
-msgid "System Settings"
-msgstr "Kao sistem"
-
-msgid "Announcement"
-msgstr "Obaveštenje"
-
-msgid "Site navigation"
-msgstr "Navigacija sajta"
+msgid "Link to this code"
+msgstr "Veza ka ovom isečku"

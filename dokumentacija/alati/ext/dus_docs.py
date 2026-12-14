@@ -41,7 +41,7 @@ def build_reference(app):
 
 # ---- 2. isecci koda --------------------------------------------------------------------------
 
-SNIPPET = re.compile(r"^```\{code-block\} c\n((?::[\w-]+:.*\n)*)\n(.*?)\n```", re.M | re.S)
+SNIPPET = re.compile(r"^```\{code-block\} c\n((?::[\w-]+:[^\n]*\n)*)\n(.*?)\n```", re.M | re.S)
 CAPTION = re.compile(r"^:caption:\s*(\S+)\s*$", re.M)
 MARKER = re.compile(r"\s*// \(\d+\)!$")
 

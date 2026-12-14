@@ -6,8 +6,8 @@
  * biti tacno T. Zato korak poziva prekid CPU tajmera 0, koji meri vreme nezavisno od programa,
  * a ne petlja u main(), cije trajanje zavisi od koda i prevodioca.
  *
- * Modul ne zna sta korak radi: prima pokazivac na funkciju, pa isti modul sluzi bilo kom
- * programu.
+ * Funkcija koraka se predaje kao argument funkciji ControlLoop_start, a u ovom programu je to
+ * controlStep() iz main.c.
  */
 #ifndef CONTROL_LOOP_H
 #define CONTROL_LOOP_H
@@ -21,6 +21,10 @@ typedef void (*ControlStepFunction)(void);
  * Racuna broj taktova procesora u periodi T, upisuje ga u tajmer i povezuje prekid tajmera
  * sa funkcijom step. Prvi poziv stize posle Board_enableInterrupts(). Za neispravne
  * argumente (step = NULL ili T manje od jednog takta) funkcija ne radi nista.
+ *
+ * Poziva i Heartbeat_init, koji priprema signal "program radi" ka HIL-u. Prekid posle svakog
+ * koraka poziva Heartbeat_tick, a HIL model dozvoljava PWM pretvaraca samo dok taj signal
+ * stize (heartbeat.h).
  *
  * @param  samplePeriodSeconds  perioda odabiranja T [s]
  * @param  step                 funkcija koja se poziva svakih T

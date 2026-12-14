@@ -1,4 +1,4 @@
-# Termin 2 – Model pretvarača i funkcija prenosa
+# Termin 2: model pretvarača i funkcija prenosa
 
 Uputstvo za ovaj termin objavljeno je kao PDF na Canvas-u predmeta
 **Digitalni upravljački sistemi**:

@@ -1,0 +1,128 @@
+/* Samo ono što je potrebno za funkcije sajta: oblačići pojmova, napomene u kodu i dijagrami.
+   Izgled stranice (raspored, boje, fontovi) dolazi iz teme Read the Docs. Boje su stalne (tamnoplava i
+   narandžasta iz znaka). */
+
+/* Oblačići pojmova (js/dus.js): jedan element u body, position: fixed */
+abbr[data-tip] {
+  text-decoration: underline dotted;
+  text-underline-offset: .2em;
+  cursor: help;
+}
+
+a abbr[data-tip] {
+  text-decoration: none;
+}
+
+.dus-tip {
+  position: fixed;
+  z-index: 1080;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: .5rem .75rem;
+  border-radius: 6px;
+  background: #16202c;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .3);
+  pointer-events: none;
+}
+
+/* Napomene u kodu: dugme u isečku, lista ol.dus-annotations ispod njega */
+button.dus-ann {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -.2rem 0 -.2rem .5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: #e35205;
+  color: #111;
+  font: 500 .8125rem/1 sans-serif;
+  cursor: pointer;
+}
+
+ol.dus-annotations {
+  list-style: none;
+  counter-reset: ann;
+  padding-left: 0;
+}
+
+ol.dus-annotations > li {
+  counter-increment: ann;
+  position: relative;
+  list-style: none;
+  margin-left: 0;
+  padding: .5rem .75rem .5rem 3rem;
+}
+
+ol.dus-annotations > li::before {
+  content: counter(ann);
+  position: absolute;
+  left: .75rem;
+  top: .5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #e35205;
+  color: #111;
+  font: 500 .8125rem/1.5rem sans-serif;
+  text-align: center;
+}
+
+ol.dus-annotations > li.dus-flash {
+  background: rgb(227 82 5 / .18);
+}
+
+.dus-ann-pop {
+  position: absolute;
+  z-index: 1060;
+  max-width: min(30rem, calc(100vw - 2rem));
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  background: #16202c;
+  color: #fff;
+  font-size: .875rem;
+  line-height: 1.55;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .3);
+}
+
+.dus-ann-pop p {
+  margin: 0 0 .5rem;
+}
+
+.dus-ann-pop p:last-child {
+  margin-bottom: 0;
+}
+
+.dus-ann-pop a {
+  color: #ff9a62;
+}
+
+/* kod u oblačiću: boje teme su za svetlu podlogu, pa se postavljaju iste boje kao u oblačiću */
+.dus-ann-pop code,
+.dus-ann-pop code.literal,
+.dus-ann-pop code .pre {
+  background: rgb(255 255 255 / .14) !important;
+  color: inherit !important;
+  border: 0 !important;
+}
+
+/* Dijagrami: Mermaid meri tekst pre nego što se font učita, širi tekst ne sme da bude odsečen */
+pre.mermaid svg foreignObject {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ol.dus-annotations > li {
+    transition: none;
+  }
+}

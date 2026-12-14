@@ -1,36 +1,64 @@
 # Rad sa C-HIL okruženjem
 
 Ova stranica opisuje redosled rada sa HIL simulatorom i mikrokontrolerom, od pokretanja modela
-do snimanja odziva. Zašto je redosled baš takav kakav je, šta su i šta rade zaštite koje se
-spominju, detaljnije je objašnjeno na stranici [Zaštita i redosled rada](zastita.md).
+do snimanja odziva.
 
-## Panel u HIL SCADA
+Pre prvog rada potrebno je preuzeti repozitorijum, otvoriti projekat `dus_regulator` u CCS-u i
+prevesti model zadatog pretvarača u programu Typhoon HIL Control Center (THCC), kako je opisano u
+[README fajlu foldera `T03_regulator`](https://github.com/Konstantin036/dus-lab/tree/main/T03_regulator).
+
+## Panel u HIL SCADA-i
 
 | Element | Namena |
 |---|---|
-| **PWM Enable** | komanda za rad pretvarača (start i stop) |
+| **PWM Enable** | komanda za rad pretvarača, padajuća lista (`enable` i `disable`) |
 | **RESET** | potvrda i brisanje zapamćene greške |
 | lampica **MCU radi** | program na mikrokontroleru šalje signal „program radi“ |
 | lampica **Prenapon** | prenaponska zaštita je isključila pretvarač |
-| **Reference Voltage** | referenca, zadati izlazni napon u voltima, najveća vrednost je ispod praga prenaponske zaštite |
+| **Reference Voltage** | referenca, zadati izlazni napon u voltima, najveća vrednost je ispod praga prenaponske zaštite (tabela {ref}`Radne tačke <radne-tacke>`) |
 | **Input voltage [p.u.]** | ulazni napon pretvarača, u odnosu na nominalni (1 = nominalni napon) |
 | prekidač **Load** | opterećenje R ili R/2 |
 | `Vout`, `r`, `d`, `IL` | izlazni napon, referenca, faktor ispune koji model koristi, struja kalema |
 
+(radne-tacke)=
+Napon radne tačke i prag prenaponske zaštite zavise od pretvarača. Važi red za model koji je
+učitan u HIL SCADA-i:
+
+| Pretvarač | Radna tačka | Prag |
+|---|---:|---:|
+| spuštač | 24 V | 34 V |
+| podizač | 50 V | 70 V |
+| invertujući spuštač-podizač | 36 V | 50 V |
+| flyback | 24 V | 34 V |
+| spuštač-podizač sa četiri prekidača | 24 V | 34 V |
+
 ## Redosled
 
-1. U HIL SCADA otvoriti panel pretvarača, učitati model i pokrenuti simulaciju. Na početku
-   referenca treba da bude jednaka naponu radne tačke, a **PWM Enable** isključen.
-2. U `main.c` upisati `d0`, `K`, `Ti`, `Td` i `N`, prevesti projekat i pokrenuti ga
-   (**Run → Debug**, zatim u Debug modu kliknuti na **Continue/Resume**). Plava LED dioda bi
-   trebalo da trepće, a lampica **MCU radi** na SCADA panelu u okviru THCC-a bi trebalo da
+1. U HIL SCADA-i otvoriti panel pretvarača, učitati model i pokrenuti simulaciju. Na početku
+   referenca treba da bude jednaka naponu radne tačke, a **PWM Enable** isključen. Referenca se
+   zadaje poljem **Reference Voltage**, a napon radne tačke svakog pretvarača je u tabeli
+   {ref}`Radne tačke <radne-tacke>` (spuštač 24 V).
+2. U `control/regulator.c`, u funkciju {c:func}`Regulator_PID`, dopisati jednačine regulatora
+   prema stranici [regulator](referenca/regulator.md). U `main.c`, u strukturu
+   {c:var}`REGULATOR_PARAMS`, upisati `d0`, `K`, `Ti`, `Td` i `N`
+   izračunate pri projektovanju regulatora (uputstvo za termin na Canvas-u), prevesti projekat
+   (**Project → Build Project**) i pokrenuti ga (**Run → Debug**, zatim u Debug modu kliknuti na
+   **Continue/Resume**). Plava LED dioda (D10 na LaunchPad ploči) bi trebalo da trepće
+   jednom u sekundi, a lampica **MCU radi** na SCADA panelu bi trebalo da
    svetli zeleno.
 3. Uključiti **PWM Enable**. Nakon toga, napon mekim startom za 50 ms raste do radne tačke.
+   Izlazni napon se prati na panelu, signal `Vout`.
 4. U prozor **Expressions** dodati `loop` i `regulator`, proveriti `regulator.bi`,
-   `regulator.cD` i `regulator.dD` i da li je `loop.ready = 1`.
-5. U otvorenoj sprezi (`loop.closed = 0`) uporediti `loop.y` sa naponom radne tačke.
-6. Upisati `loop.closed = 1`. Crveni LED bi trebalo da svetli ukoliko regulator radi. Odziv
-   na promenu reference i opterećenja snima se u HIL SCADA-i koristeći Capture blok.
+   `regulator.cD` i `regulator.dD` i da li je `loop.ready = 1`. Koeficijenti treba da budu
+   jednaki vrednostima izračunatim iz parametara po formulama sa stranice
+   [regulator](referenca/regulator.md).
+5. U otvorenoj sprezi (`loop.closed = 0`) uporediti `loop.y` sa naponom radne tačke. Signali
+   `loop.r`, `loop.y` i `loop.e` su u voltima. Vrednost malo manja od napona radne tačke je
+   očekivana, razlog je u odeljku {ref}`Rešavanje problema <resavanje-problema>`.
+6. Dok program radi, bez zaustavljanja procesora, upisati `loop.closed = 1`. Crvena LED dioda
+   (D9) bi trebalo da svetli ukoliko regulator radi.
+   Odziv na promenu reference i opterećenja snima se u HIL SCADA-i koristeći Capture blok,
+   kako je opisano u odeljku {ref}`Snimanje odziva <snimanje-odziva>`.
 
 Posle izmene koda postupak se nastavlja od koraka 2. PWM Enable može da ostane uključen: dok
 je procesor zaustavljen u debageru, signal „program radi“ ne stiže, pa model sam isključuje
@@ -51,33 +79,40 @@ stateDiagram-v2
     end note
 ```
 
-(posle-greske)=
-## Posle greške
-
-Zaštita bi trebalo da isključi pretvarač, lampica **Prenapon** na SCADA panelu treba da svetli,
-a vrednost promenljive `loop.ready` pada sa 1 na 0.
-Regulator tada miruje u početnom stanju, pa ne treba ništa menjati u programu.
-
-1. Otkloniti uzrok: ako je greška nastala posle skoka reference, vratiti referencu na
-   manju vrednost.
-2. Pritisnuti **RESET**. Lampica **Prenapon** bi trebalo da se ugasi.
-3. Isključiti i ponovo uključiti **PWM Enable**. Pretvarač kreće mekim startom, a regulator
-   nastavlja od `d0`.
-
-Ako je greška posledica loših parametara regulatora, pre ponovnog pokretanja upisati
-`loop.closed = 0`.
-
 (snimanje-odziva)=
 ## Snimanje odziva
 
-U HIL SCADA-i se u prozoru **Capture** snimaju `Vout` i `Modulation Signal` (faktor ispune koji
-model zaista koristi, posle RC filtra). Za skok reference dovoljno je snimati oko 50 ms sa
-učestanošću odabiranja od bar 20 kHz (dozvoljeno je proizvoljno podešavati parametre Capture
-bloka). Referenca se menja u SCADA panelu, a opterećenje prekidačem **Load**.
+U HIL SCADA-i se u Capture bloku snimaju `y` (izlazni napon, na panelu `Vout`) i
+`Modulation Signal` (faktor ispune koji model zaista koristi, posle RC filtra, dok je `loop.d`
+vrednost koju program šalje). Za skok
+reference dovoljno je snimati oko 50 ms sa učestanošću odabiranja od bar 20 kHz (dozvoljeno
+je proizvoljno podešavati parametre Capture bloka). Referenca se menja u SCADA panelu, a opterećenje prekidačem **Load**.
 
 Na snimljenom grafiku se vidi talasnost izlaznog napona na učestanosti prekidanja. Sada je
 moguće komentarisati karakteristike odziva sistema.
 
+(posle-greske)=
+## Posle greške
+
+Kada zaštita isključi pretvarač, lampica **Prenapon** na SCADA panelu svetli, a vrednost
+promenljive `loop.ready` pada sa 1 na 0.
+Regulator tada miruje u početnom stanju, pa nije potrebno ništa menjati u programu.
+
+1. Otkloniti uzrok: ako je greška nastala posle skoka reference, vratiti referencu na
+   manju vrednost, na primer na napon radne tačke.
+2. Pritisnuti **RESET**. Lampica **Prenapon** bi trebalo da se ugasi.
+3. Isključiti i ponovo uključiti **PWM Enable**. Pretvarač kreće mekim startom, a regulator
+   nastavlja od `d0`. Promenljiva `loop.closed` ostaje 1, pa se sprega ponovo zatvara sama
+   kada pretvarač bude spreman.
+
+Ako je greška posledica loših parametara regulatora, parametri se menjaju u `main.c`, a projekat
+se prevodi i pokreće kao u koraku 2 odeljka Redosled. Koeficijenti `bi`, `cD` i `dD` se računaju
+samo pri pokretanju programa, u {c:func}`Regulator_init`, pa izmena parametara u prozoru
+Expressions nije dovoljna. Program posle pokretanja počinje u otvorenoj sprezi
+(`loop.closed = 0`). Zapamćena greška se zatim briše koracima 2 i 3 iz ovog odeljka, a sprega se
+zatvara kao u koraku 6 odeljka Redosled.
+
+(resavanje-problema)=
 ## Rešavanje problema
 
 | Pojava | Uzrok | Rešenje |
@@ -85,6 +120,9 @@ moguće komentarisati karakteristike odziva sistema.
 | U otvorenoj sprezi `loop.y` je malo manji od napona radne tačke (kod spuštača iz primera 23.2 V umesto 24 V). | `d0` je izračunat iz usrednjenog modela, u kome je jedini gubitak otpornost kalema. HIL model ima i pad napona na prekidaču i diodi. | Nije potrebno ništa menjati: integralno dejstvo uklanja razliku posle zatvaranja sprege. |
 | U zatvorenoj sprezi ostaje greška do oko 0.1 V (na postavci u laboratoriji od 70 do 130 mV, zavisno od pretvarača). | Regulator izjednačava referencu i izlaz onako kako ih vidi A/D konvertor. Ofset analognih kola od 1 mV na pinu postaje 25 mV na izlazu pretvarača, jedan korak A/D konvertora je 3 V / 4096 × 25 ≈ 18 mV. | Nije potrebno ništa menjati: greška ne potiče od regulatora i ne može se ukloniti parametrima. |
 | CCS posle **Run → Debug** prikazuje „HALTED“, lampica **MCU radi** ne svetli, a promena reference nema efekta. | Debager je učitao program i zaustavio procesor na početku `main()`. Dok procesor stoji, signal „program radi“ ne stiže, pa model ne dozvoljava rad pretvarača. | Pritisnuti **Resume**. |
-| Izlazni napon ne prati referencu, a menja se sa ulaznim naponom. | Sprega je otvorena (`loop.closed = 0`, tako program počinje): faktor ispune je stalno `d0`, pa je izlazni napon srazmeran ulaznom. | Upisati `loop.closed = 1`. U zatvorenoj sprezi regulator menja `d` tako da izlaz ostane na referenci i pri promeni ulaznog napona. |
-| PWM Enable je uključen, a napon je nula. | Lampica **MCU radi** ne svetli: program nije pokrenut ili je zaustavljen u debageru. Ili svetli **Prenapon**. | Pokrenuti program (**Resume**), odnosno postupak iz odeljka {ref}`Posle greške <posle-greske>`. |
-| `loop.closed = 1`, a crvena LED dioda ne svetli. | Pretvarač nije spreman (`loop.ready = 0`): PWM ne radi ili meki start nije završen. | Uključiti PWM Enable, regulator kreće sam čim pretvarač bude spreman. |
+| Izlazni napon ne prati referencu, a menja se sa ulaznim naponom. | Faktor ispune je stalno `d0`, pa je izlazni napon srazmeran ulaznom. Sprega je otvorena (`loop.closed = 0`, tako program počinje) ili funkcija {c:func}`Regulator_PID` vraća samo `d0`, jer jednačine regulatora nisu dopisane. | Upisati `loop.closed = 1`, odnosno dopisati jednačine u `Regulator_PID` (korak 2). U zatvorenoj sprezi regulator menja `d` tako da izlaz ostane na referenci i pri promeni ulaznog napona. |
+| PWM Enable je uključen, a napon je nula. | Lampica **MCU radi** ne svetli, jer program nije pokrenut ili je zaustavljen u debageru, ili svetli lampica **Prenapon**. | Pokrenuti program (**Resume**), odnosno postupak iz odeljka {ref}`Posle greške <posle-greske>`. |
+| `loop.closed = 1`, a crvena LED dioda ne svetli. | Pretvarač nije spreman (`loop.ready = 0`): PWM ne radi ili meki start nije završen. | Uključiti **PWM Enable**. Regulator kreće sam čim pretvarač bude spreman. |
+
+Zašto je redosled baš takav kakav je, šta su i šta rade zaštite koje se spominju, detaljnije je
+objašnjeno na stranici [Zaštita i redosled rada](zastita.md).

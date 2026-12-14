@@ -482,7 +482,7 @@ def index_page():
            "{.dus-lead}",
            "Svaka funkcija, struktura, makro i promenljiva projekta, sa parametrima, povratnom "
            "vrednošću, pozivima i izvornim kodom. Stranice se prave iz komentara u kodu pri "
-           "svakom prevođenju dokumentacije, pa uvek odgovaraju kodu.", "",
+           "svakom prevođenju dokumentacije.", "",
            "| Modul | Fajlovi |", "|---|---|"]
     for slug, title, paths in MODULES:
         out.append(f"| [{title}]({slug}.md) | " + ", ".join(f"`{p}`" for p in paths) + " |")

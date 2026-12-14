@@ -6,9 +6,8 @@
  * Signal nestaje kada PWM ne radi: PWM Enable je iskljucen, reagovala je zastita, program ne
  * salje heartbeat ili simulacija nije pokrenuta.
  *
- * Dok pretvarac nije spreman, regulator se drzi u pocetnom stanju (d = d0, integral 0). Tako
- * regulator ne sabira gresku dok pretvarac ne radi, a kada pretvarac ponovo krene, sprega se
- * nastavlja bez udara.
+ * Dok pretvarac nije spreman, regulator se drzi u pocetnom stanju (d = d0, integral 0), pa
+ * ne sabira gresku, a kada pretvarac ponovo krene, sprega se nastavlja od pocetnog stanja.
  */
 #ifndef POWER_STAGE_H
 #define POWER_STAGE_H

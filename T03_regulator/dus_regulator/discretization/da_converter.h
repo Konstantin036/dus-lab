@@ -12,9 +12,13 @@
  *   MCU_AO5   EPWM7A   GPIO157 (J8.72)     AI5
  *   MCU_AO6   EPWM7B   GPIO158 (J8.71)     AI6
  *
- * Ucestanost PWM-a je 100 MHz / 2^DA_BITS (za 10 bita oko 98 kHz), mnogo iznad granicne
+ * Ucestanost PWM-a je 100 MHz / 2^DA_BITS (za 10 bita oko 98 kHz), gde je 100 MHz takt
+ * EPWM modula, upola manji od takta procesora. Ta ucestanost PWM-a je mnogo iznad granicne
  * ucestanosti filtra, pa talasnost na izlazu filtra ostaje mala. Filtar unosi i kasnjenje
  * reda vremenske konstante RC = 0.1 ms.
+ *
+ * Regulator racuna faktor ispune d od 0 do 1, a DAConverter_write prima napon na pinu. Zato
+ * se u main.c salje DUTY_PIN_VOLTS * d, a HIL model na ulazu AI3 racuna d = AI3 / 3.3.
  */
 #ifndef DA_CONVERTER_H
 #define DA_CONVERTER_H

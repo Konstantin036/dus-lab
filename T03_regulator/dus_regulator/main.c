@@ -2,23 +2,29 @@
  * @file    main.c
  * @brief   Regulacija izlaznog napona DC/DC pretvaraca simuliranog na HIL404.
  *
- * Prekid tajmera poziva controlStep() svake periode T, odnosno u trenucima kT:
+ * Prekid tajmera poziva controlStep() svake periode T, odnosno u trenucima kT. Tok signala
+ * u jednom koraku:
  *
- * Sustinski princip rada i tok signala:
- *   HIL AO2 --A/D--> r    referenca, zadaje se u HIL SCADA
- *   HIL AO1 --A/D--> y    izlazni napon pretvaraca
+ *   HIL AO2 -> MCU_AI2 --A/D--> r    referenca, zadaje se u HIL SCADA-i
+ *   HIL AO1 -> MCU_AI1 --A/D--> y    izlazni napon pretvaraca
  *   d = regulator(r, y)
- *   d --D/A--> HIL AI3    faktor ispune
+ *   d --D/A--> MCU_AO3 -> HIL AI3    faktor ispune
  *
- * Program je isti za sve pretvarace, jer svi modeli operisu sa istim signalima i imaju isto
- * skaliranje signala. Menja se samo:
- *   - parametri regulatora, ispod,
- *   - perioda odabiranja i rezolucija A/D i D/A, u discretization.h,
- *   - regulator, jednim pozivom u controlStep().
+ * Pinovi su opisani u ad_converter.h i da_converter.h, a skaliranje uz VOLTS_PER_PIN_VOLT,
+ * ispod.
  *
- * Expressions: loop (r, y, e, d, closed, ready) i regulator (P, I, D, bi, cD, dD).
- * Sprega se zatvara upisom loop.closed = 1. Regulator radi samo dok je
- * pretvarac spreman (loop.ready, power_stage.h), inace d = d0.
+ * Program je isti za sve pretvarace, jer svi HIL modeli imaju iste signale i isto
+ * skaliranje. Na vezbi je potrebno izmeniti samo:
+ *   - parametre regulatora u strukturi REGULATOR_PARAMS, ispod,
+ *   - telo funkcije Regulator_PID u control/regulator.c.
+ *
+ * Perioda odabiranja i rezolucija A/D i D/A mogu da se promene u discretization.h, ali to
+ * nije deo zadatka u terminu 3. Poziv regulatora u controlStep(), uz komentar "izbor
+ * regulatora", menja se samo kada se doda nova varijanta regulatora.
+ *
+ * Za pracenje u prozoru Expressions u CCS-u sluze promenljive loop (r, y, e, d, closed,
+ * ready) i regulator (P, I, D, bi, cD, dD). Sprega se zatvara upisom loop.closed = 1.
+ * Regulator radi samo dok je pretvarac spreman (loop.ready, power_stage.h), inace je d = d0.
  */
 
 #include "board/board.h"
@@ -32,8 +38,10 @@
 
 /* ---------------- Parametri ---------------- */
 
-/* Upisati vrednosti izracunate za svoj pretvarac. Ti = 0 iskljucuje
-   integralno, a Td = 0 diferencijalno dejstvo. T, dMin i dMax se ne menjaju. */
+/* Upisati vrednosti K, Ti, Td, N i d0 izracunate za svoj pretvarac pri projektovanju
+   regulatora, po uputstvu za termin 3. Jedinice polja su u opisu RegulatorParams
+   (regulator.h). Ti = 0 iskljucuje integralno, a Td = 0 diferencijalno dejstvo.
+   T, dMin i dMax se ne menjaju. */
 static const RegulatorParams REGULATOR_PARAMS =
 {
     .K    = 0.0f,               /* [1/V]           */
@@ -59,7 +67,7 @@ typedef struct
     float e;            /* greska r - y [V]                      */
     float d;            /* faktor ispune                         */
     int   closed;       /* 0 = otvorena sprega (d = d0), 1 = PID */
-    int   ready;        /* 1 = pretvarac radi (PWM i meki start)  */
+    int   ready;        /* 1 = pretvarac radi i meki start je zavrsen */
 } LoopSignals;
 
 volatile LoopSignals loop;      /* volatile: debager vidi stvarne vrednosti */
@@ -70,8 +78,8 @@ Regulator regulator;            /* parametri, koeficijenti i stanje regulatora *
  *
  * Poziva je prekid tajmera svake periode T (control_loop.h). Regulator radi samo kada je
  * sprega zatvorena i pretvarac spreman. Inace se salje d0, a regulator se vraca u pocetno
- * stanje, pa zatvaranje sprege ne izaziva skok upravljanja. Signali se upisuju u loop samo
- * radi pracenja i ne uticu na upravljanje.
+ * stanje, pa u prvom koraku zatvorene sprege P daje K*(r - y), a I i D pocinju bez skoka.
+ * Signali se upisuju u loop samo radi pracenja i ne uticu na upravljanje.
  */
 static void controlStep(void)
 {

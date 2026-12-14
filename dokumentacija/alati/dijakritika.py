@@ -45,6 +45,9 @@ WORDS = {
     "zaokruzuje": "zaokružuje", "zapamceno": "zapamćeno", "zasicenja": "zasićenja",
     "zasicenje": "zasićenje", "zastita": "zaštita", "zastite": "zaštite", "zavrsen": "završen", "zavrsi": "završi",
     "zavrsenog": "završenog", "zeljeni": "željeni",
+    "duze": "duže", "duzeg": "dužeg", "mnozi": "množi", "pise": "piše", "pocinju": "počinju",
+    "sledecem": "sledećem", "sluze": "služe", "sto": "što", "vezbi": "vežbi",
+    "zavrsenih": "završenih", "znaci": "znači",
 }
 
 _WORD = re.compile(r"[A-Za-z]+")

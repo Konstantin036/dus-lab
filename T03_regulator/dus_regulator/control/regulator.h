@@ -18,11 +18,14 @@
  * reference ne daje impuls u upravljanju. Regulator racuna odstupanje od radne tacke, a d0
  * se dodaje pre zasicenja.
  *
- * Modul ne zavisi od hardvera: ne zna odakle dolaze r i y ni gde ide d. Zato se regulator
- * menja bez izmena u ostatku programa.
+ * Modul ne zavisi od hardvera, pa se regulator menja bez izmena u ostatku programa. Svaka
+ * varijanta regulatora je posebna funkcija oblika d = Regulator_xxx(&reg, r, y), a regulator
+ * se bira jednim pozivom u controlStep() u main.c. Postupak za dodavanje nove varijante je u
+ * komentaru na kraju regulator.h, a primer funkcije na kraju regulator.c.
  *
- * Svaka varijanta regulatora je posebna funkcija oblika d = Regulator_xxx(&reg, r, y), pa se
- * regulator bira jednim pozivom u main.c. Primer nove varijante je na kraju ovog fajla.
+ * Na vezbi je potrebno napisati telo funkcije Regulator_PID u regulator.c. Dok se telo ne
+ * napise, funkcija vraca d0, pa pretvarac i posle zatvaranja sprege radi kao u otvorenoj
+ * sprezi.
  */
 #ifndef REGULATOR_H
 #define REGULATOR_H
@@ -33,7 +36,7 @@ typedef struct
     float K;        /**< pojacanje [1/V]: greska od 1 V menja faktor ispune za K       */
     float Ti;       /**< integralno vreme [s], 0 iskljucuje integralno dejstvo          */
     float Td;       /**< diferencijalno vreme [s], 0 iskljucuje diferencijalno dejstvo  */
-    float N;        /**< filtar diferencijalnog dejstva, vremenska konstanta je Td/N    */
+    float N;        /**< filtar D dejstva (bez jedinice), konstanta filtra Td/N [s]     */
     float T;        /**< perioda odabiranja [s], SAMPLE_PERIOD_S iz discretization.h    */
     float d0;       /**< faktor ispune u radnoj tacki, d = d0 u otvorenoj sprezi        */
     float dMin;     /**< najmanji faktor ispune                                         */
@@ -49,7 +52,7 @@ typedef struct
     float cD;       /**< koeficijent diferencijalnog dejstva, (2*Td - N*T)/(2*Td + N*T) */
     float dD;       /**< koeficijent diferencijalnog dejstva, 2*K*N*Td/(2*Td + N*T) [1/V] */
 
-    float P;        /**< proporcionalno dejstvo P(k)                                    */
+    float P;        /**< proporcionalno dejstvo P(k)                                     */
     float I;        /**< integralno dejstvo, u koraku k sadrzi I(k), posle njega I(k+1)  */
     float D;        /**< diferencijalno dejstvo, pre racunanja D(k-1), posle D(k)        */
     float yOld;     /**< merenje iz prethodnog koraka, y(k-1) [V]                        */
@@ -68,12 +71,12 @@ typedef struct
 void Regulator_init(Regulator *reg, const RegulatorParams *par);
 
 /**
- * @brief  Brise stanje, sledeci korak pocinje od d0, bez skoka upravljanja.
+ * @brief  Brise stanje, integralno i diferencijalno dejstvo u sledecem koraku pocinju od nule.
  *
- * Poziva se u svakom koraku dok je sprega otvorena ili pretvarac nije spreman. I i D se
- * brisu, a yOld dobija trenutno merenje. Zato integralno dejstvo ne sabira gresku dok d ne
- * deluje na izlaz, a razlika y - yOld u prvom koraku zatvorene sprege ne daje impuls
- * diferencijalnog dejstva.
+ * Poziva se u svakom koraku dok je sprega otvorena ili pretvarac nije spreman. P, I i D se
+ * brisu, a yOld dobija trenutno merenje. Integral zato ne raste dok je sprega otvorena, a
+ * prvi korak zatvorene sprege ne daje impuls diferencijalnog dejstva. Proporcionalno dejstvo
+ * u prvom koraku daje skok K*(r - y).
  *
  * @param  reg  regulator
  * @param  y    trenutno merenje izlaznog napona [V]
@@ -83,10 +86,14 @@ void Regulator_reset(Regulator *reg, float y);
 /**
  * @brief  Jedan korak PID regulatora: racuna d(k) i stanje za sledeci korak.
  *
- * Jednacine se izvrsavaju redom kojim su navedene u opisu modula. Diferencijalno dejstvo
- * koristi D(k-1) i y(k-1), pa se racuna pre izmene D i yOld. Faktor ispune koristi I(k), pa
- * se integral azurira tek posle racunanja d. Zasicenje se primenjuje samo na izlaz, integral
- * se ne ogranicava, a zastita od integralnog zasicenja obradjuje se u terminu 4.
+ * Telo ove funkcije pise se na vezbi. U pocetnom kodu funkcija vraca samo d0, ogranicen na
+ * [dMin, dMax], pa regulator ne reaguje na gresku.
+ *
+ * Jednacine se izvrsavaju redom kojim su navedene u opisu modula: P(k), D(k), d(k), I(k+1),
+ * a na kraju se upisuje yOld = y. Diferencijalno dejstvo koristi D(k-1) i y(k-1), pa se
+ * racuna pre izmene D i yOld. Faktor ispune koristi I(k), pa se integral azurira tek posle
+ * racunanja d. Zasicenje se primenjuje samo na izlaz, a integral se ne ogranicava. Zastita od
+ * integralnog zasicenja obradjuje se u terminu 4.
  *
  * Poziva se jednom u svakoj periodi T, iz controlStep() u main.c.
  *
@@ -102,7 +109,7 @@ float Regulator_PID(Regulator *reg, float r, float y);
  *
  *   1. ovde, deklaracija:
  *        float Regulator_PI(Regulator *reg, float r, float y);
- *   2. u regulator.c, funkcija istog imena (primer je na kraju fajla);
+ *   2. u regulator.c, funkcija istog imena (primer je na kraju regulator.c);
  *   3. u main.c, u funkciji controlStep():
  *        d = Regulator_PI(&regulator, r, y);
  *

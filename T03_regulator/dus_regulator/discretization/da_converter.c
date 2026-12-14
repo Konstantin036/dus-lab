@@ -78,7 +78,7 @@ static void initPwmModule(uint32_t base)
     EPWM_setEmulationMode(base, EPWM_EMULATION_FREE_RUN);
 }
 
-/** Prevodi napon u COMPARE kod, zaokruzen na najblizi nivo i ogranicen na 0 .. MAX_CODE. */
+/** Prevodi napon u COMPARE kod, zaokruzen na najblizi nivo i ogranicen na opseg od 0 do MAX_CODE. */
 static uint16_t quantize(float volts)
 {
     if (!(volts > 0.0f))            /* hvata i NaN */

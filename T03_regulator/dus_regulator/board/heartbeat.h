@@ -2,13 +2,14 @@
  * @file    heartbeat.h
  * @brief   Signal "program radi" ka HIL-u: GPIO1 -> HIL DI2.
  *
- * Posle svakog zavrsenog koraka upravljanja pin menja stanje na svakih
- * HEARTBEAT_HALF_PERIOD_S. HIL model dozvoljava PWM pretvaraca samo dok te promene stizu.
+ * Pin menja stanje na svakih HEARTBEAT_HALF_PERIOD_S (1 ms). Vreme se meri brojem zavrsenih
+ * koraka upravljanja, pa se za T = 100 us pin menja posle svakog 10. koraka. HIL model
+ * dozvoljava PWM pretvaraca samo dok te promene stizu.
  * Kada program ne radi (reset, ucitavanje, zaustavljanje u debageru, prekid koji se ne
  * izvrsava), pin miruje i model iskljucuje prekidac pretvaraca, bez obzira na napon na ulazu
  * AI3. Bez ovog signala HIL bi nastavio da koristi poslednji faktor ispune i kada program stane.
  *
- * Poziva ga samo control_loop.c, ostatak programa ga ne koristi.
+ * Poziva ga samo control_loop.c.
  */
 #ifndef HEARTBEAT_H
 #define HEARTBEAT_H

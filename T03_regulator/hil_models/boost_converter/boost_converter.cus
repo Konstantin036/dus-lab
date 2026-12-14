@@ -642,7 +642,7 @@ widgetValue = None
                         <active_scope_preset><![CDATA[Default]]></active_scope_preset>
                         <capture name="Default">
                             <time_interval>10.0</time_interval>
-                            <sample_rate>10000.0</sample_rate>
+                            <sample_rate>20000.0</sample_rate>
                             <background_color>white</background_color>
                             <layout>Grid</layout>
                             <legend>True</legend>
@@ -764,7 +764,7 @@ widgetValue = None
                         </presets>
                     <capture>
                         <time_interval>10.0</time_interval>
-                        <sample_rate>10000.0</sample_rate>
+                        <sample_rate>20000.0</sample_rate>
                         <background_color>white</background_color>
                         <layout>Grid</layout>
                         <legend>True</legend>
