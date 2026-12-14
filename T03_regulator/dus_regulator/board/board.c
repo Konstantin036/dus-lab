@@ -16,8 +16,9 @@
 void Board_init(void)
 {
     /* Device_init: iskljucuje watchdog, kopira u RAM funkcije koje ne smeju da rade iz flash
-       memorije, podesava cekanja flash memorije, PLL na 200 MHz i takt periferija na 50 MHz
-       i ukljucuje takt svim periferijama (posle reseta periferije ne odgovaraju na upis) */
+       memorije, podesava cekanja flash memorije, PLL na 200 MHz i takt sporih
+       periferija (LSPCLK) na 50 MHz i ukljucuje takt svim periferijama (posle reseta
+       periferije ne odgovaraju na upis) */
     Device_init();
     /* otkljucava GPIO registre, zakljucane posle reseta radi zastite od slucajnog upisa */
     Device_initGPIO();

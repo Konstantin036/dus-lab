@@ -36,7 +36,7 @@ typedef struct
     float K;        /**< pojacanje [1/V]: greska od 1 V menja faktor ispune za K       */
     float Ti;       /**< integralno vreme [s], 0 iskljucuje integralno dejstvo          */
     float Td;       /**< diferencijalno vreme [s], 0 iskljucuje diferencijalno dejstvo  */
-    float N;        /**< filtar D dejstva (bez jedinice), konstanta filtra Td/N [s]     */
+    float N;        /**< bez jedinice, vremenska konstanta filtra D dejstva je Td/N [s] */
     float T;        /**< perioda odabiranja [s], SAMPLE_PERIOD_S iz discretization.h    */
     float d0;       /**< faktor ispune u radnoj tacki, d = d0 u otvorenoj sprezi        */
     float dMin;     /**< najmanji faktor ispune                                         */
@@ -46,16 +46,17 @@ typedef struct
 /** Regulator: parametri, koeficijenti jednacina i stanje izmedju dva koraka. */
 typedef struct
 {
-    RegulatorParams par;    /**< parametri, kopija iz Regulator_init                   */
+    RegulatorParams par;    /**< parametri, kopija iz Regulator_init                            */
 
-    float bi;       /**< koeficijent integralnog dejstva, K*T/Ti [1/V]                 */
-    float cD;       /**< koeficijent diferencijalnog dejstva, (2*Td - N*T)/(2*Td + N*T) */
-    float dD;       /**< koeficijent diferencijalnog dejstva, 2*K*N*Td/(2*Td + N*T) [1/V] */
+    float bi;       /**< koeficijent integralnog dejstva, K*T/Ti [1/V]                          */
+    float cD;       /**< koeficijent diferencijalnog dejstva, bez jedinice,
+                         (2*Td - N*T)/(2*Td + N*T)                                              */
+    float dD;       /**< koeficijent diferencijalnog dejstva, 2*K*N*Td/(2*Td + N*T) [1/V]       */
 
-    float P;        /**< proporcionalno dejstvo P(k)                                     */
-    float I;        /**< integralno dejstvo, u koraku k sadrzi I(k), posle njega I(k+1)  */
-    float D;        /**< diferencijalno dejstvo, pre racunanja D(k-1), posle D(k)        */
-    float yOld;     /**< merenje iz prethodnog koraka, y(k-1) [V]                        */
+    float P;        /**< proporcionalno dejstvo P(k), bez jedinice                              */
+    float I;        /**< integralno dejstvo, bez jedinice, u koraku k sadrzi I(k), posle I(k+1) */
+    float D;        /**< diferencijalno dejstvo, pre racunanja D(k-1), posle D(k), bez jedinice */
+    float yOld;     /**< merenje iz prethodnog koraka, y(k-1) [V]                               */
 } Regulator;
 
 /**
@@ -71,7 +72,7 @@ typedef struct
 void Regulator_init(Regulator *reg, const RegulatorParams *par);
 
 /**
- * @brief  Brise stanje, integralno i diferencijalno dejstvo u sledecem koraku pocinju od nule.
+ * @brief  Brise stanje: integralno i diferencijalno dejstvo u sledecem koraku pocinju od nule.
  *
  * Poziva se u svakom koraku dok je sprega otvorena ili pretvarac nije spreman. P, I i D se
  * brisu, a yOld dobija trenutno merenje. Integral zato ne raste dok je sprega otvorena, a

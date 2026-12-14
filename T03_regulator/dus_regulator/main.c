@@ -5,8 +5,8 @@
  * Prekid tajmera poziva controlStep() svake periode T, odnosno u trenucima kT. Tok signala
  * u jednom koraku:
  *
- *   HIL AO2 -> MCU_AI2 --A/D--> r    referenca, zadaje se u HIL SCADA-i
- *   HIL AO1 -> MCU_AI1 --A/D--> y    izlazni napon pretvaraca
+ *   HIL AO2 -> MCU_AI2 --A/D--> r    referenca [V], zadaje se u HIL SCADA-i
+ *   HIL AO1 -> MCU_AI1 --A/D--> y    izlazni napon pretvaraca [V]
  *   d = regulator(r, y)
  *   d --D/A--> MCU_AO3 -> HIL AI3    faktor ispune
  *
@@ -57,7 +57,7 @@ static const RegulatorParams REGULATOR_PARAMS =
 /* Skaliranje, u paru sa HIL modelom:
      HIL AO1 = Vout / 25,  HIL AO2 = r / 25,  HIL AI3 -> d = AI3 / 3.3 */
 #define VOLTS_PER_PIN_VOLT  25.0f       /* volti pretvaraca po voltu na pinu */
-#define DUTY_PIN_VOLTS      3.3f        /* napon na pinu za d = 1 */
+#define DUTY_PIN_VOLTS      3.3f        /* napon na pinu za d = 1 [V] */
 
 /** Signali petlje, za pracenje u prozoru Expressions u CCS-u. */
 typedef struct
@@ -114,7 +114,7 @@ static void controlStep(void)
  * Redosled je bitan: periferije se podesavaju dok su prekidi zabranjeni, a prekidi se
  * dozvoljavaju poslednji, kada je sve spremno za prvi korak. Program pocinje u otvorenoj
  * sprezi (loop.closed = 0). Pozadinska petlja svakih 500 ms osvezava LED diode, a korak
- * upravljanja je prekida kad god istekne T.
+ * upravljanja se izvrsava u prekidu kad god istekne T.
  */
 int main(void)
 {

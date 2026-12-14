@@ -4,6 +4,21 @@
  *
  * Diode pokazuju stanje programa bez debagera: plava trepce dok program radi, a crvena svetli
  * dok radi regulator (main.c).
+ *
+ * Upotreba u main.c, u pozadinskoj petlji svakih 500 ms:
+ *
+ *   Led_toggle(LED_BLUE);
+ *   if (loop.closed && loop.ready)
+ *   {
+ *       Led_on(LED_RED);
+ *   }
+ *   else
+ *   {
+ *       Led_off(LED_RED);
+ *   }
+ *
+ * Diode svetle kada je pin na 0, pa Led_on upisuje 0, a Led_off upisuje 1. Led_init postavlja
+ * pinove na 1, pa su diode posle podesavanja ugasene.
  */
 #ifndef LED_H
 #define LED_H

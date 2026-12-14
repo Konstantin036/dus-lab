@@ -17,8 +17,8 @@
 #include "ad_converter.h"
 
 #define ADC_POWER_UP_US         1000U   /* cekanje posle ukljucenja ADC-a [us] */
-#define SAMPLE_WINDOW_CYCLES    20U     /* odabiranje: 20 taktova = 100 ns (min. 75 ns) */
-#define MAX_WAIT_CHECKS         100U    /* oko 5 us */
+#define SAMPLE_WINDOW_CYCLES    20U     /* 20 taktova procesora (5 ns) = 100 ns, min. 75 ns */
+#define MAX_WAIT_CHECKS         100U    /* najvise provera flega ADCINT1, oko 5 us */
 #define DROPPED_BITS            (AD_HARDWARE_BITS - AD_BITS)   /* odbaceni najnizi biti */
 
 /** ADC modul mikrokontrolera. */
@@ -128,7 +128,8 @@ float ADConverter_sample(McuAnalogInput input)
     /* softverski pokrece konverziju: odabiranje pina, zatim kvantizacija */
     ADC_forceSOC(base, ch->soc);
 
-    /* kvantizacija, ako ADC ne odgovori, ostaje prethodni rezultat */
+    /* kvantizacija; ako fleg ne stigne u MAX_WAIT_CHECKS provera, nema greske, cita se
+       prethodni rezultat */
     /* ADC_getInterruptStatus vraca true kada je fleg postavljen, odnosno rezultat upisan */
     while (!ADC_getInterruptStatus(base, ADC_INT_NUMBER1) && (checks < MAX_WAIT_CHECKS))
     {

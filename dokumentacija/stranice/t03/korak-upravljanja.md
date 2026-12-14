@@ -19,6 +19,8 @@ upisao adresu funkcije `controlStep()`. Zato modul `board/control_loop` ne uklju
 Posle koraka upravljanja prekidna rutina poziva `Heartbeat_tick()`, koji šalje signal „program
 radi“, i na kraju potvrđuje prekid pozivom `Interrupt_clearACKGroup()`.
 
+Brojevi na strelicama su redosled izvršavanja, a napomene (1) do (7) u odeljku Korak po korak imaju svoju numeraciju.
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -125,7 +127,7 @@ Regulator ne sme da krene sa stanjem nagomilanim dok nije upravljao pretvaračem
 nije spreman, na primer kada je isključen PWM Enable ili je reagovala zaštita. Integralno
 dejstvo tada ne sabira grešku `r - 0` dok pretvarač stoji.
 
-| Stanje | Posle reseta | Zašto |
+| Polje regulatora | Posle reseta | Zašto |
 |---|---|---|
 | `P` | 0 | u **Expressions** se vidi 0 dok regulator ne radi, u prvom zatvorenom koraku se računa iz greške |
 | `I` | 0 | integralno dejstvo kreće od nule |
@@ -158,7 +160,7 @@ ostale sačuvane za sledeći korak.
 Funkcija dobija `r` i `y` u voltima pretvarača i vraća faktor ispune `d`, bez jedinice. Ostale
 veličine iz jednačina čita preko pokazivača `reg`:
 
-| Teorija | U kodu | Jedinica |
+| Oznaka u jednačinama | U kodu | Jedinica |
 |---|---|---|
 | K | `reg->par.K` | [1/V] |
 | d0, dMin, dMax | `reg->par.d0`, `reg->par.dMin`, `reg->par.dMax` | bez jedinice |
@@ -169,7 +171,8 @@ Pojačanje K je u [1/V] jer je greška u voltima pretvarača, a `d` bez jedinice
 menja faktor ispune za K. Parametri `Ti`, `Td`, `N` i perioda `T = SAMPLE_PERIOD_S` se ne
 pojavljuju u telu funkcije. Iz njih i iz K funkcija {c:func}`Regulator_init` jednom, pre
 pokretanja tajmera, računa koeficijente `bi`, `cD` i `dD`, pa `Regulator_PID` množi gotovim
-koeficijentima. Izlaz se ograničava funkcijom `sat` na opseg [`dMin`, `dMax`]. Integral se ne
+koeficijentima. Izlaz se ograničava na opseg [`dMin`, `dMax`] funkcijom `sat` iz
+`control/regulator.c`. Integral se ne
 ograničava, zaštita od integralnog zasićenja je tema termina 4.
 
 (promena-regulatora)=

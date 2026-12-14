@@ -24,7 +24,7 @@ WORDS = {
     "ogranicen": "ograničen", "ogranicenje": "ograničenje", "operisu": "operišu",
     "osvezava": "osvežava", "otkljucava": "otključava", "ozicenje": "ožičenje",
     "periodicno": "periodično", "ploci": "ploči", "pocetka": "početka", "pocetku": "početku",
-    "pocetno": "početno", "pocetnom": "početnom", "pocinje": "počinje", "podesava": "podešava",
+    "pocetno": "početno", "pocetnog": "početnog", "pocetnom": "početnom", "pocinje": "počinje", "podesava": "podešava",
     "podesavaju": "podešavaju", "podesavanje": "podešavanje", "podesen": "podešen",
     "podeseni": "podešeni", "pojacanje": "pojačanje", "pokazivac": "pokazivač",
     "pokrece": "pokreće", "potvrdjena": "potvrđena", "potvrdjuje": "potvrđuje",
@@ -48,6 +48,7 @@ WORDS = {
     "duze": "duže", "duzeg": "dužeg", "mnozi": "množi", "pise": "piše", "pocinju": "počinju",
     "sledecem": "sledećem", "sluze": "služe", "sto": "što", "vezbi": "vežbi",
     "zavrsenih": "završenih", "znaci": "znači",
+    "podesavanja": "podešavanja", "upravljacka": "upravljačka", "vece": "veće",
 }
 
 _WORD = re.compile(r"[A-Za-z]+")

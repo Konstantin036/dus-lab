@@ -4,10 +4,16 @@
  *
  * HIL model postavlja signal kada prekidac pretvaraca radi i kada je zavrsen meki start.
  * Signal nestaje kada PWM ne radi: PWM Enable je iskljucen, reagovala je zastita, program ne
- * salje heartbeat ili simulacija nije pokrenuta.
+ * salje signal "program radi" ili simulacija nije pokrenuta.
  *
  * Dok pretvarac nije spreman, regulator se drzi u pocetnom stanju (d = d0, integral 0), pa
  * ne sabira gresku, a kada pretvarac ponovo krene, sprega se nastavlja od pocetnog stanja.
+ *
+ * Upotreba u main.c: signal se cita u svakom koraku upravljanja i upisuje u loop.ready, a
+ * regulator radi samo kada je sprega zatvorena i pretvarac spreman:
+ *
+ *   int ready = PowerStage_isReady();
+ *   if (loop.closed && ready)
  */
 #ifndef POWER_STAGE_H
 #define POWER_STAGE_H

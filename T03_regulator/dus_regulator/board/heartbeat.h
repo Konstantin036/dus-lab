@@ -9,7 +9,10 @@
  * izvrsava), pin miruje i model iskljucuje prekidac pretvaraca, bez obzira na napon na ulazu
  * AI3. Bez ovog signala HIL bi nastavio da koristi poslednji faktor ispune i kada program stane.
  *
- * Poziva ga samo control_loop.c.
+ * Upotreba: modul nije potrebno pozivati ni menjati. Heartbeat_init se poziva iz
+ * ControlLoop_start, a Heartbeat_tick iz prekida tajmera, na kraju svakog koraka upravljanja
+ * (control_loop.c). Pri drugoj periodi odabiranja broj koraka se ponovo racuna, pa pin i dalje
+ * menja stanje priblizno svake 1 ms. Za T vece od 1 ms pin se menja u svakom koraku.
  */
 #ifndef HEARTBEAT_H
 #define HEARTBEAT_H

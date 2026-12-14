@@ -13,8 +13,8 @@
 #include "da_converter.h"
 
 #define MAX_CODE        (DA_LEVELS - 1UL)                       /* najveci COMPARE        */
-#define MAX_VOLTS       ((float)MAX_CODE * DA_LSB_V)            /* najveci izlazni napon  */
-#define CODES_PER_VOLT  ((float)DA_LEVELS / DA_FULL_SCALE_V)    /* prevodi napon u kod    */
+#define MAX_VOLTS       ((float)MAX_CODE * DA_LSB_V)            /* najveci izlazni napon [V] */
+#define CODES_PER_VOLT  ((float)DA_LEVELS / DA_FULL_SCALE_V)    /* prevodi napon u kod, [kod/V] */
 
 /** EPWM modul mikrokontrolera. */
 typedef enum
@@ -129,7 +129,8 @@ float DAConverter_write(McuAnalogOutput output, float u_d)
     ch   = &channelMap[output];
     code = quantize(u_d);
 
-    /* upis u senku COMPARE registra, a modul ga preuzima kada brojac dodje do nule */
+    /* upis u senku COMPARE registra (pomocni registar iz kog modul uzima novu vrednost),
+       preuzima ga kada brojac dodje do nule */
     EPWM_setCounterCompareValue(pwmBase[ch->module], ch->compare, code);
     return (float)code * DA_LSB_V;
 }

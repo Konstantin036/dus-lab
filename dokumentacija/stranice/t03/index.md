@@ -3,7 +3,7 @@
 
 Program koji se izvršava na mikrokontroleru meri (očitava) izlazni napon pretvarača i zadatu
 referencu. Iz greške, tj. razlike željene i izmerene vrednosti, računa upravljanje (faktor
-ispune) i šalje ga nazad na HIL simulator, periodično svakih T = 100 µs. Isti program se koristi za sve pretvarače,
+ispune) i šalje ga nazad na HIL simulator, periodično, svake periode odabiranja T = 100 µs. Isti program se koristi za sve pretvarače,
 jer svi HIL modeli imaju isto skaliranje signala.
 
 ## Redosled rada
@@ -26,7 +26,6 @@ jer svi HIL modeli imaju isto skaliranje signala.
 |---|---|
 | parametri regulatora `d0`, `K`, `Ti`, `Td`, `N` | [`main.c`](referenca/main.md), {c:var}`REGULATOR_PARAMS` |
 | jednačine regulatora | [`control/regulator.c`](referenca/regulator.md), {c:func}`Regulator_PID` |
-| izbor regulatora | [`main.c`](referenca/main.md), jedan poziv u {c:func}`controlStep` |
 
 Parametri se projektuju za zadati pretvarač po uputstvu na Canvas-u i upisuju u
 {c:var}`REGULATOR_PARAMS`, a `T`, `dMin` i `dMax` se ne menjaju. Koeficijente regulatora računa
@@ -97,7 +96,7 @@ flowchart TD
 (signali)=
 ## Signali
 
-| Signal | Pin na HIL-u | Na mikrokontroleru | Skaliranje |
+| Signal | Pin na HIL-u | Na mikrokontroleru | Skaliranje i značenje, naponi u V |
 |---|---|---|---|
 | izlazni napon `y` | AO1 | [`MCU_AI1`](referenca/ad-converter.md) | `y = 25 × napon na pinu` |
 | referenca `r` | AO2 | [`MCU_AI2`](referenca/ad-converter.md) | `r = 25 × napon na pinu` |

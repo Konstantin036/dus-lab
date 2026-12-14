@@ -6,9 +6,9 @@
  *
  *   y_t --A/D--> y_d --regulator--> u_d --D/A--> u_t
  *
- *   y_t  napon na analognom izlazu HIL-a (ulaz MCU-a)
+ *   y_t  napon na analognom izlazu HIL-a (ulaz MCU-a) [V]
  *   y_d  odbirak y_t u trenutku kT, kvantovan na AD_BITS
- *   u_d  vrednost koju izracuna regulator
+ *   u_d  napon na pinu koji se upisuje u D/A, 3.3 V * d
  *   u_t  napon na analognom ulazu HIL-a: u_d kvantovan na DA_BITS
  *        i zadrzan do sledeceg odbirka (kolo zadrske nultog reda)
  *
@@ -28,12 +28,12 @@
 #define SAMPLE_PERIOD_S     0.0001f     /* T [s], 100 us = perioda PWM-a u HIL modelu */
 
 /* A/D, HIL -> MCU */
-#define AD_BITS             12          /* 1..12, manje od 12 simulira grublji A/D */
+#define AD_BITS             12          /* 1..12 bitova, manje od 12 simulira grublji A/D */
 #define AD_FULL_SCALE_V     3.0f        /* referenca ADC-a [V] */
 #define AD_HARDWARE_BITS    12          /* rezolucija ADC-a u F28379D */
 
 /* D/A, MCU -> HIL (PWM + RC filtar) */
-#define DA_BITS             10          /* 4..16, vise bita: niza ucestanost PWM-a */
+#define DA_BITS             10          /* 4..16 bitova, vise bita: niza ucestanost PWM-a */
 #define DA_FULL_SCALE_V     3.3f        /* napajanje pinova [V] */
 
 #define AD_LEVELS           (1UL << AD_BITS)                        /* broj nivoa A/D      */

@@ -149,8 +149,9 @@ toga merenje se zasiti i regulator radi sa pogrešnom vrednošću.
 
 ## Potvrda greške
 
-Greška se briše samo tasterom **RESET**. Ni tada pretvarač ne kreće sam: model čeka da se PWM
-Enable isključi i ponovo uključi. Tako rade i industrijski uređaji, iz dva razloga:
+Greška se briše samo tasterom **RESET**. Ni tada pretvarač ne kreće sam: potrebno je i da se
+PWM Enable isključi. Oba koraka su potrebna, a redosled nije bitan. Pretvarač zatim kreće kada
+se PWM Enable ponovo uključi. Tako rade i industrijski uređaji, iz dva razloga:
 
 - Uzrok greške obično ostaje. Kada pretvarač stane, napon opadne ispod praga, ali loš
   regulator je i dalje loš. Pretvarač koji bi sam ponovo krenuo ponovo bi doveo do prenapona,
@@ -167,7 +168,7 @@ kada nestane bilo koji od njih, pretvarač se isključuje.
 |---|---|---|
 | PWM Enable | korisnik, padajuća lista na panelu u HIL SCADA-i | prekidač pretvarača se isključuje |
 | Program radi | program na mikrokontroleru svake 1&nbsp;ms, lampica **MCU radi** | prekidač se isključuje posle najviše 3&nbsp;ms |
-| Nema greške | model pretvarača, lampica **Prenapon** ne svetli | prekidač se isključuje i ostaje isključen do potvrde (**RESET**) i ponovnog uključenja PWM Enable |
+| Nema greške | model pretvarača, lampica **Prenapon** ne svetli | prekidač se isključuje i ostaje isključen dok se ne pritisne **RESET** i ne isključi PWM Enable, bilo kojim redom, i zatim ponovo uključi PWM Enable |
 
 Regulator radi tek kada je pretvarač spreman (`loop.ready = 1`) i sprega zatvorena
 (`loop.closed = 1`), a crvena LED dioda tada svetli.
@@ -178,8 +179,9 @@ Drugačiji redosled ne pravi štetu: PWM Enable uključen pre programa ne pokre�
 `loop.closed = 1` upisan pre nego što je pretvarač spreman samo čeka, pa regulator kreće sam
 kada `loop.ready` postane 1.
 
-Meki start i Spreman su na dijagramu stanja modela grupisani u stanje „Pretvarač radi“, jer iz
-oba važe isti prelazi:
+Dijagram prikazuje stanja modela pretvarača i komande koje ga prevode iz jednog stanja u
+drugo. Meki start i Spreman su grupisani u stanje „Pretvarač radi“, jer iz oba važe isti
+prelazi. Iz stanja Greška u stanje Isključen vode RESET i PWM Enable 0, bilo kojim redom:
 
 ```mermaid
 stateDiagram-v2
@@ -192,22 +194,29 @@ stateDiagram-v2
         Soft --> Ready: posle 50 ms
     }
     state "Greška" as Fault
-    state "Čeka komandu" as Wait
+    state "Greška, PWM Enable 0" as FaultOff
+    state "Čeka PWM Enable 0" as Wait
     [*] --> Off
-    Off --> On: PWM Enable<br/>i program radi
+    Off --> On: PWM Enable 1<br/>i program radi
     On --> Off: PWM Enable 0<br/>ili program ne radi
     On --> Fault: prenapon
     Fault --> Wait: RESET
     Wait --> Off: PWM Enable 0
+    Fault --> FaultOff: PWM Enable 0
+    FaultOff --> Off: RESET
+    FaultOff --> Fault: PWM Enable 1
 ```
 
-| Stanje | PWM | MCU radi | Prenapon | `loop.ready` |
+Tabela prikazuje šta se u svakom stanju vidi na panelu u HIL SCADA-i i u prozoru Expressions.
+
+| Stanje modela | Prekidač pretvarača | Lampica **MCU radi** | Lampica **Prenapon** | `loop.ready` (0 ili 1) |
 |---|---|---|---|---|
 | Isključen | ne radi | svetli ako program radi | ne svetli | 0 |
 | Meki start | radi, `d` raste rampom | svetli | ne svetli | 0 |
 | Spreman | radi | svetli | ne svetli | 1 |
 | Greška | ne radi | svetli ako program radi | svetli | 0 |
-| Čeka komandu | ne radi | svetli ako program radi | ne svetli | 0 |
+| Greška, PWM Enable 0 | ne radi | svetli ako program radi | svetli | 0 |
+| Čeka PWM Enable 0 | ne radi | svetli ako program radi | ne svetli | 0 |
 
 Promenljivu `loop.ready` osvežava korak upravljanja, pa ona prati stanje modela samo dok
 program radi. Posle **Suspend** u prozoru Expressions ostaje poslednja vrednost.

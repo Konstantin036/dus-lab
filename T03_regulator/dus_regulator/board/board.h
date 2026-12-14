@@ -5,6 +5,11 @@
  * Posle reseta mikrokontroler radi sa internim oscilatorom, watchdog je ukljucen, a periferije
  * nemaju takt. Board_init dovodi procesor u radno stanje: takt 200 MHz, ukljucene periferije,
  * pripremljen kontroler prekida. Ostali moduli podesavaju samo svoje periferije.
+ *
+ * Upotreba u main.c: Board_init se poziva pre svih ostalih modula, a Board_enableInterrupts tek
+ * kada su svi moduli podeseni i upravljacka petlja pokrenuta. Do tada prekid tajmera ne moze da
+ * pokrene korak upravljanja. Board_delayMs odredjuje ritam pozadinske petlje, koja svakih
+ * 500 ms osvezava LED diode.
  */
 #ifndef BOARD_H
 #define BOARD_H

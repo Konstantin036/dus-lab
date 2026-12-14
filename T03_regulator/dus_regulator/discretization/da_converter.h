@@ -3,8 +3,10 @@
  * @brief   D/A konverzija na analogne ulaze HIL-a (PWM + RC filtar).
  *
  * Analogni ulazi HIL-a vezani su na PWM pinove mikrokontrolera, pa se napon pravi od PWM
- * signala. Faktor ispune je kod / 2^DA_BITS, a RC filtar (1 kOhm, 100 nF, granicna ucestanost
- * oko 1.6 kHz) ga usrednjava u napon kod / 2^DA_BITS * 3.3 V. Opseg je 0 .. 3.3 V.
+ * signala. Faktor ispune je COMPARE / 2^DA_BITS (broj upisan u registar EPWM modula), a RC
+ * filtar (1 kOhm, 100 nF, granicna ucestanost oko 1.6 kHz) ga usrednjava u napon
+ * COMPARE / 2^DA_BITS * 3.3 V. Opseg je 0 .. 3.3 V, najveci napon je
+ * 3.3 V * (2^DA_BITS - 1) / 2^DA_BITS.
  *
  *   Izlaz     PWM      Pin                 HIL
  *   MCU_AO3   EPWM8A   GPIO159 (J4.32)     AI3
@@ -19,6 +21,14 @@
  *
  * Regulator racuna faktor ispune d od 0 do 1, a DAConverter_write prima napon na pinu. Zato
  * se u main.c salje DUTY_PIN_VOLTS * d, a HIL model na ulazu AI3 racuna d = AI3 / 3.3.
+ *
+ * Upotreba u main.c, u svakom koraku upravljanja:
+ *
+ *   DAConverter_write(MCU_AO3, DUTY_PIN_VOLTS * d);
+ *
+ * Korak napona je 3.3 V / 2^DA_BITS, za 10 bita 3.3 V / 1024, odnosno oko 3.2 mV na pinu i
+ * korak faktora ispune oko 0.001. Povratnu vrednost funkcije DAConverter_write program u main.c
+ * ne koristi.
  */
 #ifndef DA_CONVERTER_H
 #define DA_CONVERTER_H

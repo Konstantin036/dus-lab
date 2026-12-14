@@ -17,8 +17,8 @@ prevesti model zadatog pretvarača u programu Typhoon HIL Control Center (THCC),
 | lampica **Prenapon** | prenaponska zaštita je isključila pretvarač |
 | **Reference Voltage** | referenca, zadati izlazni napon u voltima, najveća vrednost je ispod praga prenaponske zaštite (tabela {ref}`Radne tačke <radne-tacke>`) |
 | **Input voltage [p.u.]** | ulazni napon pretvarača, u odnosu na nominalni (1 = nominalni napon) |
-| prekidač **Load** | opterećenje R ili R/2 |
-| `Vout`, `r`, `d`, `IL` | izlazni napon, referenca, faktor ispune koji model koristi, struja kalema |
+| prekidač **Load** | otpornost opterećenja, R ili R/2 |
+| `Vout`, `r`, `d`, `IL` | izlazni napon [V], referenca [V], faktor ispune koji model koristi, struja kalema [A] |
 
 (radne-tacke)=
 Napon radne tačke i prag prenaponske zaštite zavise od pretvarača. Važi red za model koji je
@@ -64,6 +64,8 @@ Posle izmene koda postupak se nastavlja od koraka 2. PWM Enable može da ostane 
 je procesor zaustavljen u debageru, signal „program radi“ ne stiže, pa model sam isključuje
 pretvarač, a uključuje ga ponovo kada program krene.
 
+Program počinje u otvorenoj sprezi. Regulator radi kada je `loop.closed = 1` i `loop.ready = 1`, a inače je `d = d0`.
+
 ```mermaid
 stateDiagram-v2
     direction LR
@@ -83,12 +85,11 @@ stateDiagram-v2
 ## Snimanje odziva
 
 U HIL SCADA-i se u Capture bloku snimaju `y` (izlazni napon, na panelu `Vout`) i
-`Modulation Signal` (faktor ispune koji model zaista koristi, posle RC filtra, dok je `loop.d`
-vrednost koju program šalje). Za skok
+`Modulation Signal` (faktor ispune `d`, na panelu `d`). Za skok
 reference dovoljno je snimati oko 50 ms sa učestanošću odabiranja od bar 20 kHz (dozvoljeno
 je proizvoljno podešavati parametre Capture bloka). Referenca se menja u SCADA panelu, a opterećenje prekidačem **Load**.
 
-Na snimljenom grafiku se vidi talasnost izlaznog napona na učestanosti prekidanja. Sada je
+Na snimljenom grafiku se vidi talasnost izlaznog napona na učestanosti prekidanja od 10 kHz. Sada je
 moguće komentarisati karakteristike odziva sistema.
 
 (posle-greske)=
@@ -100,8 +101,9 @@ Regulator tada miruje u početnom stanju, pa nije potrebno ništa menjati u prog
 
 1. Otkloniti uzrok: ako je greška nastala posle skoka reference, vratiti referencu na
    manju vrednost, na primer na napon radne tačke.
-2. Pritisnuti **RESET**. Lampica **Prenapon** bi trebalo da se ugasi.
-3. Isključiti i ponovo uključiti **PWM Enable**. Pretvarač kreće mekim startom, a regulator
+2. Pritisnuti **RESET** i isključiti **PWM Enable**, redosled nije bitan. Posle RESET lampica
+   **Prenapon** bi trebalo da se ugasi.
+3. Ponovo uključiti **PWM Enable**. Pretvarač kreće mekim startom, a regulator
    nastavlja od `d0`. Promenljiva `loop.closed` ostaje 1, pa se sprega ponovo zatvara sama
    kada pretvarač bude spreman.
 
@@ -117,8 +119,8 @@ zatvara kao u koraku 6 odeljka Redosled.
 
 | Pojava | Uzrok | Rešenje |
 |---|---|---|
-| U otvorenoj sprezi `loop.y` je malo manji od napona radne tačke (kod spuštača iz primera 23.2 V umesto 24 V). | `d0` je izračunat iz usrednjenog modela, u kome je jedini gubitak otpornost kalema. HIL model ima i pad napona na prekidaču i diodi. | Nije potrebno ništa menjati: integralno dejstvo uklanja razliku posle zatvaranja sprege. |
-| U zatvorenoj sprezi ostaje greška do oko 0.1 V (na postavci u laboratoriji od 70 do 130 mV, zavisno od pretvarača). | Regulator izjednačava referencu i izlaz onako kako ih vidi A/D konvertor. Ofset analognih kola od 1 mV na pinu postaje 25 mV na izlazu pretvarača, jedan korak A/D konvertora je 3 V / 4096 × 25 ≈ 18 mV. | Nije potrebno ništa menjati: greška ne potiče od regulatora i ne može se ukloniti parametrima. |
+| U otvorenoj sprezi `loop.y` je malo manji od napona radne tačke (npr. kod spuštača 23.2 V umesto 24 V). | `d0` je izračunat iz usrednjenog modela, u kome je jedini gubitak otpornost kalema. HIL model ima i pad napona na prekidaču i diodi. | Nije potrebno ništa menjati: integralno dejstvo uklanja razliku posle zatvaranja sprege. |
+| U zatvorenoj sprezi ostaje greška do oko 0.1 V (na postavci u laboratoriji od 70 do 130 mV, zavisno od pretvarača). | Regulator izjednačava referencu i izlaz onako kako ih vidi A/D konvertor. Ofset analognih kola od 1 mV na pinu postaje 25 mV na izlazu pretvarača, jedan korak A/D konvertora je 3 V / 4096 × 25 ≈ 18 mV (12-bitni A/D, opseg 0 do 3 V na pinu). | Nije potrebno ništa menjati: greška ne potiče od regulatora i ne može se ukloniti parametrima. |
 | CCS posle **Run → Debug** prikazuje „HALTED“, lampica **MCU radi** ne svetli, a promena reference nema efekta. | Debager je učitao program i zaustavio procesor na početku `main()`. Dok procesor stoji, signal „program radi“ ne stiže, pa model ne dozvoljava rad pretvarača. | Pritisnuti **Resume**. |
 | Izlazni napon ne prati referencu, a menja se sa ulaznim naponom. | Faktor ispune je stalno `d0`, pa je izlazni napon srazmeran ulaznom. Sprega je otvorena (`loop.closed = 0`, tako program počinje) ili funkcija {c:func}`Regulator_PID` vraća samo `d0`, jer jednačine regulatora nisu dopisane. | Upisati `loop.closed = 1`, odnosno dopisati jednačine u `Regulator_PID` (korak 2). U zatvorenoj sprezi regulator menja `d` tako da izlaz ostane na referenci i pri promeni ulaznog napona. |
 | PWM Enable je uključen, a napon je nula. | Lampica **MCU radi** ne svetli, jer program nije pokrenut ili je zaustavljen u debageru, ili svetli lampica **Prenapon**. | Pokrenuti program (**Resume**), odnosno postupak iz odeljka {ref}`Posle greške <posle-greske>`. |
