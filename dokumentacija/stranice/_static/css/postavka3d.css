@@ -1,0 +1,239 @@
+/* 3D prikaz postavke (js/postavka3d.js). Bez WebGL-a i pod prefers-reduced-motion prikazuje se
+   staticna slika, a oznake stoje na polozajima zapisanim u HTML-u (--x, --y).
+   Povrsine i tekst prate temu stranice (Canvas, currentColor), boje signala su promenljive ispod. */
+
+figure.dus3d {
+  --dus3d-naglasak: #e35205;      /* narandzasta iz znaka */
+  --dus3d-ka-mcu: #2a6fb0;        /* signal od HIL-a ka mikrokontroleru */
+  --dus3d-ka-hil: #e35205;        /* signal od mikrokontrolera ka HIL-u */
+  --dus3d-oreol: Canvas;          /* svetli rub ispod linije signala */
+  --dus3d-okvir: color-mix(in srgb, currentColor 22%, transparent);
+  --dus3d-veza: #2980b9;          /* boja veza u temi */
+  max-width: 640px;
+  margin: 1.5rem 0;
+}
+
+.dus3d-prozor {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--dus3d-okvir);
+  border-radius: 4px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.dus3d-slika,
+.dus3d-platno {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dus3d-platno {
+  cursor: grab;
+  touch-action: none;
+}
+
+.dus3d-platno:active {
+  cursor: grabbing;
+}
+
+.dus3d-zivo .dus3d-slika {
+  visibility: hidden;
+}
+
+/* oznaka pina ili signala: tacka, linija i tekst iznad (g) ili ispod (d), levo (l) ili desno (r)
+   od linije, --pomak je razmak ivice teksta od linije. Linija i tacka imaju svetli rub, da ostanu
+   vidljive i preko tamne ploce. */
+.dus3d-oznaka {
+  --duz: 34px;
+  --tacka: var(--dus3d-naglasak);
+  --pomak: -8px;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.dus3d-oznaka::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -4px;
+  top: -4px;
+  width: 5px;
+  height: 5px;
+  border: 1.5px solid Canvas;
+  border-radius: 50%;
+  background: var(--tacka);
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.dus3d-oznaka::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -1px;
+  width: 2px;
+  height: calc(var(--duz) - 4px);
+  background: currentColor;
+  box-shadow: 0 0 0 1.5px Canvas;
+}
+
+.dus3d-oznaka[data-v="g"]::after { bottom: 4px; }
+.dus3d-oznaka[data-v="d"]::after { top: 4px; }
+
+/* prsten oko vise elemenata (LED diode D9 i D10 ostaju vidljive) */
+.dus3d-oznaka[data-oblik="prsten"]::before {
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--dus3d-naglasak);
+  background: transparent;
+  box-shadow: 0 0 0 1px Canvas;
+}
+
+.dus3d-oznaka[data-oblik="prsten"][data-v="g"]::after { bottom: 11px; height: calc(var(--duz) - 11px); }
+.dus3d-oznaka[data-oblik="prsten"][data-v="d"]::after { top: 11px; height: calc(var(--duz) - 11px); }
+
+.dus3d-tekst {
+  position: absolute;
+  z-index: 2;
+  padding: .2rem .45rem;
+  border: 1px solid var(--dus3d-okvir);
+  border-radius: 3px;
+  background: Canvas;
+  font-size: .75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.dus3d-tekst b {
+  display: block;
+  font-weight: 700;
+}
+
+.dus3d-oznaka[data-v="g"] .dus3d-tekst { bottom: var(--duz); }
+.dus3d-oznaka[data-v="d"] .dus3d-tekst { top: var(--duz); }
+.dus3d-oznaka[data-h="l"] .dus3d-tekst { right: var(--pomak); }
+.dus3d-oznaka[data-h="r"] .dus3d-tekst { left: var(--pomak); }
+.dus3d-oznaka[data-h="c"] .dus3d-tekst { left: 0; transform: translateX(-50%); }
+
+/* naziv uredjaja: tekst centriran na tacki, bez tacke i bez linije */
+span.dus3d-oznaka::before,
+span.dus3d-oznaka::after {
+  display: none;
+}
+
+span.dus3d-oznaka .dus3d-tekst {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+span.dus3d-oznaka .dus3d-tekst {
+  font-weight: 700;
+}
+
+/* signal: tacka na liniji i leva ivica teksta u boji linije */
+.dus3d-oznaka[data-smer="mcu"] { --tacka: var(--dus3d-ka-mcu); }
+.dus3d-oznaka[data-smer="hil"] { --tacka: var(--dus3d-ka-hil); }
+.dus3d-oznaka[data-smer] { --pomak: -6px; }
+.dus3d-oznaka[data-smer] .dus3d-tekst { border-left: 3px solid var(--tacka); }
+
+/* oznaka na koju se klikce: naslov (ili ceo tekst signala) u boji veza, podvucen */
+a.dus3d-oznaka .dus3d-tekst b,
+a.dus3d-oznaka[data-vrsta="signal"] .dus3d-tekst {
+  color: var(--dus3d-veza);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a.dus3d-oznaka:hover,
+a.dus3d-oznaka:focus-visible {
+  z-index: 10;
+}
+
+a.dus3d-oznaka:hover .dus3d-tekst,
+a.dus3d-oznaka:focus-visible .dus3d-tekst {
+  border-color: var(--dus3d-veza);
+}
+
+a.dus3d-oznaka:hover::after,
+a.dus3d-oznaka:focus-visible::after {
+  background: var(--dus3d-veza);
+}
+
+.dus3d-komande {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+}
+
+.dus3d-komande button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--dus3d-okvir);
+  border-radius: 3px;
+  background: Canvas;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dus3d-komande button:hover,
+.dus3d-komande button:focus-visible {
+  border-color: var(--dus3d-veza);
+  color: var(--dus3d-veza);
+}
+
+.dus3d-uputstvo {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: .25rem .6rem;
+  border: 1px solid var(--dus3d-okvir);
+  border-radius: 3px;
+  background: Canvas;
+  font-size: .75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+a.dus3d-oznaka:focus-visible {
+  outline: none;
+}
+
+a.dus3d-oznaka:focus-visible .dus3d-tekst {
+  outline: 2px solid var(--dus3d-veza);
+  outline-offset: 1px;
+}
+
+.dus3d-oznaka[hidden] {
+  display: none;
+}
+
+figure.dus3d figcaption {
+  margin-top: .5rem;
+  font-size: .875rem;
+  color: inherit;
+}
+
+.dus3d-izvor {
+  display: block;
+  margin-top: .15rem;
+  font-size: .75rem;
+  opacity: .8;
+}

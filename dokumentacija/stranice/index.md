@@ -6,6 +6,21 @@ Laboratorijske vežbe, školska 2026/2027.
 
 Teorija (modeli pretvarača, projektovanje regulatora, diskretizacija) i zadatak za svaki termin se nalaze u uputstvima na Canvas-u. Ova dokumentacija opisuje kod i rad sa C-HIL postavkom.
 
+```{raw} html
+<figure class="dus3d" data-scena="launchpad">
+<div class="dus3d-prozor">
+<img class="dus3d-slika" src="_static/3d/launchpad.webp" width="1280" height="720" alt="LaunchPad F28379D sa označenim pinovima koje projekat koristi">
+<a class="dus3d-oznaka" data-id="adcin14" data-v="d" data-h="l" style="--x:33.76%;--y:63.78%;--duz:60px;--pomak:0px" href="t03/referenca/ad-converter.html"><span class="dus3d-tekst"><b>J3.23, ADCIN14</b>MCU_AI1, izlazni napon y</span></a>
+<a class="dus3d-oznaka" data-id="adcinc3" data-v="d" data-h="r" style="--x:35.23%;--y:63.78%;--duz:36px;--pomak:0px" href="t03/referenca/ad-converter.html"><span class="dus3d-tekst"><b>J3.24, ADCINC3</b>MCU_AI2, referenca r</span></a>
+<a class="dus3d-oznaka" data-id="gpio159" data-v="g" data-h="r" style="--x:43.58%;--y:35.93%;--duz:30px" href="t03/referenca/da-converter.html"><span class="dus3d-tekst"><b>J4.32, GPIO159</b>MCU_AO3, faktor ispune d</span></a>
+<a class="dus3d-oznaka" data-id="gpio1" data-v="d" data-h="r" style="--x:34.86%;--y:38.13%;--duz:34px;--pomak:0px" href="t03/referenca/heartbeat.html"><span class="dus3d-tekst"><b>J4.39, GPIO1</b>„program radi“</span></a>
+<a class="dus3d-oznaka" data-id="gpio61" data-v="g" data-h="l" style="--x:34.82%;--y:34.44%;--duz:52px" href="t03/referenca/power-stage.html"><span class="dus3d-tekst"><b>J2.19, GPIO61</b>„pretvarač spreman“</span></a>
+<a class="dus3d-oznaka" data-id="led" data-v="g" data-h="l" data-oblik="prsten" style="--x:30.72%;--y:43.87%;--duz:34px" href="t03/referenca/led.html"><span class="dus3d-tekst"><b>D9, D10</b>crvena i plava LED dioda</span></a>
+</div>
+<figcaption>Slika prikazuje LaunchPad ploču sa pinovima koje projekat koristi. Model se može okretati prevlačenjem i uvećavati dugmadima ili točkićem miša, a klik na oznaku otvara opis modula u referenci.<span class="dus3d-izvor">Model ploče: na osnovu projektnih fajlova Texas Instruments LAUNCHXL-F28379D</span></figcaption>
+</figure>
+```
+
 ## Postavka
 
 Regulator se izvršava na mikrokontroleru **TMS320F28379D** (ploča LAUNCHXL-F28379D), a objekat upravljanja, DC/DC pretvarač, se simulira u realnom vremenu na **Typhoon HIL404** uređaju. Takva postavka se zove *controller-in-the-loop* (C-HIL).

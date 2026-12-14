@@ -7,6 +7,23 @@ Pre prvog rada potrebno je preuzeti repozitorijum, otvoriti projekat `dus_regula
 prevesti model zadatog pretvarača u programu Typhoon HIL Control Center (THCC), kako je opisano u
 [README fajlu foldera `T03_regulator`](https://github.com/Konstantin036/dus-lab/tree/main/T03_regulator).
 
+```{raw} html
+<figure class="dus3d" data-scena="postavka">
+<div class="dus3d-prozor">
+<img class="dus3d-slika" src="../_static/3d/postavka.webp" width="1280" height="720" alt="C-HIL postavka: računar, LaunchPad ploča, HIL TI LaunchPad Interface kartica i Typhoon HIL404 uređaj">
+<span class="dus3d-oznaka" data-id="racunar" style="--x:70.05%;--y:72.32%"><span class="dus3d-tekst">računar</span></span>
+<span class="dus3d-oznaka" data-id="launchpad" style="--x:44.48%;--y:78.35%"><span class="dus3d-tekst">LaunchPad F28379D</span></span>
+<span class="dus3d-oznaka" data-id="kartica" style="--x:19.64%;--y:73.01%"><span class="dus3d-tekst">HIL TI LaunchPad Interface</span></span>
+<span class="dus3d-oznaka" data-id="hil" style="--x:25.26%;--y:14.25%"><span class="dus3d-tekst">Typhoon HIL404</span></span>
+<a class="dus3d-oznaka" data-id="ad" data-vrsta="signal" data-smer="mcu" data-v="d" data-h="l" style="--x:32.29%;--y:46.61%;--duz:20px" href="referenca/ad-converter.html"><span class="dus3d-tekst">A/D: y, r</span></a>
+<a class="dus3d-oznaka" data-id="da" data-vrsta="signal" data-smer="hil" data-v="g" data-h="r" style="--x:32.96%;--y:38.75%;--duz:34px" href="referenca/da-converter.html"><span class="dus3d-tekst">D/A: d</span></a>
+<a class="dus3d-oznaka" data-id="radi" data-vrsta="signal" data-smer="hil" data-v="d" data-h="r" style="--x:46.68%;--y:57.72%;--duz:24px" href="referenca/heartbeat.html"><span class="dus3d-tekst">„program radi“</span></a>
+<a class="dus3d-oznaka" data-id="spreman" data-vrsta="signal" data-smer="mcu" data-v="g" data-h="r" style="--x:46.13%;--y:32.54%;--duz:34px" href="referenca/power-stage.html"><span class="dus3d-tekst">„pretvarač spreman“</span></a>
+</div>
+<figcaption>Slika prikazuje C-HIL postavku i signale između LaunchPad ploče i Typhoon HIL404 uređaja (plavo ka mikrokontroleru, narandžasto ka HIL-u). Model se može okretati prevlačenjem i uvećavati dugmadima ili točkićem miša.<span class="dus3d-izvor">Model ploče: na osnovu projektnih fajlova Texas Instruments LAUNCHXL-F28379D</span></figcaption>
+</figure>
+```
+
 ## Panel u HIL SCADA-i
 
 | Element | Namena |
