@@ -1,5 +1,6 @@
-/* 3D prikaz postavke (js/postavka3d.js). Bez WebGL-a i pod prefers-reduced-motion prikazuje se
-   staticna slika, a oznake stoje na polozajima zapisanim u HTML-u (--x, --y).
+/* 3D prikaz postavke (js/postavka3d.js). Bez WebGL-a se prikazuje staticna slika, a oznake stoje
+   na polozajima zapisanim u HTML-u (--x, --y). Pod prefers-reduced-motion iskljucuje se samo
+   automatsko njihanje i kretanje tacaka signala.
    Povrsine i tekst prate temu stranice (Canvas, currentColor), boje signala su promenljive ispod. */
 
 figure.dus3d {

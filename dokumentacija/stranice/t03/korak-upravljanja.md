@@ -206,9 +206,10 @@ sledećem koraku.
 Korak mora da se završi pre sledećeg prekida, dakle za manje od T. Ako traje duže, svaki
 sledeći korak kreće sa zakašnjenjem, razmak između merenja više nije T, a koeficijenti
 regulatora više ne odgovaraju stvarnoj periodi. Zato se u koraku ništa ne ispisuje, a jedino
-čekanje je kraj A/D konverzije, oko 0.5 µs po merenju.
+čekanje je kraj A/D konverzije.
 
-Oba merenja se obave za oko 1 µs posle prekida. U odnosu na T = 100 µs to se zanemaruje, pa se
+Oba merenja se obave na početku koraka, odmah posle prekida. U odnosu na T = 100 µs njihovo
+trajanje se zanemaruje, pa se
 smatra da su `r` i `y` izmereni u trenutku kT. Novi faktor ispune ne deluje odmah: EPWM modul
 preuzima novu vrednost na početku svoje sledeće periode, najkasnije posle jedne periode PWM-a
 (za `DA_BITS = 10` to je 1024 takta od 10 ns, oko 10 µs). Do sledećeg upisa EPWM drži isti

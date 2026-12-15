@@ -48,10 +48,17 @@ WORDS = {
     "duze": "duže", "duzeg": "dužeg", "mnozi": "množi", "pise": "piše", "pocinju": "počinju",
     "sledecem": "sledećem", "sluze": "služe", "sto": "što", "vezbi": "vežbi",
     "zavrsenih": "završenih", "znaci": "znači",
+    "napise": "napiše", "najvise": "najviše", "priblizno": "približno",
     "podesavanja": "podešavanja", "upravljacka": "upravljačka", "vece": "veće",
 }
 
 _WORD = re.compile(r"[A-Za-z]+")
+# jedinice i navodnici, kao na ostalim stranicama
+_TYPO = [
+    (re.compile(r"(?<=\d) us\b"), " µs"),
+    (re.compile(r"(?<=\d) kOhm\b"), " kΩ"),
+    (re.compile(r'"([^"]+)"'), "„\\1“"),
+]
 
 
 def _fix(match):
@@ -71,4 +78,6 @@ def restore(text):
     parts = text.split("`")
     for i in range(0, len(parts), 2):
         parts[i] = _WORD.sub(_fix, parts[i])
+        for pattern, new in _TYPO:
+            parts[i] = pattern.sub(new, parts[i])
     return "`".join(parts)

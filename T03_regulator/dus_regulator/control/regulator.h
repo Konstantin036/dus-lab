@@ -34,8 +34,8 @@
 typedef struct
 {
     float K;        /**< pojacanje [1/V]: greska od 1 V menja faktor ispune za K       */
-    float Ti;       /**< integralno vreme [s], 0 iskljucuje integralno dejstvo          */
-    float Td;       /**< diferencijalno vreme [s], 0 iskljucuje diferencijalno dejstvo  */
+    float Ti;       /**< integralno vreme [s]                                           */
+    float Td;       /**< diferencijalno vreme [s]                                       */
     float N;        /**< bez jedinice, vremenska konstanta filtra D dejstva je Td/N [s] */
     float T;        /**< perioda odabiranja [s], SAMPLE_PERIOD_S iz discretization.h    */
     float d0;       /**< faktor ispune u radnoj tacki, d = d0 u otvorenoj sprezi        */
@@ -63,8 +63,7 @@ typedef struct
  * @brief  Upisuje parametre, racuna koeficijente bi, cD i dD i brise stanje.
  *
  * Koeficijenti se racunaju samo ovde, jednom pre pokretanja petlje, pa korak regulatora
- * sadrzi samo mnozenja i sabiranja. Ti = 0 daje bi = 0, a Td = 0 daje cD = dD = 0, pa ista
- * funkcija Regulator_PID radi i kao P ili PI regulator.
+ * sadrzi samo mnozenja i sabiranja.
  *
  * @param  reg  regulator koji se priprema
  * @param  par  parametri, kopiraju se u reg->par

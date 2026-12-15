@@ -317,7 +317,7 @@ if (u_vout > 34.0) {
     s_ovp = 1;
     s_lock = 1;
 }
-/* bez samostalnog ponovnog starta: posle potvrde greske PWM Enable mora da se iskljuci */
+/* bez samostalnog ponovnog starta: PWM Enable mora da se iskljuci pre ponovnog starta, redosled u odnosu na Reset nije bitan */
 if (u_pwm < 0.5 && !s_ovp) {
     s_lock = 0;
 }

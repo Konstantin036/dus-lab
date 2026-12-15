@@ -532,7 +532,7 @@ displayValue = False
                 <type>MacroButton</type>
                 <description><![CDATA[]]></description>
                 <on_use_code active="True"><![CDATA[# HIL API is imported as 'hil'
-# Reset: potvrdjuje i brise zapamcenu gresku; PWM Enable zatim treba iskljuciti i ponovo ukljuciti
+# Reset: potvrdjuje i brise zapamcenu gresku; PWM Enable mora da se iskljuci pre ponovnog starta, redosled u odnosu na Reset nije bitan
 import time
 hil.set_scada_input_value('Reset', 1.0)
 time.sleep(0.1)

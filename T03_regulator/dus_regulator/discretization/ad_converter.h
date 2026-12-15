@@ -55,7 +55,7 @@ typedef enum
 void ADConverter_init(McuAnalogInput input);
 
 /**
- * @brief  Meri napon na ulazu (traje oko 0.5 us).
+ * @brief  Meri napon na ulazu.
  *
  * Pokrece jednu konverziju, ceka njen kraj i preracunava rezultat u volte. Ako je AD_BITS
  * manje od 12, najnizi biti se odbacuju, pa je korak merenja veci.

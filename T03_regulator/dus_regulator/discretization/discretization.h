@@ -2,7 +2,7 @@
  * @file    discretization.h
  * @brief   Perioda odabiranja i rezolucija A/D i D/A konverzije.
  *
- * Regulator na mikrokontroleru vidi pretvarac samo kroz A/D i D/A konverziju:
+ * Regulator na mikrokontroleru meri pretvarac i upravlja njime samo preko A/D i D/A konverzije:
  *
  *   y_t --A/D--> y_d --regulator--> u_d --D/A--> u_t
  *

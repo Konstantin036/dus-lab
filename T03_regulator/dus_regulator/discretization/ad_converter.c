@@ -8,7 +8,7 @@
  * a kraj konverzije se ceka proverom flega ADCINT1.
  *
  * Konverzija ima dve faze: odabiranje (kondenzator ADC-a se puni na napon pina, 100 ns) i
- * kvantizaciju (napon se pretvara u 12-bitni broj). Ceo postupak traje oko 0.5 us.
+ * kvantizaciju (napon se pretvara u 12-bitni broj).
  */
 #include <stdbool.h>
 #include "driverlib.h"
@@ -18,7 +18,7 @@
 
 #define ADC_POWER_UP_US         1000U   /* cekanje posle ukljucenja ADC-a [us] */
 #define SAMPLE_WINDOW_CYCLES    20U     /* 20 taktova procesora (5 ns) = 100 ns, min. 75 ns */
-#define MAX_WAIT_CHECKS         100U    /* najvise provera flega ADCINT1, oko 5 us */
+#define MAX_WAIT_CHECKS         100U    /* najvise provera flega ADCINT1 */
 #define DROPPED_BITS            (AD_HARDWARE_BITS - AD_BITS)   /* odbaceni najnizi biti */
 
 /** ADC modul mikrokontrolera. */

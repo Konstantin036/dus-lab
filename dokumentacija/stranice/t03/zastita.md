@@ -25,11 +25,11 @@ flowchart LR
     subgraph HIL["HIL simulator"]
         CONV["model pretvarača"]
     end
-    REG -- "faktor ispune d" --> CONV
-    CONV -- "izlazni napon" --> REG
-    CONV -- "referenca" --> REG
-    REG -- "program radi" --> CONV
-    CONV -- "pretvarač spreman" --> REG
+    REG -- "faktor ispune d (AI3)" --> CONV
+    CONV -- "izlazni napon y (AO1)" --> REG
+    CONV -- "referenca r (AO2)" --> REG
+    REG -- "program radi (GPIO1 → DI2)" --> CONV
+    CONV -- "pretvarač spreman<br/>DO1 → GPIO61" --> REG
 ```
 
 Veze za faktor ispune, izlazni napon i referencu čine samu upravljačku petlju. Referenca se
@@ -38,7 +38,7 @@ Kroz te veze nijedan uređaj ne saznaje u kakvom je stanju drugi:
 
 - kada se program zaustavi u debageru, HIL to ne zna i nastavlja da koristi faktor ispune sa
   pina, koji više niko ne određuje,
-- kada se pretvarač isključi, program to ne zna: vidi izlazni napon ispod reference i regulator
+- kada se pretvarač isključi, program to ne zna: meri izlazni napon ispod reference i regulator
   pokušava da ga podigne.
 
 Zato postoje još dve veze, „program radi“ i „pretvarač spreman“.
@@ -78,7 +78,7 @@ više situacija: pri učitavanju, na tački prekida (breakpoint), posle komande 
 debageru. Tada faktor ispune na pinu više ne zavisi od regulatora, a HIL ga i dalje
 primenjuje. Pre prve linije `main()` pin `MCU_AO3` još nije ni podešen kao izlaz, pa HIL na
 ulazu AI3 čita napon koji ne zavisi od programa. Na postavci u laboratoriji to je oko 2.5 V,
-odnosno `d` oko 0.77, jer model faktor ispune računa kao napon na AI3 podeljen sa 3.3 V.
+odnosno `d` oko 0.76, jer model faktor ispune računa kao napon na AI3 podeljen sa 3.3 V.
 Izlazni napon spuštača iz primera tada raste sa 24 V na oko 36 V, a napon podizača višestruko.
 
 Zato program na kraju svakog koraka upravljanja broji korake i svake milisekunde menja
@@ -104,7 +104,7 @@ ponovo uključuje pretvarač, mekim startom.
 ## Signal „pretvarač spreman“
 
 Korak upravljanja se izvršava svakih T, bez obzira na to da li pretvarač radi. Kada je PWM
-isključen, regulator vidi stalnu pozitivnu grešku `r - y`, kod spuštača iz primera 24 V, i
+isključen, regulator računa stalnu pozitivnu grešku `r - y`, kod spuštača iz primera 24 V, i
 integralno dejstvo je sabira u svakom koraku. Za nekoliko milisekundi faktor ispune dođe do gornje granice `dMax = 0.8`, a
 integral nastavlja da raste.
 
@@ -151,7 +151,7 @@ toga merenje se zasiti i regulator radi sa pogrešnom vrednošću.
 
 Greška se briše samo tasterom **RESET**. Ni tada pretvarač ne kreće sam: potrebno je i da se
 PWM Enable isključi. Oba koraka su potrebna, a redosled nije bitan. Pretvarač zatim kreće kada
-se PWM Enable ponovo uključi. Tako rade i industrijski uređaji, iz dva razloga:
+se PWM Enable ponovo uključi. Postupak je takav iz dva razloga:
 
 - Uzrok greške obično ostaje. Kada pretvarač stane, napon opadne ispod praga, ali loš
   regulator je i dalje loš. Pretvarač koji bi sam ponovo krenuo ponovo bi doveo do prenapona,

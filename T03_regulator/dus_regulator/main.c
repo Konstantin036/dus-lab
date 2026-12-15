@@ -40,8 +40,7 @@
 
 /* Upisati vrednosti K, Ti, Td, N i d0 izracunate za svoj pretvarac pri projektovanju
    regulatora, po uputstvu za termin 3. Jedinice polja su u opisu RegulatorParams
-   (regulator.h). Ti = 0 iskljucuje integralno, a Td = 0 diferencijalno dejstvo.
-   T, dMin i dMax se ne menjaju. */
+   (regulator.h). T, dMin i dMax se ne menjaju. */
 static const RegulatorParams REGULATOR_PARAMS =
 {
     .K    = 0.0f,               /* [1/V]           */

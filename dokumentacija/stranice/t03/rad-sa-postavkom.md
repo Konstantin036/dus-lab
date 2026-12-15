@@ -41,13 +41,13 @@ prevesti model zadatog pretvarača u programu Typhoon HIL Control Center (THCC),
 Napon radne tačke i prag prenaponske zaštite zavise od pretvarača. Važi red za model koji je
 učitan u HIL SCADA-i:
 
-| Pretvarač | Radna tačka | Prag |
+| Pretvarač | Radna tačka (V) | Prag (V) |
 |---|---:|---:|
-| spuštač | 24 V | 34 V |
-| podizač | 50 V | 70 V |
-| invertujući spuštač-podizač | 36 V | 50 V |
-| flyback | 24 V | 34 V |
-| spuštač-podizač sa četiri prekidača | 24 V | 34 V |
+| spuštač | 24 | 34 |
+| podizač | 50 | 70 |
+| invertujući spuštač-podizač | 36 | 50 |
+| flyback | 24 | 34 |
+| spuštač-podizač sa četiri prekidača | 24 | 34 |
 
 ## Redosled
 
@@ -137,7 +137,7 @@ zatvara kao u koraku 6 odeljka Redosled.
 | Pojava | Uzrok | Rešenje |
 |---|---|---|
 | U otvorenoj sprezi `loop.y` je malo manji od napona radne tačke (npr. kod spuštača 23.2 V umesto 24 V). | `d0` je izračunat iz usrednjenog modela, u kome je jedini gubitak otpornost kalema. HIL model ima i pad napona na prekidaču i diodi. | Nije potrebno ništa menjati: integralno dejstvo uklanja razliku posle zatvaranja sprege. |
-| U zatvorenoj sprezi ostaje greška do oko 0.1 V (na postavci u laboratoriji od 70 do 130 mV, zavisno od pretvarača). | Regulator izjednačava referencu i izlaz onako kako ih vidi A/D konvertor. Ofset analognih kola od 1 mV na pinu postaje 25 mV na izlazu pretvarača, jedan korak A/D konvertora je 3 V / 4096 × 25 ≈ 18 mV (12-bitni A/D, opseg 0 do 3 V na pinu). | Nije potrebno ništa menjati: greška ne potiče od regulatora i ne može se ukloniti parametrima. |
+| U zatvorenoj sprezi ostaje greška do oko 0.1 V (na postavci u laboratoriji od 70 do 130 mV, zavisno od pretvarača). | Regulator izjednačava referencu i izlaz onako kako ih izmeri A/D konvertor, a ta merenja nisu stalna. Na postavci se vidi da konstantna referenca zadata na HIL-u na MCU-u ima drugačiju vrednost u svakoj periodi odabiranja. Isto važi za izlazni napon koji stiže sa HIL-a i za upravljanje koje MCU šalje na HIL. Uzrok nije izmeren, verovatno je to nesavršenost analognog prenosa između uređaja (analogni izlazi HIL-a, A/D konvertor, PWM sa RC filtrom). | Nije potrebno ništa menjati: greška ne potiče od regulatora i ne može se ukloniti parametrima. |
 | CCS posle **Run → Debug** prikazuje „HALTED“, lampica **MCU radi** ne svetli, a promena reference nema efekta. | Debager je učitao program i zaustavio procesor na početku `main()`. Dok procesor stoji, signal „program radi“ ne stiže, pa model ne dozvoljava rad pretvarača. | Pritisnuti **Resume**. |
 | Izlazni napon ne prati referencu, a menja se sa ulaznim naponom. | Faktor ispune je stalno `d0`, pa je izlazni napon srazmeran ulaznom. Sprega je otvorena (`loop.closed = 0`, tako program počinje) ili funkcija {c:func}`Regulator_PID` vraća samo `d0`, jer jednačine regulatora nisu dopisane. | Upisati `loop.closed = 1`, odnosno dopisati jednačine u `Regulator_PID` (korak 2). U zatvorenoj sprezi regulator menja `d` tako da izlaz ostane na referenci i pri promeni ulaznog napona. |
 | PWM Enable je uključen, a napon je nula. | Lampica **MCU radi** ne svetli, jer program nije pokrenut ili je zaustavljen u debageru, ili svetli lampica **Prenapon**. | Pokrenuti program (**Resume**), odnosno postupak iz odeljka {ref}`Posle greške <posle-greske>`. |
