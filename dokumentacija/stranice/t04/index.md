@@ -3,7 +3,7 @@
 
 U terminu 4 nastavlja se rad u projektu `dus_regulator` iz termina 3, sa istim HIL modelom i
 istim parametrima regulatora. Funkcija {c:func}`Regulator_PID` ograničava faktor ispune na opseg
-[`dMin`, `dMax`], a integralno dejstvo ne ograničava. Zadatak je da se na HIL simulatoru ispita da
+[`dMin`, `dMax`], ali ne i integralno dejstvo. Zadatak je da se na HIL simulatoru ispita da
 li u zatvorenoj povratnoj sprezi dolazi do nagomilavanja integralnog dejstva i, ako dolazi, da se
 ono otkloni dopunom funkcije {c:func}`Regulator_PID`. Pojam i zadatak su opisani u uputstvu za
 termin 4 na Canvas-u.
