@@ -124,13 +124,13 @@ Kada pretvarač ponovo krene, regulator počinje od `d0`, iz stanja blizu radne 
 signala se vidi u prozoru Expressions kao `loop.ready`. Promenljiva `loop.closed` pri tome
 ostaje onakva kakvu je korisnik upisao: program je ne menja.
 
-:::{admonition} Integralni wind-up dok pretvarač radi
+:::{admonition} Nagomilavanje integralnog dejstva dok pretvarač radi
 :class: note
 
 Signal „pretvarač spreman“ sprečava sabiranje greške dok pretvarač **ne radi**. Dok pretvarač
 radi, faktor ispune može da dođe do ograničenja `dMin` ili `dMax`, na primer pri velikom
-skoku reference, i integralno dejstvo tada takođe raste bez efekta. To je integralni wind-up,
-tema termina 4, i on se rešava u samom regulatoru.
+skoku reference, i integralno dejstvo tada takođe raste bez efekta. To je nagomilavanje integralnog
+dejstva, tema termina 4, i ono se rešava u samom regulatoru.
 :::
 
 (prenaponska-zastita)=
