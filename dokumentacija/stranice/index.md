@@ -41,7 +41,7 @@ Programi se instaliraju na prvom terminu, po uputstvu sa Canvas-a. Podržane su 
 | 1 | C-HIL postavka. Instalacija THCC, CCS i C2000Ware. | Završen |
 | 2 | Model pretvarača. Usrednjavanje, linearizacija, funkcija prenosa. | Završen |
 | 3 | [PID regulator, implementacija u C programskom jeziku](t03/index.md) | Završen |
-| 4 | Postupak protiv nagomilavanja integralnog dejstva | Tekući |
+| 4 | [Postupak protiv nagomilavanja integralnog dejstva](t04/index.md) | Tekući |
 | 5 | Ocenjivanje | Uskoro |
 
 Uputstvo za svaki termin se objavljuje u PDF formatu na [Canvas-u](https://canvas.ftn.uns.ac.rs), u okviru predmeta Digitalni upravljački sistemi, pod stavkom Laboratorijske vežbe.
@@ -54,11 +54,12 @@ Zadatak je u uputstvu za Termin 3 na Canvas-u. Redosled rada na vežbi, od preuz
 
 ## Termin 4
 
-Zadatak je u uputstvu za Termin 4 na Canvas-u. Radi se u istom projektu `dus_regulator` kao u terminu 3: funkcija `Regulator_PID` u `control/regulator.c` dopunjuje se postupkom protiv nagomilavanja integralnog dejstva. Jednačine regulatora opisane su na stranici [Korak upravljanja](t03/korak-upravljanja.md), a odzivi se snimaju kao u terminu 3, po odeljku {ref}`Snimanje odziva <snimanje-odziva>`.
+Zadatak je u uputstvu za Termin 4 na Canvas-u. Rad se nastavlja u projektu iz termina 3, a redosled rada i fajlovi koji se menjaju opisani su na stranici [Termin 4: postupak protiv nagomilavanja integralnog dejstva](t04/index.md).
 
 ```{toctree}
 :hidden:
 
 Termin 3 <t03/index>
+Termin 4 <t04/index>
 Pojmovi <pojmovi>
 ```
