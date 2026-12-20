@@ -92,8 +92,8 @@ void Regulator_reset(Regulator *reg, float y);
  * Jednacine se izvrsavaju redom kojim su navedene u opisu modula: P(k), D(k), d(k), I(k+1),
  * a na kraju se upisuje yOld = y. Diferencijalno dejstvo koristi D(k-1) i y(k-1), pa se
  * racuna pre izmene D i yOld. Faktor ispune koristi I(k), pa se integral azurira tek posle
- * racunanja d. Zasicenje se primenjuje samo na izlaz, a integral se ne ogranicava. Zastita od
- * integralnog zasicenja obradjuje se u terminu 4.
+ * racunanja d. Zasicenje se primenjuje samo na izlaz, a integral se ne ogranicava. Postupak
+ * protiv nagomilavanja integralnog dejstva obradjuje se u terminu 4.
  *
  * Poziva se jednom u svakoj periodi T, iz controlStep() u main.c.
  *

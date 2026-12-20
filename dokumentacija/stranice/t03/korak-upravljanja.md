@@ -173,7 +173,7 @@ pojavljuju u telu funkcije. Iz njih i iz K funkcija {c:func}`Regulator_init` jed
 pokretanja tajmera, računa koeficijente `bi`, `cD` i `dD`, pa `Regulator_PID` množi gotovim
 koeficijentima. Izlaz se ograničava na opseg [`dMin`, `dMax`] funkcijom `sat` iz
 `control/regulator.c`. Integral se ne
-ograničava, zaštita od integralnog zasićenja je tema termina 4.
+ograničava, a postupak protiv nagomilavanja integralnog dejstva je tema termina 4.
 
 (promena-regulatora)=
 ## Promena regulatora

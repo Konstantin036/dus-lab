@@ -16,7 +16,7 @@ upravljanja (DC/DC pretvarač) se simulira u realnom vremenu na Typhoon HIL404 u
 | 1 | [`T01_instalacija`](T01_instalacija) | C-HIL postavka, instalacija THCC, CCS i C2000Ware |
 | 2 | [`T02_model`](T02_model) | Model pretvarača, usrednjavanje, linearizacija, funkcija prenosa |
 | 3 | [`T03_regulator`](T03_regulator) | PID regulator, implementacija u C programskom jeziku |
-| 4 | – | Integralni wind-up i zaštita od njega |
+| 4 | [`T04_anti_windup`](T04_anti_windup) | Postupak protiv nagomilavanja integralnog dejstva (anti-windup) |
 | 5 | – | Ocenjivanje |
 
 Uputstvo za svaki termin se objavljuje u PDF formatu na Canvas-u predmeta
